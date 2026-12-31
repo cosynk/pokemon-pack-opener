@@ -52,11 +52,15 @@ const TIER_LABEL: Record<number, string> = {
   0: '', 1: 'Rare slot', 2: 'Double Rare', 3: 'Hit', 4: 'Special Illustration Rare', 5: 'Futuristic Rare', 6: 'RGB Rare',
 };
 
-export function CardFace({ card, owned }: { card: CardT; owned?: boolean }) {
-  if (card.image) {
+export function CardFace({ card, owned, eager }: { card: CardT; owned?: boolean; eager?: boolean }) {
+  // Always the high-res image (TCGdex high.webp); low.webp is only a fallback
+  // if high is missing — it looks blurry at any meaningful display size.
+  const src = card.image ?? card.imageLow;
+  if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={card.imageLow ?? card.image} alt={`${card.name} ${card.localId}`}
-      className={`w-full h-full object-cover ${owned === false ? 'grayscale opacity-40' : ''}`} loading="lazy" />;
+    return <img src={src} alt={`${card.name} ${card.localId}`} draggable={false}
+      className={`w-full h-full object-cover ${owned === false ? 'grayscale opacity-40' : ''}`}
+      loading={eager ? 'eager' : 'lazy'} decoding="async" />;
   }
   // No verified image in source data — typographic tile, never fake artwork.
   return (
@@ -99,7 +103,7 @@ export function InspectModal({ card, qty, onClose }: { card: CardT; qty?: number
     <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onClick={onClose}>
       <div className="flex flex-col sm:flex-row gap-6 items-center max-w-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative w-60 sm:w-72 aspect-[63/88] rounded-md overflow-hidden ring-1 ring-neutral-700 shadow-2xl">
-          <CardFace card={card} />
+          <CardFace card={card} eager />
           {tier >= 2 && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
         </div>
         <div className="text-sm space-y-1.5 min-w-52">
