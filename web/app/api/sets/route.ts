@@ -1,30 +1,44 @@
 import { NextResponse } from 'next/server';
 import { SEED_SETS, SEED_SOURCE } from '@/lib/data';
+import { cardRowToCard, setRowToSet } from '@/lib/db-map';
 import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
 import { supabaseAdmin } from '@/lib/supabase';
+import type { PackConfig } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-/** Published sets + cards. Prefers Supabase when configured; falls back to seeded data. */
+/**
+ * Published sets + cards + pack configs. Prefers Supabase when configured
+ * (server catalog/configs are authoritative on the client); falls back to
+ * seeded data. Cards are mapped to the app CardT shape (slotRarity etc.).
+ */
 export async function GET() {
   const admin = supabaseAdmin();
   if (admin) {
     const { data: sets } = await admin.from('sets').select('*').eq('published', true);
     if (sets && sets.length > 0) {
-      const { data: cards } = await admin.from('cards').select('*');
+      const [{ data: cards }, { data: cfgRows }] = await Promise.all([
+        admin.from('cards').select('*'),
+        admin.from('pack_configs').select('set_id, config'),
+      ]);
+      const configs: Record<string, PackConfig> = {};
+      for (const row of cfgRows ?? []) {
+        if (row.config) configs[row.set_id] = row.config as PackConfig;
+      }
       return NextResponse.json({
         source: 'supabase',
-        sets: sets.map((s) => ({
-          id: s.id, name: s.name, releaseDate: s.release_date, galleryUrl: s.gallery_url,
-          packArt: s.pack_art, published: s.published,
-          cards: (cards ?? []).filter((c) => c.set_id === s.id),
-        })),
+        sets: sets.map((s) => setRowToSet(
+          s,
+          (cards ?? []).filter((c) => c.set_id === s.id).map(cardRowToCard),
+        )),
+        configs,
       });
     }
   }
   return NextResponse.json({
     source: SEED_SOURCE,
     sets: SEED_SETS.map((s) => ({ ...s, cardCount: s.cards.length })),
+    configs: { [DEFAULT_PACK_CONFIG.setId]: DEFAULT_PACK_CONFIG },
     packConfig: DEFAULT_PACK_CONFIG,
   });
 }
