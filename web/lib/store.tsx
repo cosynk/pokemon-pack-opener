@@ -1,0 +1,184 @@
+'use client';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { SEED_SETS } from './data';
+import { DEFAULT_PACK_CONFIG } from './pack-config';
+import { rollPack } from './engine';
+import { supabaseBrowser, supabaseConfigured } from './supabase';
+import type { CardT, Opening, PackConfig, Prefs, SetT } from './types';
+
+export interface ImportRecord {
+  id: string; url: string; setName: string; status: string; at: string; detail: string;
+}
+export interface SiteSettings { siteName: string; tagline: string; featuredSetId: string }
+
+interface State {
+  sets: SetT[];
+  configs: Record<string, PackConfig>;
+  collection: Record<string, number>;
+  openings: Opening[];
+  prefs: Prefs;
+  imports: ImportRecord[];
+  site: SiteSettings;
+}
+
+const DEFAULT_STATE: State = {
+  sets: SEED_SETS,
+  configs: { [DEFAULT_PACK_CONFIG.setId]: DEFAULT_PACK_CONFIG },
+  collection: {},
+  openings: [],
+  prefs: { sound: true, animationSpeed: 'normal' },
+  imports: [],
+  site: { siteName: 'Pack Opener', tagline: 'Real cards. Measured odds. No shortcuts.', featuredSetId: '30th-celebration' },
+};
+
+const KEY = 'ppo-state-v1';
+
+interface Store extends State {
+  ready: boolean;
+  userEmail: string | null;
+  backendConfigured: boolean;
+  openPack: (setId: string) => Promise<CardT[]>;
+  resetCollection: () => void;
+  setPrefs: (p: Prefs) => void;
+  saveSet: (s: SetT) => void;
+  deleteSet: (id: string) => void;
+  saveCard: (setId: string, c: CardT) => void;
+  deleteCard: (setId: string, cardId: string) => void;
+  saveConfig: (c: PackConfig) => void;
+  addImport: (r: ImportRecord) => void;
+  setSite: (s: SiteSettings) => void;
+  signOut: () => Promise<void>;
+  authHeaders: () => Promise<Record<string, string>>;
+}
+
+const Ctx = createContext<Store | null>(null);
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<State>(DEFAULT_STATE);
+  const [ready, setReady] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as Partial<State>;
+        setState({ ...DEFAULT_STATE, ...saved, sets: saved.sets?.length ? saved.sets : SEED_SETS });
+      }
+    } catch { /* fresh state */ }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (ready) localStorage.setItem(KEY, JSON.stringify(state));
+  }, [state, ready]);
+
+  const authHeaders = useCallback(async (): Promise<Record<string, string>> => {
+    const sb = supabaseBrowser();
+    if (!sb) return {};
+    const { data } = await sb.auth.getSession();
+    tokenRef.current = data.session?.access_token ?? null;
+    return tokenRef.current ? { authorization: `Bearer ${tokenRef.current}` } : {};
+  }, []);
+
+  // Track Supabase session; when signed in, hydrate collection/openings from server.
+  useEffect(() => {
+    const sb = supabaseBrowser();
+    if (!sb) return;
+    const sync = async () => {
+      const { data } = await sb.auth.getSession();
+      setUserEmail(data.session?.user?.email ?? null);
+      tokenRef.current = data.session?.access_token ?? null;
+      if (data.session) {
+        try {
+          const r = await fetch('/api/collection', { headers: { authorization: `Bearer ${data.session.access_token}` } });
+          if (r.ok) {
+            const j = await r.json();
+            setState((s) => ({ ...s, collection: j.collection ?? s.collection, openings: j.openings ?? s.openings }));
+          }
+        } catch { /* keep local */ }
+      }
+    };
+    sync();
+    const { data: sub } = sb.auth.onAuthStateChange(() => sync());
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const openPack = useCallback(async (setId: string): Promise<CardT[]> => {
+    const set = state.sets.find((s) => s.id === setId);
+    if (!set) throw new Error('Set not found');
+    const cfg = state.configs[setId] ?? DEFAULT_PACK_CONFIG;
+    let cards: CardT[] | null = null;
+
+    // Server-side roll when signed in against a configured backend.
+    if (supabaseConfigured && userEmail) {
+      const headers = await authHeaders();
+      const r = await fetch('/api/open-pack', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify({ setId }),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        cards = (j.cardIds as string[])
+          .map((id) => set.cards.find((c) => c.id === id))
+          .filter(Boolean) as CardT[];
+        if (cards.length !== (j.cardIds as string[]).length) cards = null;
+      }
+    }
+    if (!cards) cards = rollPack(set, cfg);
+
+    const opening: Opening = {
+      id: `op-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      setId,
+      openedAt: new Date().toISOString(),
+      cardIds: cards.map((c) => c.id),
+    };
+    setState((s) => {
+      const collection = { ...s.collection };
+      for (const c of cards!) collection[c.id] = (collection[c.id] ?? 0) + 1;
+      return { ...s, collection, openings: [opening, ...s.openings] };
+    });
+    return cards;
+  }, [state.sets, state.configs, userEmail, authHeaders]);
+
+  const value = useMemo<Store>(() => ({
+    ...state,
+    ready,
+    userEmail,
+    backendConfigured: supabaseConfigured,
+    openPack,
+    authHeaders,
+    resetCollection: () => setState((s) => ({ ...s, collection: {}, openings: [] })),
+    setPrefs: (prefs) => setState((s) => ({ ...s, prefs })),
+    saveSet: (set) => setState((s) => ({
+      ...s,
+      sets: s.sets.some((x) => x.id === set.id) ? s.sets.map((x) => (x.id === set.id ? set : x)) : [...s.sets, set],
+    })),
+    deleteSet: (id) => setState((s) => ({ ...s, sets: s.sets.filter((x) => x.id !== id) })),
+    saveCard: (setId, card) => setState((s) => ({
+      ...s,
+      sets: s.sets.map((x) => x.id !== setId ? x : {
+        ...x,
+        cards: x.cards.some((c) => c.id === card.id) ? x.cards.map((c) => (c.id === card.id ? card : c)) : [...x.cards, card],
+      }),
+    })),
+    deleteCard: (setId, cardId) => setState((s) => ({
+      ...s,
+      sets: s.sets.map((x) => x.id !== setId ? x : { ...x, cards: x.cards.filter((c) => c.id !== cardId) }),
+    })),
+    saveConfig: (cfg) => setState((s) => ({ ...s, configs: { ...s.configs, [cfg.setId]: cfg } })),
+    addImport: (r) => setState((s) => ({ ...s, imports: [r, ...s.imports] })),
+    setSite: (site) => setState((s) => ({ ...s, site })),
+    signOut: async () => { await supabaseBrowser()?.auth.signOut(); setUserEmail(null); },
+  }), [state, ready, userEmail, openPack, authHeaders]);
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useStore(): Store {
+  const v = useContext(Ctx);
+  if (!v) throw new Error('useStore outside provider');
+  return v;
+}
