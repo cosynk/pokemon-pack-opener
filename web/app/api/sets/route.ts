@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { SEED_SETS, SEED_SOURCE } from '@/lib/data';
 import { cardRowToCard, setRowToSet } from '@/lib/db-map';
+import { mergeCatalogSets } from '@/lib/catalog-merge';
 import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
 import { supabaseAdmin } from '@/lib/supabase';
 import type { PackConfig } from '@/lib/types';
@@ -25,12 +26,16 @@ export async function GET() {
       for (const row of cfgRows ?? []) {
         if (row.config) configs[row.set_id] = row.config as PackConfig;
       }
+      const dbSets = sets.map((s) => setRowToSet(
+        s,
+        (cards ?? []).filter((c) => c.set_id === s.id).map(cardRowToCard),
+      ));
       return NextResponse.json({
         source: 'supabase',
-        sets: sets.map((s) => setRowToSet(
-          s,
-          (cards ?? []).filter((c) => c.set_id === s.id).map(cardRowToCard),
-        )),
+        // Union seed cards into matching DB sets: the DB may hold only
+        // admin-edited cards for a seed set (30th Celebration had 2 of
+        // 199), which must not shrink the catalog. DB card versions win.
+        sets: mergeCatalogSets(dbSets, [], SEED_SETS, { includeSeedOnlySets: false }),
         configs,
       });
     }
