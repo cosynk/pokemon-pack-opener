@@ -181,6 +181,22 @@ export default function OpenPage() {
 
       {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
 
+      {(phase === 'stack' || phase === 'results') && cfg && cards.length < cfg.cardsPerPack && (
+        <div className="mt-6 border border-gold/50 rounded-sm px-5 py-4 text-center" role="alert">
+          <p className="text-sm">
+            {cards.length === 0
+              ? 'This pack dealt no cards.'
+              : `This pack dealt only ${cards.length} of ${cfg.cardsPerPack} cards.`}
+          </p>
+          <p className="text-mute text-xs mt-1">
+            Some rarity pools for {set.name} are empty — check the set&rsquo;s cards and pack configuration in Admin.
+          </p>
+          {cards.length === 0 && (
+            <button className={`${btn} mt-4`} onClick={reset}>Open another pack</button>
+          )}
+        </div>
+      )}
+
       {godPack && (phase === 'stack' || phase === 'results') && (
         <div className="mt-8 flex justify-center" role="status">
           <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2 rounded-sm">
