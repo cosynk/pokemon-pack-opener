@@ -33,6 +33,14 @@ const DEFAULT_STATE: State = {
 
 const KEY = 'ppo-state-v1';
 
+/** Race a promise against a timeout; rejects if it doesn't settle in time. */
+function withTimeout<T>(p: PromiseLike<T>, ms: number): Promise<T> {
+  return Promise.race([
+    Promise.resolve(p),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms)),
+  ]);
+}
+
 interface Store extends State {
   ready: boolean;
   userEmail: string | null;
@@ -74,11 +82,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (ready) localStorage.setItem(KEY, JSON.stringify(state));
   }, [state, ready]);
 
+  // getSession() can hang indefinitely on Supabase auth lock (navigator.locks)
+  // contention — notably iOS Safari / multiple tabs — so every call is raced
+  // against a timeout and falls back instead of blocking the UI forever.
   const authHeaders = useCallback(async (): Promise<Record<string, string>> => {
     const sb = supabaseBrowser();
     if (!sb) return {};
-    const { data } = await sb.auth.getSession();
-    tokenRef.current = data.session?.access_token ?? null;
+    try {
+      const { data } = await withTimeout(sb.auth.getSession(), 3000);
+      tokenRef.current = data.session?.access_token ?? null;
+    } catch {
+      // Timed out or errored: fall back to the last known token (may be null).
+      // Never hang, never throw — server still enforces auth on its side.
+    }
     return tokenRef.current ? { authorization: `Bearer ${tokenRef.current}` } : {};
   }, []);
 
@@ -86,23 +102,42 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const sb = supabaseBrowser();
     if (!sb) return;
-    const sync = async () => {
-      const { data } = await sb.auth.getSession();
-      setUserEmail(data.session?.user?.email ?? null);
-      tokenRef.current = data.session?.access_token ?? null;
-      if (data.session) {
-        try {
-          const r = await fetch('/api/collection', { headers: { authorization: `Bearer ${data.session.access_token}` } });
-          if (r.ok) {
-            const j = await r.json();
-            setState((s) => ({ ...s, collection: j.collection ?? s.collection, openings: j.openings ?? s.openings }));
-          }
-        } catch { /* keep local */ }
-      }
+    let cancelled = false;
+    let runId = 0;
+
+    type SessionLike = { access_token: string; user?: { email?: string | null } } | null;
+    const applySession = async (session: SessionLike) => {
+      const run = ++runId;
+      if (cancelled) return;
+      setUserEmail(session?.user?.email ?? null);
+      tokenRef.current = session?.access_token ?? null;
+      if (!session) return;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const r = await fetch('/api/collection', {
+          headers: { authorization: `Bearer ${session.access_token}` },
+          signal: ctrl.signal,
+        }).finally(() => clearTimeout(timer));
+        if (r.ok && !cancelled && run === runId) {
+          const j = await r.json();
+          setState((s) => ({ ...s, collection: j.collection ?? s.collection, openings: j.openings ?? s.openings }));
+        }
+      } catch { /* keep local */ }
     };
-    sync();
-    const { data: sub } = sb.auth.onAuthStateChange(() => sync());
-    return () => sub.subscription.unsubscribe();
+
+    // Initial session, timeout-guarded so a hung lock can't block the UI.
+    withTimeout(sb.auth.getSession(), 3000)
+      .then(({ data }) => applySession(data.session))
+      .catch(() => { /* leave signed-out UI; auth change events can still arrive */ });
+
+    // Use the session handed to the callback — calling getSession() from
+    // inside onAuthStateChange can deadlock on the auth lock.
+    const { data: sub } = sb.auth.onAuthStateChange((_event, session) => {
+      // Defer out of the callback so supabase-js can finish its own work.
+      setTimeout(() => { if (!cancelled) void applySession(session); }, 0);
+    });
+    return () => { cancelled = true; sub.subscription.unsubscribe(); };
   }, []);
 
   const openPack = useCallback(async (setId: string): Promise<CardT[]> => {
@@ -171,7 +206,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     saveConfig: (cfg) => setState((s) => ({ ...s, configs: { ...s.configs, [cfg.setId]: cfg } })),
     addImport: (r) => setState((s) => ({ ...s, imports: [r, ...s.imports] })),
     setSite: (site) => setState((s) => ({ ...s, site })),
-    signOut: async () => { await supabaseBrowser()?.auth.signOut(); setUserEmail(null); },
+    signOut: async () => {
+      try {
+        const sb = supabaseBrowser();
+        if (sb) await withTimeout(sb.auth.signOut(), 3000);
+      } catch { /* clear local session UI regardless */ }
+      tokenRef.current = null;
+      setUserEmail(null);
+    },
   }), [state, ready, userEmail, openPack, authHeaders]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
