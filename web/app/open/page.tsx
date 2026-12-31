@@ -71,7 +71,7 @@ export default function OpenPage() {
     if (prefs.sound) playTear(reduced ? 0.45 : 1.9 * speed);
     try {
       const rolled = await openPack(set.id); // recorded once, here
-      rolled.forEach((c) => { if (c.image) { const i = new Image(); i.src = c.imageLow ?? c.image; } });
+      rolled.forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } }); // preload high-res
       setCards(rolled);
       if (reduced) { setStep('done'); setPhase('stack'); return; }
       // Seal tears, pack slides down and away, flat stack is revealed.
@@ -229,7 +229,7 @@ export default function OpenPage() {
                   onPointerCancel={isTop ? onCardUp : undefined}
                 >
                   <div className={`relative w-full h-full rounded-[10px] overflow-hidden ring-1 bg-panel shadow-[0_24px_50px_rgba(0,0,0,.7)] ${isTop && tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
-                    <CardFace card={card} />
+                    <CardFace card={card} eager />
                     {isTop && tier >= 2 && phase === 'stack' && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
                   </div>
                 </div>
