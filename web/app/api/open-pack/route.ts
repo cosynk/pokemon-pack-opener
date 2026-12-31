@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { SEED_SETS } from '@/lib/data';
 import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
-import { rollPack } from '@/lib/engine';
+import { rollPackDetailed } from '@/lib/engine';
 import { supabaseAdmin, userFromRequest } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   const { data: cfgRow } = await admin.from('pack_configs').select('config').eq('set_id', set.id).maybeSingle();
   if (cfgRow?.config) cfg = cfgRow.config;
 
-  const cards = rollPack(set, cfg);
+  const { cards, godPack } = rollPackDetailed(set, cfg);
   const { data: opening, error } = await admin
     .from('openings').insert({ user_id: user.id, set_id: set.id }).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
@@ -43,5 +43,5 @@ export async function POST(req: Request) {
       await admin.from('collections').insert({ user_id: user.id, card_id: c.id, set_id: set.id, quantity: 1 });
     }
   }
-  return NextResponse.json({ openingId: opening.id, cardIds: cards.map((c) => c.id) });
+  return NextResponse.json({ openingId: opening.id, cardIds: cards.map((c) => c.id), godPack });
 }
