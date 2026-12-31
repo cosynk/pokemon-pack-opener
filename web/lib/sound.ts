@@ -17,19 +17,78 @@ function tone(freq: number, start: number, dur: number, gain = 0.06, type: Oscil
   o.start(a.currentTime + start); o.stop(a.currentTime + start + dur);
 }
 
-export function playRip() {
-  const a = ac(); if (!a) return;
-  const len = a.sampleRate * 0.35;
-  const buf = a.createBuffer(1, len, a.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const src = a.createBufferSource(); src.buffer = buf;
-  const f = a.createBiquadFilter(); f.type = 'bandpass';
-  f.frequency.setValueAtTime(900, a.currentTime);
-  f.frequency.exponentialRampToValueAtTime(2400, a.currentTime + 0.3);
-  const g = a.createGain(); g.gain.value = 0.12;
+let noiseBuf: AudioBuffer | null = null;
+function noise(a: AudioContext): AudioBuffer {
+  if (!noiseBuf) {
+    noiseBuf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuf;
+}
+
+/** One short filtered-noise burst — a single foil crinkle crackle. */
+function crackle(a: AudioContext, at: number, dur: number, freq: number, gain: number, q = 1.1) {
+  const src = a.createBufferSource(); src.buffer = noise(a);
+  src.playbackRate.value = 0.8 + Math.random() * 0.5;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  const g = a.createGain();
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(gain, at + dur * 0.25);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   src.connect(f).connect(g).connect(a.destination);
-  src.start();
+  src.start(at, Math.random() * 1.5); src.stop(at + dur + 0.02);
+}
+
+/**
+ * Realistic foil tearing: a sustained band-passed noise rip whose pitch
+ * climbs as the seal gives way, layered with random crinkle crackles.
+ * Plays across the rip and continues while the pack slides down.
+ */
+export function playTear(duration = 1.4) {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime;
+  const dur = Math.max(0.25, duration);
+  // Main rip body
+  const src = a.createBufferSource(); src.buffer = noise(a); src.loop = true;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7;
+  f.frequency.setValueAtTime(700, t);
+  f.frequency.exponentialRampToValueAtTime(2600, t + dur * 0.45);
+  f.frequency.exponentialRampToValueAtTime(1100, t + dur);
+  const g = a.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.16, t + 0.06);
+  g.gain.setValueAtTime(0.16, t + dur * 0.55);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t); src.stop(t + dur + 0.05);
+  // Crinkle crackles scattered through the tear, thinning out at the end
+  const count = Math.round(26 * dur);
+  for (let i = 0; i < count; i++) {
+    const at = t + Math.pow(Math.random(), 0.8) * dur;
+    crackle(a, at, 0.03 + Math.random() * 0.07, 1400 + Math.random() * 3200, 0.05 + Math.random() * 0.09);
+  }
+  // Final foil snap as the seal separates
+  crackle(a, t + dur * 0.42, 0.16, 3400, 0.14, 0.6);
+}
+
+export function playRip() { playTear(0.55); }
+
+/** Soft whoosh of one card sliding out of the pack. */
+export function playCardSlide() {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime;
+  const src = a.createBufferSource(); src.buffer = noise(a);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+  f.frequency.setValueAtTime(650, t);
+  f.frequency.exponentialRampToValueAtTime(1900, t + 0.16);
+  const g = a.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.055, t + 0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t, Math.random()); src.stop(t + 0.22);
+  crackle(a, t + 0.02, 0.05, 2600 + Math.random() * 1400, 0.03);
 }
 
 export function playFlip() { tone(520, 0, 0.08, 0.03, 'triangle'); }
