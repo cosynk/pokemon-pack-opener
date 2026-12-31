@@ -118,6 +118,13 @@ export function InspectModal({ card, qty, onClose }: { card: CardT; qty?: number
   );
 }
 
+/** The actual Pokémon card back (supplied by Chase), served from /public. Fills its 63:88 parent. */
+export function CardBack({ className = '' }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/card-back.jpg" alt="Pokémon card back" draggable={false}
+    className={`w-full h-full object-cover select-none ${className}`} />;
+}
+
 /** Chase's exact booster artwork (cropped margins only), served from /public. */
 export function PackArt({ art, className }: { art: string; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
