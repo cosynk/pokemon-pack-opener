@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { DEFAULT_PACK_CONFIG, MEASURED_RATES, validatePackConfig } from '@/lib/pack-config';
 import { mulberry32, rollPack } from '@/lib/engine';
@@ -16,31 +16,61 @@ interface Staged { set: SetT; report: Record<string, unknown> & {
 export default function AdminPage() {
   const store = useStore();
   const [tab, setTab] = useState<(typeof TABS)[number]>('Overview');
-  const [gate, setGate] = useState<{ mode: string; admin: boolean; message?: string } | null>(null);
+  const [gate, setGate] = useState<{ mode: string; admin: boolean; message?: string; error?: boolean } | null>(null);
   const [notice, setNotice] = useState('');
+  const gateRun = useRef(0);
 
-  useEffect(() => {
-    (async () => {
+  // Gate check must never hang on "Checking admin access…": authHeaders is
+  // timeout-guarded in the store, the fetch aborts after 8s, and any failure
+  // lands on a locked screen with a Retry button instead of spinning forever.
+  const checkGate = useCallback(async () => {
+    const run = ++gateRun.current;
+    setGate(null);
+    try {
       const headers = await store.authHeaders();
-      const r = await fetch('/api/admin/me', { headers });
-      setGate(await r.json());
-    })();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const r = await fetch('/api/admin/me', { headers, signal: ctrl.signal })
+        .finally(() => clearTimeout(timer));
+      const j = await r.json().catch(() => null);
+      if (run !== gateRun.current) return; // stale run (user changed / retry)
+      if (!r.ok || !j) throw new Error(`Admin check failed (${r.status})`);
+      setGate(j);
+    } catch {
+      if (run !== gateRun.current) return;
+      setGate({
+        mode: 'locked', admin: false, error: true,
+        message: 'Could not verify admin access — the check timed out or the connection failed. '
+          + 'If you are signed in, tap Retry. If it keeps failing, sign in again.',
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store.userEmail]);
+
+  useEffect(() => {
+    void checkGate();
+    return () => { gateRun.current++; }; // invalidate in-flight run on change/unmount
+  }, [checkGate]);
 
   const localMode = gate?.mode === 'local-unconfigured';
   const locked = gate !== null && !localMode && !gate.admin;
 
   async function persist(path: string, body: unknown, method = 'POST') {
     if (!store.backendConfigured) return; // local mode: localStorage only
-    const headers = await store.authHeaders();
-    const r = await fetch(path, {
-      method, headers: { 'content-type': 'application/json', ...headers },
-      body: JSON.stringify(body),
-    });
-    if (!r.ok) {
-      const j = await r.json().catch(() => ({}));
-      setNotice(`Server save failed: ${j.error ?? r.status}. Local copy kept.`);
+    try {
+      const headers = await store.authHeaders();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch(path, {
+        method, headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body), signal: ctrl.signal,
+      }).finally(() => clearTimeout(timer));
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        setNotice(`Server save failed: ${j.error ?? r.status}. Local copy kept.`);
+      }
+    } catch {
+      setNotice('Server save failed: request timed out or connection failed. Local copy kept.');
     }
   }
 
@@ -55,6 +85,9 @@ export default function AdminPage() {
           Admin access is checked on the server against the ADMIN_EMAILS allowlist.
           <a href="/login" className="text-gold hover:underline ml-1">Sign in</a> with an admin account to continue.
         </p>
+        {gate.error && (
+          <button onClick={() => void checkGate()} className={`${btnGhost} mt-5`}>Retry admin check</button>
+        )}
       </div>
     );
   }
@@ -255,7 +288,7 @@ function AddSet({ persist, setNotice }: { persist: Persist; setNotice: (s: strin
               <div key={c.id} className="text-[10px] text-mute">
                 {c.image
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={c.imageLow ?? c.image} alt={c.name} className="w-full aspect-[63/88] object-cover rounded-[2px]" />
+                  ? <img src={c.imageLow ?? c.image} alt={c.name} loading="lazy" decoding="async" className="w-full aspect-[63/88] object-cover rounded-[2px]" />
                   : <div className="w-full aspect-[63/88] bg-panel border border-line flex items-center justify-center text-center p-1">{c.name}</div>}
                 #{c.localId} {c.name}
               </div>
