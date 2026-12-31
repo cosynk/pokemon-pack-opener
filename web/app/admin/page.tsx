@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { DEFAULT_PACK_CONFIG, MEASURED_RATES, validatePackConfig } from '@/lib/pack-config';
-import { mulberry32, rollPack } from '@/lib/engine';
+import { mulberry32, rollPackDetailed } from '@/lib/engine';
+import { basicEnergyCards, hasBasicEnergy } from '@/lib/basic-energy';
 import { btn, btnGhost, CardFace, input, label, SectionTitle } from '@/components/ui';
 import type { CardT, PackConfig, SetT } from '@/lib/types';
 
@@ -368,6 +369,16 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
     ? missingAll.filter(({ card }) => matches(card))
     : set.cards.filter(matches).slice(0, 60).map((c) => ({ card: c, setId: set.id, setName: set.name }));
 
+  async function addBasicEnergy() {
+    const energy = basicEnergyCards(set.id).filter(
+      (c) => !set.cards.some((x) => x.id === c.id));
+    for (const card of energy) {
+      saveCard(set.id, card);
+      await persist('/api/admin/cards', { setId: set.id, card });
+    }
+    setNotice(`Added ${energy.length} Basic Energy cards to ${set.name} (typographic tiles — paste real image URLs to add artwork).`);
+  }
+
   async function saveImageUrl(rowSetId: string, card: CardT) {
     const url = (imageUrls[card.id] ?? '').trim();
     if (!url) return;
@@ -404,7 +415,18 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
             });
           }}>Add card</button>
         )}
+        {!missingOnly && !hasBasicEnergy(set.cards) && (
+          <button className={btnGhost} onClick={() => void addBasicEnergy()}>
+            Add Basic Energy cards
+          </button>
+        )}
       </div>
+      {!missingOnly && !hasBasicEnergy(set.cards) && (
+        <p className="text-xs text-mute mb-4">
+          {set.name} has no Basic Energy cards — an Energy slot in its pack config would come up empty.
+          Add the 8 standard Basic Energy (typographic tiles, no fake artwork).
+        </p>
+      )}
 
       {missingOnly && (
         <div className="flex flex-wrap items-center gap-3 mb-5">
@@ -515,16 +537,25 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
   if (!set) return <p className="text-mute text-sm">No sets yet.</p>;
   const errors = validatePackConfig(cfg);
 
+  const god = cfg.godPack ?? { chancePercent: 0, composition: [] };
+  const setGod = (patch: Partial<typeof god>) => setCfg({ ...cfg, godPack: { ...god, ...patch } });
+
   function runSim() {
     const rng = mulberry32(42);
     const N = 20000;
     const hits: Record<string, number> = {};
+    let godPacks = 0;
     for (let i = 0; i < N; i++) {
-      const pack = rollPack(set, cfg, rng);
-      for (const r of new Set(pack.map((c) => c.slotRarity))) hits[r] = (hits[r] ?? 0) + 1;
+      const rolled = rollPackDetailed(set, cfg, rng);
+      if (rolled.godPack) godPacks++;
+      for (const r of new Set(rolled.cards.map((c) => c.slotRarity))) hits[r] = (hits[r] ?? 0) + 1;
     }
-    setSim(Object.entries(hits).sort((a, b) => b[1] - a[1])
-      .map(([r, n]) => `${r}: ${((n / N) * 100).toFixed(2)}% of packs`).join('\n'));
+    const lines = Object.entries(hits).sort((a, b) => b[1] - a[1])
+      .map(([r, n]) => `${r}: ${((n / N) * 100).toFixed(2)}% of packs`);
+    if (god.chancePercent > 0) {
+      lines.push(`God packs: ${godPacks} in ${N.toLocaleString()} packs${godPacks > 0 ? ` (about 1 in ${Math.round(N / godPacks).toLocaleString()})` : ''}`);
+    }
+    setSim(lines.join('\n'));
   }
 
   return (
@@ -583,6 +614,44 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
           })}>+ Add outcome</button>
         </div>
       ))}
+
+      <div className="border border-line rounded-sm p-4 mb-3">
+        <div className="flex flex-wrap items-end gap-3 mb-3">
+          <div>
+            <label className={label}>God pack chance %</label>
+            <input type="number" step="0.001" min={0} max={100} className={`${input} w-36`} value={god.chancePercent}
+              aria-label="God pack chance percent"
+              onChange={(e) => setGod({ chancePercent: Number(e.target.value) })} />
+          </div>
+          <span className="text-sm text-mute pb-2">
+            {god.chancePercent > 0
+              ? `≈ 1 in ${Math.round(100 / god.chancePercent).toLocaleString()} packs`
+              : 'Disabled — set a chance above 0 to enable'}
+          </span>
+        </div>
+        <p className="text-xs text-mute mb-3">
+          On a god pack, the composition below replaces the normal slots (a Basic Energy is still
+          appended when the config has an energy-only slot). Cards are distinct, dealt in composition order.
+        </p>
+        {god.composition.map((part, pi) => (
+          <div key={pi} className="flex gap-2 mb-2">
+            <input className={input} value={part.rarity} aria-label="God pack rarity" placeholder="Rarity"
+              onChange={(e) => setGod({
+                composition: god.composition.map((x, j) => j === pi ? { ...x, rarity: e.target.value } : x),
+              })} />
+            <input type="number" min={1} step={1} className={`${input} w-28`} value={part.count} aria-label="God pack count"
+              onChange={(e) => setGod({
+                composition: god.composition.map((x, j) => j === pi ? { ...x, count: Number(e.target.value) } : x),
+              })} />
+            <button className="text-red-400 text-sm px-2" onClick={() => setGod({
+              composition: god.composition.filter((_, j) => j !== pi),
+            })}>Remove</button>
+          </div>
+        ))}
+        <button className="text-sm text-mute hover:text-white" onClick={() => setGod({
+          composition: [...god.composition, { rarity: 'Special Illustration Rare', count: 1 }],
+        })}>+ Add composition row</button>
+      </div>
 
       <div className="mb-5">
         <label className={label}>Odds source / disclosure</label>
