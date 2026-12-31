@@ -21,6 +21,7 @@ export default function OpenPage() {
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState<Step>('rip');
   const [cards, setCards] = useState<CardT[]>([]);
+  const [godPack, setGodPack] = useState(false);
   const [index, setIndex] = useState(0); // top card of the flat stack
   const [inspect, setInspect] = useState<CardT | null>(null);
   const [error, setError] = useState('');
@@ -71,15 +72,16 @@ export default function OpenPage() {
     if (prefs.sound) playTear(reduced ? 0.45 : 1.9 * speed);
     try {
       const rolled = await openPack(set.id); // recorded once, here
-      rolled.forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } }); // preload high-res
-      setCards(rolled);
+      rolled.cards.forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } }); // preload high-res
+      setCards(rolled.cards);
+      setGodPack(rolled.godPack);
       if (reduced) { setStep('done'); setPhase('stack'); return; }
       // Seal tears, pack slides down and away, flat stack is revealed.
       later(() => setStep('slide'), 520 * speed);
       later(() => { setStep('done'); setPhase('stack'); }, 1500 * speed);
     } catch (e) {
       openedRef.current = false;
-      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setIndex(0);
+      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setGodPack(false); setIndex(0);
       setError(e instanceof Error ? e.message : 'Could not open pack');
     }
   }
@@ -147,7 +149,7 @@ export default function OpenPage() {
     timers.current = [];
     openedRef.current = false;
     hitPlayed.current = new Set();
-    setCards([]); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
+    setCards([]); setGodPack(false); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
   }
 
   if (!set) return <p className="py-16 text-mute">No published sets yet. Publish one in Admin.</p>;
@@ -178,6 +180,14 @@ export default function OpenPage() {
       </div>
 
       {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
+
+      {godPack && (phase === 'stack' || phase === 'results') && (
+        <div className="mt-8 flex justify-center" role="status">
+          <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2 rounded-sm">
+            God Pack
+          </p>
+        </div>
+      )}
 
       {/* Stage */}
       <div className="relative mt-10 flex justify-center" style={{ minHeight: phase === 'results' ? undefined : 'min(112vw, 560px)' }}>
@@ -375,6 +385,12 @@ export default function OpenPage() {
               ))}
             </tbody>
           </table>
+          {cfg.godPack && cfg.godPack.chancePercent > 0 && (
+            <p className="text-xs text-mute mt-3">
+              God pack: {cfg.godPack.chancePercent}% of packs (about 1 in {Math.round(100 / cfg.godPack.chancePercent).toLocaleString()})
+              {' '}— {cfg.godPack.composition.map((p) => `${p.count}× ${p.rarity}`).join(' + ')} instead of the normal slots.
+            </p>
+          )}
         </details>
       )}
 
