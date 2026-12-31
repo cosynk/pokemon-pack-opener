@@ -82,6 +82,38 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (ready) localStorage.setItem(KEY, JSON.stringify(state));
   }, [state, ready]);
 
+  // Hydrate catalog + pack configs from the server. Published server sets
+  // and their configs are authoritative (a config saved in Admin on one
+  // device must apply everywhere); local-only sets (unpublished drafts),
+  // collection, openings and prefs are preserved. Seed/empty/error
+  // responses leave local state untouched (guest/local mode).
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const r = await fetch('/api/sets', { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+        if (!r.ok || cancelled) return;
+        const j = await r.json();
+        if (cancelled || j.source !== 'supabase' || !Array.isArray(j.sets) || j.sets.length === 0) return;
+        const serverSets = j.sets as SetT[];
+        const serverConfigs = (j.configs ?? {}) as Record<string, PackConfig>;
+        setState((s) => {
+          const serverIds = new Set(serverSets.map((x) => x.id));
+          return {
+            ...s,
+            // Server sets first (authoritative), keep local-only drafts after.
+            sets: [...serverSets, ...s.sets.filter((x) => !serverIds.has(x.id))],
+            // Server configs win per set; local configs for other sets stay.
+            configs: { ...s.configs, ...serverConfigs },
+          };
+        });
+      } catch { /* offline / guest: keep local catalog + configs */ }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
   // getSession() can hang indefinitely on Supabase auth lock (navigator.locks)
   // contention — notably iOS Safari / multiple tabs — so every call is raced
   // against a timeout and falls back instead of blocking the UI forever.

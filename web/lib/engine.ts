@@ -54,7 +54,10 @@ function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | n
   const pools = poolByRarity(set);
   const needed = new Map<string, number>();
   for (const part of god.composition) {
-    if (!part.rarity || !Number.isInteger(part.count) || part.count < 1) return null;
+    if (!part.rarity || !Number.isInteger(part.count) || part.count < 1) {
+      console.warn(`dealGodPack: invalid composition entry ${JSON.stringify(part)} — normal pack dealt.`);
+      return null;
+    }
     needed.set(part.rarity, (needed.get(part.rarity) ?? 0) + part.count);
   }
   // Append Energy only when the pool can cover it on top of the composition;
@@ -64,7 +67,14 @@ function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | n
     && (pools.get('Basic Energy')?.length ?? 0) > (needed.get('Basic Energy') ?? 0);
   if (hasEnergySlot) needed.set('Basic Energy', (needed.get('Basic Energy') ?? 0) + 1);
   for (const [rarity, count] of needed) {
-    if ((pools.get(rarity)?.length ?? 0) < count) return null;
+    const poolSize = pools.get(rarity)?.length ?? 0;
+    if (poolSize < count) {
+      console.warn(
+        `dealGodPack: god pack rolled but pool too small — need ${count} x "${rarity}", ` +
+        `set "${set.id}" has ${poolSize}. Check the rarity spelling in Admin → Pack Configurations ` +
+        `(available: ${[...pools.keys()].join(', ')}). Normal pack dealt.`);
+      return null;
+    }
   }
   // Sample each rarity once so repeated composition entries stay distinct.
   const sampled = new Map<string, CardT[]>();
