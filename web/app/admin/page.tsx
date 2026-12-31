@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { DEFAULT_PACK_CONFIG, MEASURED_RATES, validatePackConfig } from '@/lib/pack-config';
 import { mulberry32, rollPack } from '@/lib/engine';
-import { btn, btnGhost, input, label, SectionTitle } from '@/components/ui';
+import { btn, btnGhost, CardFace, input, label, SectionTitle } from '@/components/ui';
 import type { CardT, PackConfig, SetT } from '@/lib/types';
 
 const TABS = ['Overview', 'Manage Sets', 'Add New Set', 'Manage Cards', 'Pack Configurations', 'Pull Rates', 'Import History', 'Website Settings'] as const;
@@ -16,6 +16,7 @@ interface Staged { set: SetT; report: Record<string, unknown> & {
 export default function AdminPage() {
   const store = useStore();
   const [tab, setTab] = useState<(typeof TABS)[number]>('Overview');
+  const [missingOnly, setMissingOnly] = useState(false);
   const [gate, setGate] = useState<{ mode: string; admin: boolean; message?: string; error?: boolean } | null>(null);
   const [notice, setNotice] = useState('');
   const gateRun = useRef(0);
@@ -109,10 +110,10 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {tab === 'Overview' && <Overview />}
+      {tab === 'Overview' && <Overview onViewMissing={() => { setMissingOnly(true); setTab('Manage Cards'); }} />}
       {tab === 'Manage Sets' && <ManageSets persist={persist} setNotice={setNotice} />}
       {tab === 'Add New Set' && <AddSet persist={persist} setNotice={setNotice} />}
-      {tab === 'Manage Cards' && <ManageCards persist={persist} setNotice={setNotice} />}
+      {tab === 'Manage Cards' && <ManageCards persist={persist} setNotice={setNotice} missingOnly={missingOnly} setMissingOnly={setMissingOnly} />}
       {tab === 'Pack Configurations' && <PackConfigs persist={persist} setNotice={setNotice} />}
       {tab === 'Pull Rates' && <PullRates />}
       {tab === 'Import History' && <ImportHistory />}
@@ -123,20 +124,42 @@ export default function AdminPage() {
 
 type Persist = (path: string, body: unknown, method?: string) => Promise<void>;
 
-function Overview() {
+function Overview({ onViewMissing }: { onViewMissing: () => void }) {
   const { sets, openings, collection, imports } = useStore();
+  const missingBySet = sets
+    .map((s) => ({ name: s.name, n: s.cards.filter((c) => !c.image).length }))
+    .filter((x) => x.n > 0);
+  const missingTotal = missingBySet.reduce((n, x) => n + x.n, 0);
   const rows: [string, string | number][] = [
     ['Sets', sets.length],
     ['Published sets', sets.filter((s) => s.published).length],
     ['Total cards', sets.reduce((n, s) => n + s.cards.length, 0)],
-    ['Cards missing images', sets.reduce((n, s) => n + s.cards.filter((c) => !c.image).length, 0)],
     ['Packs opened (this browser/account)', openings.length],
     ['Unique cards collected', Object.keys(collection).length],
     ['Imports staged', imports.length],
   ];
   return (
     <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {rows.map(([k, v]) => (
+      {rows.slice(0, 3).map(([k, v]) => (
+        <div key={k} className="border-t border-line pt-3">
+          <dt className="text-xs text-mute uppercase tracking-widest">{k}</dt>
+          <dd className="text-2xl font-semibold mt-1">{v}</dd>
+        </div>
+      ))}
+      <button type="button" onClick={onViewMissing}
+        className="border-t border-line pt-3 text-left group cursor-pointer"
+        aria-label={`View all ${missingTotal} cards missing images`}>
+        <dt className="text-xs text-mute uppercase tracking-widest group-hover:text-white transition-colors">
+          Cards missing images <span className="text-gold normal-case tracking-normal">View →</span>
+        </dt>
+        <dd className="text-2xl font-semibold mt-1 group-hover:text-gold transition-colors">{missingTotal}</dd>
+        {missingBySet.length > 0 && (
+          <dd className="text-xs text-mute mt-1">
+            {missingBySet.map((x) => `${x.name}: ${x.n}`).join(' · ')}
+          </dd>
+        )}
+      </button>
+      {rows.slice(3).map(([k, v]) => (
         <div key={k} className="border-t border-line pt-3">
           <dt className="text-xs text-mute uppercase tracking-widest">{k}</dt>
           <dd className="text-2xl font-semibold mt-1">{v}</dd>
@@ -322,36 +345,86 @@ function AddSet({ persist, setNotice }: { persist: Persist; setNotice: (s: strin
   );
 }
 
-function ManageCards({ persist, setNotice }: { persist: Persist; setNotice: (s: string) => void }) {
+function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
+  persist: Persist; setNotice: (s: string) => void;
+  missingOnly: boolean; setMissingOnly: (v: boolean) => void;
+}) {
   const { sets, saveCard, deleteCard } = useStore();
   const [setId, setSetId] = useState(sets[0]?.id ?? '');
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<CardT | null>(null);
+  const [editingSetId, setEditingSetId] = useState('');
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
   const set = sets.find((s) => s.id === setId) ?? sets[0];
   if (!set) return <p className="text-mute text-sm">No sets yet.</p>;
-  const shown = set.cards.filter((c) =>
-    c.name.toLowerCase().includes(query.toLowerCase()) || c.localId.includes(query)).slice(0, 60);
+
+  const matches = (c: CardT) =>
+    c.name.toLowerCase().includes(query.toLowerCase()) || c.localId.includes(query);
+  // Missing-images mode spans every set so the Overview count and this list
+  // always agree; normal mode stays scoped to the selected set.
+  const missingAll = sets.flatMap((s) =>
+    s.cards.filter((c) => !c.image).map((c) => ({ card: c, setId: s.id, setName: s.name })));
+  const rows = missingOnly
+    ? missingAll.filter(({ card }) => matches(card))
+    : set.cards.filter(matches).slice(0, 60).map((c) => ({ card: c, setId: set.id, setName: set.name }));
+
+  async function saveImageUrl(rowSetId: string, card: CardT) {
+    const url = (imageUrls[card.id] ?? '').trim();
+    if (!url) return;
+    const next = { ...card, image: url, imageLow: url };
+    saveCard(rowSetId, next);
+    await persist('/api/admin/cards', { setId: rowSetId, card: next });
+    setImageUrls((m) => ({ ...m, [card.id]: '' }));
+    setNotice(`Image saved for ${card.name}.`);
+  }
 
   return (
     <div>
-      <div className="flex flex-wrap gap-3 mb-5">
+      <div className="flex flex-wrap gap-3 mb-5 items-center">
         <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm" value={set.id}
+          disabled={missingOnly}
           onChange={(e) => setSetId(e.target.value)}>
           {sets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
         <input className={`${input} max-w-56`} placeholder="Search name or number" value={query}
           onChange={(e) => setQuery(e.target.value)} />
-        <button className={btnGhost} onClick={() => setEditing({
-          id: `${set.id}-new-${Date.now()}`, localId: '', name: '', rarity: 'Common', slotRarity: 'Common',
-          category: 'Pokemon', types: [], illustrator: null, hp: null, stage: null, image: null, imageLow: null,
-        })}>Add card</button>
+        <button type="button" aria-pressed={missingOnly}
+          className={missingOnly
+            ? 'bg-white text-black border border-white px-4 py-2 text-sm rounded-sm'
+            : btnGhost}
+          onClick={() => setMissingOnly(!missingOnly)}>
+          Missing images only ({missingAll.length})
+        </button>
+        {!missingOnly && (
+          <button className={btnGhost} onClick={() => {
+            setEditingSetId(set.id);
+            setEditing({
+              id: `${set.id}-new-${Date.now()}`, localId: '', name: '', rarity: 'Common', slotRarity: 'Common',
+              category: 'Pokemon', types: [], illustrator: null, hp: null, stage: null, image: null, imageLow: null,
+            });
+          }}>Add card</button>
+        )}
       </div>
+
+      {missingOnly && (
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <p className="text-sm">
+            <span className="font-semibold">{rows.length}</span>
+            <span className="text-mute"> of {missingAll.length} cards without images, across all sets</span>
+          </p>
+          <button type="button" className="text-sm text-gold hover:underline"
+            onClick={() => setMissingOnly(false)}>
+            Clear filter — show all cards
+          </button>
+        </div>
+      )}
 
       {editing && (
         <form className="grid sm:grid-cols-3 gap-4 border border-line rounded-sm p-5 mb-6" onSubmit={async (e) => {
           e.preventDefault();
-          saveCard(set.id, editing);
-          await persist('/api/admin/cards', { setId: set.id, card: editing });
+          const targetSetId = editingSetId || set.id;
+          saveCard(targetSetId, editing);
+          await persist('/api/admin/cards', { setId: targetSetId, card: editing });
           setEditing(null); setNotice('Card saved.');
         }}>
           {([['name', 'Name'], ['localId', 'Card number'], ['slotRarity', 'Slot rarity'], ['rarity', 'Printed rarity'],
@@ -370,26 +443,60 @@ function ManageCards({ persist, setNotice }: { persist: Persist; setNotice: (s: 
         </form>
       )}
 
-      <ul className="divide-y divide-line border-y border-line">
-        {shown.map((c) => (
-          <li key={c.id} className="py-2.5 flex items-center gap-4 text-sm">
-            <span className="text-mute w-14">#{c.localId || '—'}</span>
-            <span className="font-medium">{c.name}</span>
-            <span className="text-mute">{c.slotRarity}</span>
-            {!c.image && <span className="text-gold text-xs">no image</span>}
-            <span className="ml-auto flex gap-2">
-              <button className="text-mute hover:text-white" onClick={() => setEditing({ ...c })}>Edit</button>
-              <button className="text-red-400 hover:text-red-300" onClick={async () => {
-                if (!confirm(`Remove ${c.name} #${c.localId}?`)) return;
-                deleteCard(set.id, c.id);
-                await persist('/api/admin/cards', { id: c.id }, 'DELETE');
-                setNotice('Card removed.');
-              }}>Remove</button>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-mute mt-3">Showing {shown.length} of {set.cards.length} — search to narrow.</p>
+      {rows.length === 0 ? (
+        <p className="text-sm text-mute py-8">
+          {missingOnly
+            ? 'No cards are missing images. Every card has one.'
+            : 'No cards match that search.'}
+        </p>
+      ) : (
+        <ul className="divide-y divide-line border-y border-line">
+          {rows.map(({ card: c, setId: rowSetId, setName }) => (
+            <li key={`${rowSetId}-${c.id}`} className="py-3 text-sm">
+              <div className="flex items-center gap-4">
+                <div className="w-11 shrink-0 aspect-[63/88] rounded-[3px] overflow-hidden bg-panel ring-1 ring-line">
+                  <CardFace card={c} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <span className="text-mute">#{c.localId || '—'}</span>
+                    <span className="font-medium">{c.name}</span>
+                    <span className="text-mute">{c.rarity ?? c.slotRarity}</span>
+                    {!c.image && <span className="text-gold text-xs">no image</span>}
+                  </div>
+                  <div className="text-xs text-mute mt-0.5">{setName}</div>
+                </div>
+                <span className="ml-auto flex gap-3 shrink-0">
+                  <button className="text-mute hover:text-white"
+                    onClick={() => { setEditingSetId(rowSetId); setEditing({ ...c }); }}>Edit</button>
+                  <button className="text-red-400 hover:text-red-300" onClick={async () => {
+                    if (!confirm(`Remove ${c.name} #${c.localId}?`)) return;
+                    deleteCard(rowSetId, c.id);
+                    await persist('/api/admin/cards', { id: c.id }, 'DELETE');
+                    setNotice('Card removed.');
+                  }}>Remove</button>
+                </span>
+              </div>
+              {!c.image && (
+                <form className="flex gap-2 mt-2.5 ml-[3.75rem]" onSubmit={(e) => {
+                  e.preventDefault(); void saveImageUrl(rowSetId, c);
+                }}>
+                  <input className={`${input} flex-1 min-w-0`} type="url" inputMode="url"
+                    placeholder="Paste real image URL…"
+                    aria-label={`Image URL for ${c.name}`}
+                    value={imageUrls[c.id] ?? ''}
+                    onChange={(e) => setImageUrls((m) => ({ ...m, [c.id]: e.target.value }))} />
+                  <button className={btnGhost} type="submit"
+                    disabled={!(imageUrls[c.id] ?? '').trim()}>Save image</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!missingOnly && (
+        <p className="text-xs text-mute mt-3">Showing {rows.length} of {set.cards.length} — search to narrow.</p>
+      )}
     </div>
   );
 }
