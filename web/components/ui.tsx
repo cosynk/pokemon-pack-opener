@@ -41,7 +41,7 @@ export function Footer() {
     <footer className="border-t border-line mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-xs text-mute leading-relaxed">
         Fan-made pack simulator. Not affiliated with Nintendo, Creatures Inc., GAME FREAK inc., or The Pokémon Company.
-        Pokémon and Pokémon character names are trademarks of Nintendo. Card data and images via TCGdex.
+        Pokémon and Pokémon character names are trademarks of Nintendo. Card data via TCGdex; card images via TCGplayer.
         Pull rates are measured estimates from community pack openings — The Pokémon Company publishes no official odds.
       </div>
     </footer>
@@ -53,12 +53,16 @@ const TIER_LABEL: Record<number, string> = {
 };
 
 export function CardFace({ card, owned, eager }: { card: CardT; owned?: boolean; eager?: boolean }) {
-  // Always the high-res image (TCGdex high.webp); low.webp is only a fallback
-  // if high is missing — it looks blurry at any meaningful display size.
+  // Primary image is TCGplayer's scan (660x920+, sharper than TCGdex
+  // high.webp 600x825); imageLow holds the TCGdex high.webp as fallback.
+  // TCGplayer scans have white corners, so clip with a real card corner
+  // radius (~4.5% of width) to keep them clean on the near-black UI.
   const src = card.image ?? card.imageLow;
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={`${card.name} ${card.localId}`} draggable={false}
+      style={{ borderRadius: '4.5% / 3.2%' }}
+      onError={(e) => { const el = e.currentTarget; if (card.imageLow && el.src !== card.imageLow) el.src = card.imageLow; }}
       className={`w-full h-full object-cover ${owned === false ? 'grayscale opacity-40' : ''}`}
       loading={eager ? 'eager' : 'lazy'} decoding="async" />;
   }
