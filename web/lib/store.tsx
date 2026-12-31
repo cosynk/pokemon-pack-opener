@@ -2,7 +2,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_SETS } from './data';
 import { DEFAULT_PACK_CONFIG } from './pack-config';
-import { rollPack } from './engine';
+import { rollPackDetailed, type RolledPack } from './engine';
 import { supabaseBrowser, supabaseConfigured } from './supabase';
 import type { CardT, Opening, PackConfig, Prefs, SetT } from './types';
 
@@ -45,7 +45,7 @@ interface Store extends State {
   ready: boolean;
   userEmail: string | null;
   backendConfigured: boolean;
-  openPack: (setId: string) => Promise<CardT[]>;
+  openPack: (setId: string) => Promise<RolledPack>;
   resetCollection: () => void;
   setPrefs: (p: Prefs) => void;
   saveSet: (s: SetT) => void;
@@ -140,11 +140,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => { cancelled = true; sub.subscription.unsubscribe(); };
   }, []);
 
-  const openPack = useCallback(async (setId: string): Promise<CardT[]> => {
+  const openPack = useCallback(async (setId: string): Promise<RolledPack> => {
     const set = state.sets.find((s) => s.id === setId);
     if (!set) throw new Error('Set not found');
     const cfg = state.configs[setId] ?? DEFAULT_PACK_CONFIG;
     let cards: CardT[] | null = null;
+    let godPack = false;
 
     // Server-side roll when signed in against a configured backend.
     if (supabaseConfigured && userEmail) {
@@ -160,9 +161,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           .map((id) => set.cards.find((c) => c.id === id))
           .filter(Boolean) as CardT[];
         if (cards.length !== (j.cardIds as string[]).length) cards = null;
+        else godPack = Boolean(j.godPack);
       }
     }
-    if (!cards) cards = rollPack(set, cfg);
+    if (!cards) {
+      const rolled = rollPackDetailed(set, cfg);
+      cards = rolled.cards;
+      godPack = rolled.godPack;
+    }
 
     const opening: Opening = {
       id: `op-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -175,7 +181,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       for (const c of cards!) collection[c.id] = (collection[c.id] ?? 0) + 1;
       return { ...s, collection, openings: [opening, ...s.openings] };
     });
-    return cards;
+    return { cards, godPack };
   }, [state.sets, state.configs, userEmail, authHeaders]);
 
   const value = useMemo<Store>(() => ({

@@ -27,18 +27,86 @@ export function poolByRarity(set: SetT): Map<string, CardT[]> {
   return map;
 }
 
+export interface RolledPack {
+  cards: CardT[];
+  godPack: boolean;
+}
+
+/** Sample `count` distinct cards from a pool (partial Fisher–Yates). */
+function sampleDistinct(pool: CardT[], count: number, rng: () => number): CardT[] {
+  const copy = [...pool];
+  for (let i = 0; i < count; i++) {
+    const j = i + Math.floor(rng() * (copy.length - i));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, count);
+}
+
+/**
+ * Try to deal a god pack: composition cards (distinct, in composition
+ * order), plus 1 Basic Energy appended when the normal config has a slot
+ * whose outcomes are only 'Basic Energy'. Returns null when any rarity
+ * pool is too small, so the caller falls back to a normal pack.
+ */
+function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | null {
+  const god = cfg.godPack;
+  if (!god || god.composition.length === 0) return null;
+  const pools = poolByRarity(set);
+  const needed = new Map<string, number>();
+  for (const part of god.composition) {
+    if (!part.rarity || !Number.isInteger(part.count) || part.count < 1) return null;
+    needed.set(part.rarity, (needed.get(part.rarity) ?? 0) + part.count);
+  }
+  // Append Energy only when the pool can cover it on top of the composition;
+  // a missing Energy pool must not sink an otherwise-dealable god pack.
+  const hasEnergySlot = cfg.slots.some(
+    (s) => s.outcomes.length > 0 && s.outcomes.every((o) => o.rarity === 'Basic Energy'))
+    && (pools.get('Basic Energy')?.length ?? 0) > (needed.get('Basic Energy') ?? 0);
+  if (hasEnergySlot) needed.set('Basic Energy', (needed.get('Basic Energy') ?? 0) + 1);
+  for (const [rarity, count] of needed) {
+    if ((pools.get(rarity)?.length ?? 0) < count) return null;
+  }
+  // Sample each rarity once so repeated composition entries stay distinct.
+  const sampled = new Map<string, CardT[]>();
+  for (const [rarity, count] of needed) sampled.set(rarity, sampleDistinct(pools.get(rarity)!, count, rng));
+  const cursor = new Map<string, number>();
+  const take = (rarity: string, count: number): CardT[] => {
+    const start = cursor.get(rarity) ?? 0;
+    cursor.set(rarity, start + count);
+    return sampled.get(rarity)!.slice(start, start + count);
+  };
+  const cards: CardT[] = [];
+  for (const part of god.composition) cards.push(...take(part.rarity, part.count));
+  if (hasEnergySlot) cards.push(...take('Basic Energy', 1));
+  return cards;
+}
+
 /**
  * Roll one pack. Duplicate rule: no duplicate card IDs within a pack
  * (config.allowDuplicatesInPack=false) — matching how collated physical
  * packs avoid exact duplicates in the common slots. Draws that collide are
  * re-rolled within the same rarity pool.
+ *
+ * God packs: when cfg.godPack.chancePercent > 0, one roll happens before
+ * the normal slots; on a hit the composition replaces the whole pack
+ * (plus the Basic Energy, if the config has an energy-only slot).
  */
-export function rollPack(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): CardT[] {
+export function rollPackDetailed(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): RolledPack {
+  const god = cfg.godPack;
+  if (god && god.chancePercent > 0 && rng() * 100 < god.chancePercent) {
+    const cards = dealGodPack(set, cfg, rng);
+    if (cards) return { cards, godPack: true };
+    // Pool too small — fall through to a normal pack.
+  }
   const pools = poolByRarity(set);
   const drawn: CardT[] = [];
   const used = new Set<string>();
 
   for (const slot of cfg.slots) {
+    if (slot.outcomes.length === 0) {
+      console.warn(`rollPack: slot "${slot.name}" has no outcomes — skipped.`);
+      continue;
+    }
     for (let i = 0; i < slot.count; i++) {
       const roll = rng() * 100;
       let acc = 0;
@@ -48,7 +116,12 @@ export function rollPack(set: SetT, cfg: PackConfig, rng: () => number = cryptoR
         if (roll < acc) { rarity = o.rarity; break; }
       }
       const pool = pools.get(rarity);
-      if (!pool || pool.length === 0) throw new Error(`No cards in pool for rarity "${rarity}" (slot ${slot.name})`);
+      if (!pool || pool.length === 0) {
+        // Never break an opening over a config/data mismatch (e.g. an
+        // Energy slot on a set with no Basic Energy cards yet).
+        console.warn(`rollPack: no cards in pool for rarity "${rarity}" (slot ${slot.name}) — card skipped.`);
+        continue;
+      }
       let card = pool[Math.floor(rng() * pool.length)];
       if (!cfg.allowDuplicatesInPack) {
         let guard = 0;
@@ -58,5 +131,9 @@ export function rollPack(set: SetT, cfg: PackConfig, rng: () => number = cryptoR
       drawn.push(card);
     }
   }
-  return drawn;
+  return { cards: drawn, godPack: false };
+}
+
+export function rollPack(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): CardT[] {
+  return rollPackDetailed(set, cfg, rng).cards;
 }

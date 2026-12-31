@@ -77,5 +77,22 @@ export function validatePackConfig(cfg: PackConfig): string[] {
     if (slot.count < 1) errors.push(`Slot "${slot.name}" count must be at least 1.`);
     for (const o of slot.outcomes) if (o.weight < 0) errors.push(`Slot "${slot.name}" has a negative weight.`);
   }
+  const god = cfg.godPack;
+  if (god) {
+    if (!Number.isFinite(god.chancePercent) || god.chancePercent < 0 || god.chancePercent > 100) {
+      errors.push('God pack chance must be between 0% and 100%.');
+    } else if (god.chancePercent > 0) {
+      if (!Array.isArray(god.composition) || god.composition.length === 0) {
+        errors.push('God pack chance is above 0% but the composition is empty — add at least one rarity, or set the chance to 0 to disable god packs.');
+      } else {
+        for (const part of god.composition) {
+          if (!part.rarity?.trim()) errors.push('God pack composition has a row with no rarity name.');
+          if (!Number.isInteger(part.count) || part.count < 1) {
+            errors.push(`God pack count for "${part.rarity || '?'}" must be a whole number of at least 1.`);
+          }
+        }
+      }
+    }
+  }
   return errors;
 }

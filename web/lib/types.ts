@@ -32,6 +32,12 @@ export interface SlotConfig {
   count: number;
   outcomes: SlotOutcome[]; // weights are percentages, must sum to 100
 }
+export interface GodPackConfig {
+  /** Percent chance per pack, e.g. 0.0833 ≈ 1 in 1,200. 0 = disabled. */
+  chancePercent: number;
+  /** Cards dealt instead of the normal slots, in order. */
+  composition: { rarity: string; count: number }[];
+}
 export interface PackConfig {
   setId: string;
   cardsPerPack: number;
@@ -39,6 +45,7 @@ export interface PackConfig {
   allowDuplicatesInPack: boolean;
   oddsSource: string;
   oddsStatus: 'measured-estimate' | 'official' | 'unverified';
+  godPack?: GodPackConfig;
 }
 
 export interface Opening {
@@ -54,12 +61,14 @@ export interface Prefs {
 }
 
 export const RARITY_ORDER = [
-  'Common', 'Rare', 'Pikachu Rare', 'Double Rare', 'Illustration Rare',
-  'Classic Collection', 'Special Illustration Rare', 'Futuristic Rare', 'RGB Rare', 'Basic Energy',
+  'Common', 'Uncommon', 'Rare', 'Pikachu Rare', 'Double Rare', 'Illustration Rare',
+  'Ultra Rare', 'Classic Collection', 'Mega Attack Rare', 'Special Illustration Rare',
+  'Futuristic Rare', 'Mega Hyper Rare', 'RGB Rare', 'Basic Energy',
 ];
 
 export const RARITY_TIER: Record<string, number> = {
-  Common: 0, 'Basic Energy': 0, Rare: 1, 'Pikachu Rare': 1, 'Double Rare': 2,
-  'Illustration Rare': 3, 'Classic Collection': 3, 'Special Illustration Rare': 4,
-  'Futuristic Rare': 5, 'RGB Rare': 6,
+  Common: 0, Uncommon: 0, 'Basic Energy': 0, Rare: 1, 'Pikachu Rare': 1, 'Double Rare': 2,
+  'Illustration Rare': 3, 'Ultra Rare': 3, 'Classic Collection': 3,
+  'Mega Attack Rare': 4, 'Special Illustration Rare': 4,
+  'Futuristic Rare': 5, 'Mega Hyper Rare': 6, 'RGB Rare': 6,
 };

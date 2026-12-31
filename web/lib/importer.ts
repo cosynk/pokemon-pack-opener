@@ -1,4 +1,5 @@
 import type { CardT, SetT } from './types';
+import { ensureBasicEnergy } from './basic-energy';
 
 const TCGDEX = 'https://api.tcgdex.net/v2/en';
 
@@ -97,8 +98,17 @@ export async function importFromGalleryUrl(url: string): Promise<StagedImport> {
     seen.add(c.id);
   }
 
+  // Most sets don't list Basic Energy, but pack configs have an Energy
+  // slot — append the 8 standard energies (typographic tiles, no image).
+  const setId = slug || match.id;
+  const withEnergy = ensureBasicEnergy(cards, setId);
+  if (withEnergy.added) {
+    notes.push('Set had no Basic Energy cards — appended the 8 standard Basic Energy (no image; add real artwork URLs in Manage Cards if desired).');
+  }
+  const allCards = withEnergy.cards;
+
   const set: SetT = {
-    id: slug || match.id,
+    id: setId,
     tcgdexId: match.id,
     name: match.name,
     releaseDate: setJson.releaseDate ?? '',
@@ -107,7 +117,7 @@ export async function importFromGalleryUrl(url: string): Promise<StagedImport> {
     symbol: setJson.symbol ? `${setJson.symbol}.webp` : null,
     packArt: '/pack-art.jpg',
     published: false,
-    cards,
+    cards: allCards,
   };
 
   return {
@@ -116,9 +126,9 @@ export async function importFromGalleryUrl(url: string): Promise<StagedImport> {
       sourceUrl: url,
       galleryTitle,
       tcgdexSetId: match.id,
-      cardCount: cards.length,
-      missingImages: cards.filter((c) => !c.image).map((c) => `#${c.localId} ${c.name}`),
-      missingRarity: cards.filter((c) => !c.rarity).map((c) => `#${c.localId} ${c.name}`),
+      cardCount: allCards.length,
+      missingImages: allCards.filter((c) => !c.image).map((c) => `#${c.localId} ${c.name}`),
+      missingRarity: allCards.filter((c) => !c.rarity).map((c) => `#${c.localId} ${c.name}`),
       duplicates,
       packConfigStatus: 'Needs configuration — set a pack config before enabling openings.',
       oddsStatus: 'Unverified — no odds researched for this set yet. Configure in Pack Configurations.',
