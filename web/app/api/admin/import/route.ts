@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { importFromGalleryUrl, parseCardsCsv } from '@/lib/importer';
+import { ensureBasicEnergy } from '@/lib/basic-energy';
 import { requireAdmin, supabaseAdmin, supabaseConfigured } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +19,9 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   try {
     if (body.csv) {
-      const cards = parseCardsCsv(body.csv, body.setId ?? 'imported-set');
+      const setId = body.setId ?? 'imported-set';
+      const parsed = parseCardsCsv(body.csv, setId);
+      const { cards, added: energyAdded } = ensureBasicEnergy(parsed, setId);
       return NextResponse.json({
         set: {
           id: body.setId ?? 'imported-set', name: body.setName ?? 'Imported set',
@@ -33,7 +36,12 @@ export async function POST(req: Request) {
           duplicates: [],
           packConfigStatus: 'Needs configuration before enabling openings.',
           oddsStatus: 'Unverified — configure odds before publishing.',
-          notes: ['Imported from CSV fallback.'],
+          notes: [
+            'Imported from CSV fallback.',
+            ...(energyAdded
+              ? ['Set had no Basic Energy cards — appended the 8 standard Basic Energy (no image; add real artwork URLs in Manage Cards if desired).']
+              : []),
+          ],
         },
       });
     }
