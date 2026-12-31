@@ -1,6 +1,7 @@
 'use client';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_SETS } from './data';
+import { mergeCatalogSets } from './catalog-merge';
 import { DEFAULT_PACK_CONFIG } from './pack-config';
 import { rollPackDetailed, type RolledPack } from './engine';
 import { supabaseBrowser, supabaseConfigured } from './supabase';
@@ -72,7 +73,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const saved = JSON.parse(raw) as Partial<State>;
-        setState({ ...DEFAULT_STATE, ...saved, sets: saved.sets?.length ? saved.sets : SEED_SETS });
+        // Union with seed so a previously persisted shrunken catalog
+        // (partial DB set replacing the seed set) heals on load.
+        setState({ ...DEFAULT_STATE, ...saved, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS) });
       }
     } catch { /* fresh state */ }
     setReady(true);
@@ -82,11 +85,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (ready) localStorage.setItem(KEY, JSON.stringify(state));
   }, [state, ready]);
 
-  // Hydrate catalog + pack configs from the server. Published server sets
-  // and their configs are authoritative (a config saved in Admin on one
-  // device must apply everywhere); local-only sets (unpublished drafts),
-  // collection, openings and prefs are preserved. Seed/empty/error
-  // responses leave local state untouched (guest/local mode).
+  // Hydrate catalog + pack configs from the server. Server configs are
+  // authoritative (a config saved in Admin on one device must apply
+  // everywhere); catalog cards are union-merged (server version wins per
+  // card) so a partial DB set can never shrink the seed/local catalog.
+  // Local-only sets (unpublished drafts), collection, openings and prefs
+  // are preserved. Seed/empty/error responses leave local state untouched
+  // (guest/local mode).
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -99,16 +104,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (cancelled || j.source !== 'supabase' || !Array.isArray(j.sets) || j.sets.length === 0) return;
         const serverSets = j.sets as SetT[];
         const serverConfigs = (j.configs ?? {}) as Record<string, PackConfig>;
-        setState((s) => {
-          const serverIds = new Set(serverSets.map((x) => x.id));
-          return {
-            ...s,
-            // Server sets first (authoritative), keep local-only drafts after.
-            sets: [...serverSets, ...s.sets.filter((x) => !serverIds.has(x.id))],
-            // Server configs win per set; local configs for other sets stay.
-            configs: { ...s.configs, ...serverConfigs },
-          };
-        });
+        setState((s) => ({
+          ...s,
+          // Union by set/card id: server edits win, seed/local fill gaps,
+          // local-only drafts kept. Never shrinks a set.
+          sets: mergeCatalogSets(serverSets, s.sets, SEED_SETS),
+          // Server configs win per set; local configs for other sets stay.
+          configs: { ...s.configs, ...serverConfigs },
+        }));
       } catch { /* offline / guest: keep local catalog + configs */ }
     })();
     return () => { cancelled = true; };
