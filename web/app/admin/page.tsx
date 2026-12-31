@@ -537,6 +537,27 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
   if (!set) return <p className="text-mute text-sm">No sets yet.</p>;
   const errors = validatePackConfig(cfg);
 
+  // Non-blocking: warn when a god-pack rarity pool can't cover the
+  // composition (usually a rarity-spelling mismatch) — the engine would
+  // silently deal a normal pack instead.
+  const poolCounts = new Map<string, number>();
+  for (const c of set.cards) poolCounts.set(c.slotRarity, (poolCounts.get(c.slotRarity) ?? 0) + 1);
+  const godWarnings: string[] = [];
+  if ((cfg.godPack?.chancePercent ?? 0) > 0) {
+    const needed = new Map<string, number>();
+    for (const part of cfg.godPack!.composition) {
+      if (part.rarity) needed.set(part.rarity, (needed.get(part.rarity) ?? 0) + (part.count || 0));
+    }
+    for (const [rarity, count] of needed) {
+      const have = poolCounts.get(rarity) ?? 0;
+      if (have < count) {
+        godWarnings.push(
+          `God pack needs ${count} × "${rarity}" but this set only has ${have} — god packs will never deal. ` +
+          `Available rarities: ${[...poolCounts.keys()].sort().join(', ')}.`);
+      }
+    }
+  }
+
   const god = cfg.godPack ?? { chancePercent: 0, composition: [] };
   const setGod = (patch: Partial<typeof god>) => setCfg({ ...cfg, godPack: { ...god, ...patch } });
 
@@ -659,6 +680,9 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
           onChange={(e) => setCfg({ ...cfg, oddsSource: e.target.value })} />
       </div>
 
+      {godWarnings.length > 0 && (
+        <ul className="text-sm text-amber-400 mb-4">{godWarnings.map((w) => <li key={w}>{w}</li>)}</ul>
+      )}
       {errors.length > 0 && (
         <ul className="text-sm text-red-400 mb-4">{errors.map((e) => <li key={e}>{e}</li>)}</ul>
       )}
