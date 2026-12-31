@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { SEED_SETS } from '@/lib/data';
 import { cardRowToCard, setRowToSet } from '@/lib/db-map';
+import { mergeCatalogSets } from '@/lib/catalog-merge';
 import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
 import { rollPackDetailed } from '@/lib/engine';
 import { supabaseAdmin, userFromRequest } from '@/lib/supabase';
@@ -36,7 +37,13 @@ export async function POST(req: Request) {
   if (setRow) {
     const { data: cardRows } = await admin.from('cards').select('*').eq('set_id', setId);
     if (cardRows && cardRows.length > 0) {
-      set = setRowToSet(setRow, cardRows.map(cardRowToCard));
+      // Union seed cards in: a seed set's DB rows may be only the
+      // admin-edited subset (30th Celebration: 2 of 199 cards), and
+      // rolling from that alone deals near-empty packs. DB versions win.
+      set = mergeCatalogSets(
+        [setRowToSet(setRow, cardRows.map(cardRowToCard))],
+        [], SEED_SETS, { includeSeedOnlySets: false },
+      )[0];
     }
   }
   if (!set) {
