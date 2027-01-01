@@ -39,6 +39,14 @@ export function hitSlotIndices(cfg: PackConfig, count = 3): number[] {
   return cfg.slots
     .map((slot, i) => ({ slot, i }))
     .filter(({ slot }) => !isEnergySlot(slot))
+    // Bulk Common/Uncommon-only slots are never hit places (Sword &
+    // Shield packs have a single reverse + rare slot after 5C/3U, so
+    // their hit stack is those two slots, not the uncommons).
+    .filter(({ slot }) => !slot.outcomes.every(
+      (o) => o.rarity === 'Common' || o.rarity === 'Uncommon')
+      // Guaranteed plain-Rare slots (Celebrations) are bulk too; a
+      // guaranteed special (30th Pikachu Rare) is not.
+      && !(slot.outcomes.length === 1 && slot.outcomes[0].rarity === 'Rare'))
     .slice(-count)
     .map(({ i }) => i);
 }

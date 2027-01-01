@@ -21,6 +21,23 @@ import journeyTogether from './data/sv/journey-together.json';
 import destinedRivals from './data/sv/destined-rivals.json';
 import blackBolt from './data/sv/black-bolt.json';
 import whiteFlare from './data/sv/white-flare.json';
+import swordShield from './data/swsh/sword-shield.json';
+import rebelClash from './data/swsh/rebel-clash.json';
+import darknessAblaze from './data/swsh/darkness-ablaze.json';
+import championsPath from './data/swsh/champions-path.json';
+import vividVoltage from './data/swsh/vivid-voltage.json';
+import shiningFates from './data/swsh/shining-fates.json';
+import battleStyles from './data/swsh/battle-styles.json';
+import chillingReign from './data/swsh/chilling-reign.json';
+import evolvingSkies from './data/swsh/evolving-skies.json';
+import celebrations from './data/swsh/celebrations.json';
+import fusionStrike from './data/swsh/fusion-strike.json';
+import brilliantStars from './data/swsh/brilliant-stars.json';
+import astralRadiance from './data/swsh/astral-radiance.json';
+import pokemonGo from './data/swsh/pokemon-go.json';
+import lostOrigin from './data/swsh/lost-origin.json';
+import silverTempest from './data/swsh/silver-tempest.json';
+import crownZenith from './data/swsh/crown-zenith.json';
 import type { SetT } from './types';
 
 const seedSets = (seed as unknown as { sets: SetT[] }).sets;
@@ -46,18 +63,23 @@ const classicCollection: SetT | null = celebration
     }
   : null;
 
+const swshSets = [
+  swordShield, rebelClash, darknessAblaze, championsPath, vividVoltage, shiningFates, battleStyles, chillingReign, evolvingSkies, celebrations, fusionStrike, brilliantStars, astralRadiance, pokemonGo, lostOrigin, silverTempest, crownZenith,
+].map((j) => ({ ...(j as unknown as { set: SetT }).set, era: 'Sword & Shield' }));
+
 const svSets = [
   scarletViolet, paldeaEvolved, obsidianFlames, scarletViolet151, paradoxRift, paldeanFates, temporalForces, twilightMasquerade, shroudedFable, stellarCrown, surgingSparks, prismaticEvolutions, journeyTogether, destinedRivals, blackBolt, whiteFlare,
-].map((j) => (j as unknown as { set: SetT }).set);
+].map((j) => ({ ...(j as unknown as { set: SetT }).set, era: 'Scarlet & Violet' }));
 
 const megaSets = [
   megaEvolution, phantasmalFlames, perfectOrder, chaosRising, pitchBlack, deltaReign,
-].map((j) => (j as unknown as { set: SetT }).set);
+].map((j) => ({ ...(j as unknown as { set: SetT }).set, era: 'Mega Evolution' }));
 
 /** All seeded sets, chronological by release date. */
 export const SEED_SETS: SetT[] = [
-  ...seedSets,
-  ...(classicCollection ? [classicCollection] : []),
+  ...seedSets.map((s) => ({ ...s, era: s.era ?? '30th Celebration' })),
+  ...(classicCollection ? [{ ...classicCollection, era: '30th Celebration' }] : []),
+  ...swshSets,
   ...svSets,
   ...megaSets,
 ].sort((a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.name.localeCompare(b.name));

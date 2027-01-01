@@ -459,3 +459,232 @@ Object.assign(SEED_PACK_CONFIGS, {
       { rarity: 'Special Illustration Rare', count: 1 },
     ] } }),
 });
+
+/**
+ * Sword & Shield era pack configurations (17 sets).
+ *
+ * Standard SWSH English booster: 5 Commons, 3 Uncommons, 1 reverse holo
+ * slot, 1 rare-or-better slot, 1 Basic Energy (11 dealt cards).
+ * Specials replace the single reverse slot: Amazing Rare (Vivid Voltage,
+ * Shining Fates), Shiny Vault (Shining Fates), Trainer Gallery
+ * (Brilliant Stars onward), Galarian Gallery + Radiant (Crown Zenith),
+ * Radiant (Astral Radiance onward), Peelable Ditto (Pokémon GO).
+ * Celebrations is a 4-card all-foil pack (custom config below).
+ *
+ * Odds: TCGplayer measured studies exist only for Evolving Skies,
+ * Fusion Strike, Brilliant Stars, Astral Radiance, Lost Origin, Silver
+ * Tempest and Crown Zenith; earlier sets use labeled community counts
+ * (Elite Fourum / Poké Life aggregations / DigitalTQ). Full provenance,
+ * sample sizes and caveats: lib/data/swsh/NOTES-group-{a,b,c,d}.md.
+ * Per-pack measured rate = slot weight (each special slot rolls once).
+ * Holo Rare vs plain Rare split in the rare slot was unmeasured in most
+ * studies: Holo Rare uses the 18.18% community estimate, Rare takes the
+ * remainder (disclosed in each oddsSource). Reverse-slot base mix
+ * (Common/Uncommon/Rare/Holo Rare) is a pool-proportional assumption.
+ * No god packs are documented for Sword & Shield — none configured.
+ */
+export interface SwshRates {
+  /** Reverse-slot specials, per-pack %. */
+  reverseSpecials?: { rarity: string; weight: number }[];
+  /** Rare-slot hit outcomes, per-pack % (excluding Rare/Holo remainder). */
+  rareHits: { rarity: string; weight: number }[];
+  /** Holo Rare % in rare slot; default 18.18 estimate. */
+  holoRare?: number;
+  /** No plain Rare in set (Champion's Path, Pokémon GO): Holo = remainder. */
+  noPlainRare?: boolean;
+  /** Reverse base mix shares; default pool-proportional-ish. */
+  revMix?: { Common: number; Uncommon: number; Rare: number; 'Holo Rare': number };
+}
+
+const SWSH_REV_MIX = { Common: 0.35, Uncommon: 0.35, Rare: 0.20, 'Holo Rare': 0.10 };
+const SWSH_REV_MIX_NO_RARE = { Common: 0.40, Uncommon: 0.40, Rare: 0, 'Holo Rare': 0.20 };
+
+export function swshPackConfig(
+  setId: string,
+  rates: SwshRates,
+  oddsSource: string,
+  oddsStatus: PackConfig['oddsStatus'] = 'measured-estimate',
+): PackConfig {
+  const specials = rates.reverseSpecials ?? [];
+  const revBase = 100 - specials.reduce((s, o) => s + o.weight, 0);
+  const mix = rates.revMix ?? (rates.noPlainRare ? SWSH_REV_MIX_NO_RARE : SWSH_REV_MIX);
+  const revOutcomes = (Object.keys(mix) as (keyof typeof mix)[])
+    .filter((r) => mix[r] > 0)
+    .map((r) => ({ rarity: r, weight: round3(revBase * mix[r]) }));
+  // Fix rounding so the reverse slot sums to exactly 100.
+  const revSum = revOutcomes.reduce((s, o) => s + o.weight, 0)
+    + specials.reduce((s, o) => s + o.weight, 0);
+  revOutcomes[0].weight = round3(revOutcomes[0].weight + (100 - revSum));
+
+  const hitsSum = rates.rareHits.reduce((s, o) => s + o.weight, 0);
+  const holo = rates.noPlainRare ? round3(100 - hitsSum) : (rates.holoRare ?? 18.18);
+  const rare = round3(100 - hitsSum - holo);
+  const rareOutcomes = [
+    ...(rates.noPlainRare ? [] : [{ rarity: 'Rare', weight: rare }]),
+    { rarity: 'Holo Rare', weight: holo },
+    ...rates.rareHits,
+  ];
+  return {
+    setId,
+    cardsPerPack: 11,
+    allowDuplicatesInPack: false,
+    oddsStatus,
+    oddsSource,
+    slots: [
+      { name: 'Commons', count: 5, outcomes: [{ rarity: 'Common', weight: 100 }] },
+      { name: 'Uncommons', count: 3, outcomes: [{ rarity: 'Uncommon', weight: 100 }] },
+      { name: 'Reverse holo', count: 1, outcomes: [...revOutcomes, ...specials] },
+      { name: 'Rare slot', count: 1, outcomes: rareOutcomes },
+      { name: 'Energy', count: 1, outcomes: [{ rarity: 'Basic Energy', weight: 100 }] },
+    ],
+  };
+}
+
+const COMMUNITY = 'No TCGplayer study exists for this set; rates are community pack counts — treat as estimates. The Pokémon Company publishes no official odds.';
+const HOLO_EST = ' Holo Rare 18.18% is a secondary community estimate (unmeasured in the source); plain Rare is the remainder.';
+
+Object.assign(SEED_PACK_CONFIGS, {
+  'sword-shield': swshPackConfig('sword-shield',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 14.20 }, { rarity: 'Full Art', weight: 3.74 },
+      { rarity: 'VMAX', weight: 2.20 }, { rarity: 'Rainbow Rare', weight: 1.23 },
+      { rarity: 'Secret Rare', weight: 0.91 } ] },
+    `${COMMUNITY} Elite Fourum tally, 4,628 English packs.${HOLO_EST}`),
+  'rebel-clash': swshPackConfig('rebel-clash',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 12.65 }, { rarity: 'Full Art', weight: 3.76 },
+      { rarity: 'VMAX', weight: 3.40 }, { rarity: 'Rainbow Rare', weight: 1.50 },
+      { rarity: 'Secret Rare', weight: 0.95 } ] },
+    `${COMMUNITY} Elite Fourum tally, 2,736 English packs.${HOLO_EST}`),
+  'darkness-ablaze': swshPackConfig('darkness-ablaze',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 12.58 }, { rarity: 'Full Art', weight: 3.85 },
+      { rarity: 'VMAX', weight: 3.85 }, { rarity: 'Rainbow Rare', weight: 1.19 },
+      { rarity: 'Secret Rare', weight: 0.87 } ] },
+    `${COMMUNITY} Elite Fourum tally, 5,040 English packs.${HOLO_EST}`),
+  'champions-path': swshPackConfig('champions-path',
+    { noPlainRare: true, rareHits: [
+      { rarity: 'Pokémon V', weight: 15.73 }, { rarity: 'Full Art', weight: 5.39 },
+      { rarity: 'VMAX', weight: 3.55 }, { rarity: 'Rainbow Rare', weight: 1.57 },
+      { rarity: 'Secret Rare', weight: 1.32 } ] },
+    `${COMMUNITY} Elite Fourum tally, 3,192 English packs. No plain Rare in this set; Holo Rare is the remainder. Shiny Charizard V and the gold Suspicious Food Tin share the Secret Rare pool (measured 0.44%/0.88% individually; modeled equally likely).`),
+  'vivid-voltage': swshPackConfig('vivid-voltage',
+    { reverseSpecials: [{ rarity: 'Amazing Rare', weight: 5.57 }],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 13.31 }, { rarity: 'VMAX', weight: 4.46 },
+        { rarity: 'Full Art', weight: 4.01 }, { rarity: 'Rainbow Rare', weight: 1.41 },
+        { rarity: 'Secret Rare', weight: 1.03 } ] },
+    `${COMMUNITY} Poké Life aggregation, 3,696 packs. Amazing Rare replaces the reverse holo.${HOLO_EST}`),
+  'shining-fates': swshPackConfig('shining-fates',
+    { holoRare: 20, reverseSpecials: [
+        { rarity: 'Shiny Rare', weight: 23.18 }, { rarity: 'Shiny V', weight: 7.20 },
+        { rarity: 'Shiny VMAX', weight: 2.60 }, { rarity: 'Shiny Secret Rare', weight: 0.64 },
+        { rarity: 'Amazing Rare', weight: 5.24 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 11.04 }, { rarity: 'VMAX', weight: 5.34 },
+        { rarity: 'Full Art', weight: 3.13 }, { rarity: 'Rainbow Rare', weight: 1.10 } ] },
+    `${COMMUNITY} Poké Life aggregation, 1,087 packs. Shiny Vault and Amazing Rare replace the reverse holo; Shiny V/VMAX split is a secondary estimate. Holo Rare ~20% estimate; plain Rare is the remainder.`),
+  'battle-styles': swshPackConfig('battle-styles',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 12.10 }, { rarity: 'VMAX', weight: 4.34 },
+      { rarity: 'Full Art', weight: 3.22 }, { rarity: 'Alternate Art', weight: 0.63 },
+      { rarity: 'Alternate Art VMAX', weight: 0.14 }, { rarity: 'Rainbow Rare', weight: 1.10 },
+      { rarity: 'Secret Rare', weight: 0.94 } ] },
+    `${COMMUNITY} Poké Life aggregation, 21,600 packs (V/VMAX from a 1,405-pack subset).${HOLO_EST}`),
+  'chilling-reign': swshPackConfig('chilling-reign',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 11.65 }, { rarity: 'VMAX', weight: 4.12 },
+      { rarity: 'Full Art', weight: 3.06 }, { rarity: 'Alternate Art', weight: 0.78 },
+      { rarity: 'Alternate Art VMAX', weight: 0.16 }, { rarity: 'Rainbow Rare', weight: 1.04 },
+      { rarity: 'Secret Rare', weight: 0.92 } ] },
+    `${COMMUNITY} Poké Life aggregation, 25,674 packs.${HOLO_EST}`),
+  'evolving-skies': swshPackConfig('evolving-skies',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 10.56 }, { rarity: 'VMAX', weight: 5.60 },
+      { rarity: 'Full Art', weight: 2.78 }, { rarity: 'Alternate Art', weight: 1.40 },
+      { rarity: 'Rainbow Rare', weight: 0.84 }, { rarity: 'Secret Rare', weight: 0.91 } ] },
+    `${TCGP} 8,000+ packs opened, 2021-08. Alternate Art combines measured Alt V 1.10% + Alt VMAX 0.30% (one pool).${HOLO_EST}`),
+  'celebrations': {
+    setId: 'celebrations',
+    cardsPerPack: 4,
+    allowDuplicatesInPack: false,
+    oddsStatus: 'unverified',
+    oddsSource: 'No TCGplayer study exists. Slot model fitted to a DigitalTQ community count of 541 packs (Classic Collection 40.1% of packs, Pokémon V ~25%, VMAX ~9%, Full Art 3.8%, Secret Rare Mew 0.37%) — a derived estimate, not an observed slot layout. The Pokémon Company publishes no official odds.',
+    slots: [
+      { name: 'Rare 1', count: 1, outcomes: [{ rarity: 'Rare', weight: 100 }] },
+      { name: 'Rare 2', count: 1, outcomes: [{ rarity: 'Rare', weight: 100 }] },
+      { name: 'Hit slot', count: 1, outcomes: [
+        { rarity: 'Rare', weight: 58 }, { rarity: 'Holo Rare', weight: 11 },
+        { rarity: 'Pokémon V', weight: 18 }, { rarity: 'VMAX', weight: 9 },
+        { rarity: 'Full Art', weight: 3.8 }, { rarity: 'Secret Rare', weight: 0.2 } ] },
+      { name: 'Classic Collection slot', count: 1, outcomes: [
+        { rarity: 'Classic Collection', weight: 40 }, { rarity: 'Holo Rare', weight: 51 },
+        { rarity: 'Pokémon V', weight: 9 } ] },
+    ],
+  } satisfies PackConfig,
+  'fusion-strike': swshPackConfig('fusion-strike',
+    { rareHits: [
+      { rarity: 'Pokémon V', weight: 10.10 }, { rarity: 'VMAX', weight: 3.33 },
+      { rarity: 'Full Art', weight: 3.28 }, { rarity: 'Alternate Art', weight: 0.86 },
+      { rarity: 'Rainbow Rare', weight: 0.79 }, { rarity: 'Secret Rare', weight: 0.83 } ] },
+    `${TCGP} 4,000+ packs opened, 2022-02-09. Pokémon V was not measured by TCGplayer; 10.10% is the midpoint of community estimates (9.1–11.1%). Full Art combines FA V 1.72% + FA Trainer 1.56%; Alternate Art combines Alt V 0.56% + Alt VMAX 0.30%.${HOLO_EST}`),
+  'brilliant-stars': swshPackConfig('brilliant-stars',
+    { reverseSpecials: [{ rarity: 'Trainer Gallery', weight: 18.06 }],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 14.10 }, { rarity: 'VMAX', weight: 1.89 },
+        { rarity: 'VSTAR', weight: 1.89 }, { rarity: 'Full Art', weight: 4.29 },
+        { rarity: 'Alternate Art', weight: 0.79 }, { rarity: 'Rainbow Rare', weight: 1.96 },
+        { rarity: 'Secret Rare', weight: 1.09 } ] },
+    `${TCGP} 10,000+ packs opened, 2022-05-12 for Trainer Gallery (18.06%, replaces reverse holo), FA Trainer, Rainbow and gold tiers; Pokémon V/VMAX/VSTAR/FA V/Alternate Art from a DigitalTQ 1,004-pack community count (estimates). Full Art combines FA V ~2.44% + FA Trainer 1.85%.${HOLO_EST}`),
+  'astral-radiance': swshPackConfig('astral-radiance',
+    { reverseSpecials: [
+        { rarity: 'Trainer Gallery', weight: 12.58 },
+        { rarity: 'Radiant Rare', weight: 4.90 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 12.77 }, { rarity: 'VMAX', weight: 0.77 },
+        { rarity: 'VSTAR', weight: 2.70 }, { rarity: 'Full Art', weight: 3.21 },
+        { rarity: 'Alternate Art', weight: 0.74 }, { rarity: 'Rainbow Rare', weight: 1.28 },
+        { rarity: 'Secret Rare', weight: 0.76 } ] },
+    `${TCGP} 8,000+ packs opened, 2022-05-27. Trainer Gallery replaces the reverse holo; Radiant ~4.90% is a community estimate (not in TCGplayer's table). VMAX/VSTAR combined 3.47% split by pool size; Full Art combines FA V 2.13% + FA Trainer 1.08%.${HOLO_EST}`),
+  'pokemon-go': swshPackConfig('pokemon-go',
+    { noPlainRare: true,
+      reverseSpecials: [
+        { rarity: 'Radiant Rare', weight: 5.39 },
+        { rarity: 'Peelable Ditto', weight: 1.89 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 15.90 }, { rarity: 'VSTAR', weight: 3.77 },
+        { rarity: 'VMAX', weight: 2.16 }, { rarity: 'Full Art', weight: 4.04 },
+        { rarity: 'Alternate Art', weight: 1.35 }, { rarity: 'Rainbow Rare', weight: 3.23 },
+        { rarity: 'Secret Rare', weight: 0.54 } ] },
+    `${COMMUNITY} DigitalTQ count of 371 packs, 2022-06-30 (small sample, source warns it may not be reliable). Radiant and Peelable Ditto replace the reverse holo; no plain Rare in this set, Holo Rare is the remainder.`,
+    'unverified'),
+  'lost-origin': swshPackConfig('lost-origin',
+    { reverseSpecials: [
+        { rarity: 'Trainer Gallery', weight: 12.31 },
+        { rarity: 'Radiant Rare', weight: 5.01 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 11.63 }, { rarity: 'VMAX', weight: 0.63 },
+        { rarity: 'VSTAR', weight: 3.79 }, { rarity: 'Full Art', weight: 3.40 },
+        { rarity: 'Alternate Art', weight: 0.50 }, { rarity: 'Rainbow Rare', weight: 1.28 },
+        { rarity: 'Secret Rare', weight: 0.76 } ] },
+    `${TCGP} 8,000+ packs opened, 2022-09-14. Trainer Gallery and Radiant replace the reverse holo. VMAX/VSTAR combined 4.42% split by pool size; Full Art combines FA V 1.98% + FA Trainer 1.42%.${HOLO_EST}`),
+  'silver-tempest': swshPackConfig('silver-tempest',
+    { reverseSpecials: [
+        { rarity: 'Trainer Gallery', weight: 12.23 },
+        { rarity: 'Radiant Rare', weight: 4.55 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 11.55 }, { rarity: 'VMAX', weight: 0.53 },
+        { rarity: 'VSTAR', weight: 3.19 }, { rarity: 'Full Art', weight: 3.11 },
+        { rarity: 'Alternate Art', weight: 0.60 }, { rarity: 'Rainbow Rare', weight: 1.26 },
+        { rarity: 'Secret Rare', weight: 0.94 } ] },
+    `${TCGP} 8,000+ packs opened, 2022-11-13. Trainer Gallery and Radiant replace the reverse holo. VMAX/VSTAR combined 3.72% split by pool size; Full Art combines FA V 2.10% + FA Trainer 1.01%.${HOLO_EST}`),
+  'crown-zenith': swshPackConfig('crown-zenith',
+    { reverseSpecials: [
+        { rarity: 'Galarian Gallery', weight: 35.20 },
+        { rarity: 'Radiant Rare', weight: 4.55 } ],
+      rareHits: [
+        { rarity: 'Pokémon V', weight: 12.35 }, { rarity: 'VMAX', weight: 2.04 },
+        { rarity: 'VSTAR', weight: 3.26 }, { rarity: 'Texture Energy', weight: 1.90 },
+        { rarity: 'Full Art', weight: 0.95 }, { rarity: 'Secret Rare', weight: 0.75 } ] },
+    `${TCGP} 1,900+ packs opened, 2023-01-20. Galarian Gallery and Radiant replace the reverse holo. VMAX/VSTAR combined 5.30% split by pool size; Full Art is FA Trainer (no FA Pokémon V in set).${HOLO_EST}`),
+});
