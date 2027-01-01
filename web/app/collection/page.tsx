@@ -33,11 +33,11 @@ export default function CollectionPage() {
       </div>
       <div className="flex flex-wrap gap-3 mb-8">
         <input className={`${input} max-w-56`} placeholder="Search cards" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm" value={rarity} onChange={(e) => setRarity(e.target.value)}>
+        <select className="bg-panel border border-line rounded-full px-4 py-2 min-h-11 text-sm outline-none focus:border-neutral-500" value={rarity} onChange={(e) => setRarity(e.target.value)}>
           <option>All</option>
           {RARITY_ORDER.map((r) => <option key={r}>{r}</option>)}
         </select>
-        <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm" value={type} onChange={(e) => setType(e.target.value)}>
+        <select className="bg-panel border border-line rounded-full px-4 py-2 min-h-11 text-sm outline-none focus:border-neutral-500" value={type} onChange={(e) => setType(e.target.value)}>
           <option>All</option>
           {types.map((t) => <option key={t}>{t}</option>)}
         </select>
@@ -46,7 +46,7 @@ export default function CollectionPage() {
         : owned.length === 0 ? <p className="text-mute text-sm">Nothing here yet — open a pack and your pulls land here automatically.</p>
         : shown.length === 0 ? <p className="text-mute text-sm">No cards match those filters.</p>
         : (
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-5">
             {shown.map((c) => (
               <CardTile key={c.id} card={c} qty={collection[c.id]} onClick={() => setInspect(c)} />
             ))}

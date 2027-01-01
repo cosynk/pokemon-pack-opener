@@ -42,7 +42,7 @@ export default function SetPage({ params }: { params: { id: string } }) {
       </div>
 
       <div className="flex flex-wrap gap-3 mt-10 mb-6 items-center">
-        <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm" value={rarity} onChange={(e) => setRarity(e.target.value)}>
+        <select className="bg-panel border border-line rounded-full px-4 py-2 min-h-11 text-sm outline-none focus:border-neutral-500" value={rarity} onChange={(e) => setRarity(e.target.value)}>
           <option>All</option>
           {RARITY_ORDER.filter((r) => set.cards.some((c) => c.slotRarity === r)).map((r) => <option key={r}>{r}</option>)}
         </select>
@@ -53,7 +53,7 @@ export default function SetPage({ params }: { params: { id: string } }) {
         <span className="text-sm text-mute">{shown.length} shown</span>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-5">
         {shown.map((c) => (
           <CardTile key={c.id} card={c} qty={collection[c.id] ?? 0}
             owned={(collection[c.id] ?? 0) > 0} onClick={() => setInspect(c)} />

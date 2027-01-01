@@ -42,7 +42,7 @@ export default function Home() {
         <div className="flex justify-center">
           {featured && (
             <Link href="/open" className="block w-56 sm:w-64 hover:-translate-y-1.5 transition-transform duration-300">
-              <PackArt art={featured.packArt} className="w-full rounded-[3px] shadow-[0_30px_60px_rgba(0,0,0,.65)] ring-1 ring-neutral-800" />
+              <PackArt art={featured.packArt} className="w-full rounded-lg shadow-[0_30px_60px_rgba(0,0,0,.65)] ring-1 ring-neutral-800" />
             </Link>
           )}
         </div>
@@ -54,8 +54,8 @@ export default function Home() {
         </SectionTitle>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {published.map((s) => (
-            <div key={s.id} className="border border-line rounded-sm p-5 flex gap-4 items-center">
-              <PackArt art={s.packArt} className="w-14 rounded-[2px] ring-1 ring-neutral-800" />
+            <div key={s.id} className="border border-line rounded-2xl bg-panel/40 p-5 flex gap-4 items-center hover:border-neutral-600 transition-colors">
+              <PackArt art={s.packArt} className="w-14 rounded-md ring-1 ring-neutral-800 shrink-0" />
               <div className="min-w-0">
                 <div className="font-medium">{s.name}</div>
                 <div className="text-xs text-mute mt-0.5">{s.cards.length} cards · {s.releaseDate}</div>
