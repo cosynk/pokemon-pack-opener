@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
-import { DEFAULT_PACK_CONFIG, MEASURED_RATES, validatePackConfig } from '@/lib/pack-config';
+import { DEFAULT_PACK_CONFIG, MEASURED_RATES, SEED_PACK_CONFIGS, validatePackConfig } from '@/lib/pack-config';
 import { mulberry32, rollPackDetailed } from '@/lib/engine';
 import { basicEnergyCards, hasBasicEnergy } from '@/lib/basic-energy';
 import { btn, btnGhost, CardFace, input, label, SectionTitle } from '@/components/ui';
@@ -528,7 +528,7 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
   const [setId, setSetId] = useState(sets[0]?.id ?? '');
   const set = sets.find((s) => s.id === setId) ?? sets[0];
   const initial = useMemo(
-    () => (set ? configs[set.id] ?? { ...DEFAULT_PACK_CONFIG, setId: set.id } : DEFAULT_PACK_CONFIG),
+    () => (set ? configs[set.id] ?? SEED_PACK_CONFIGS[set.id] ?? { ...DEFAULT_PACK_CONFIG, setId: set.id } : DEFAULT_PACK_CONFIG),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [setId]);
   const [cfg, setCfg] = useState<PackConfig>(initial);
