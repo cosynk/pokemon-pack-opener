@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useStore } from '@/lib/store';
 import { cardById } from '@/lib/data';
 import { PackArt, SectionTitle, btn, btnGhost } from '@/components/ui';
+import { groupSetsByEra } from '@/lib/types';
 
 export default function Home() {
   const { sets, openings, collection, site, ready } = useStore();
@@ -52,21 +53,31 @@ export default function Home() {
         <SectionTitle sub="Every set is generated from its card database — new sets appear here automatically once published in Admin.">
           Available sets
         </SectionTitle>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {published.map((s) => (
-            <div key={s.id} className="border border-line rounded-2xl bg-panel/40 p-5 flex gap-4 items-center hover:border-neutral-600 transition-colors">
-              <PackArt art={s.packArt} className="w-14 rounded-md ring-1 ring-neutral-800 shrink-0" />
-              <div className="min-w-0">
-                <div className="font-medium">{s.name}</div>
-                <div className="text-xs text-mute mt-0.5">{s.cards.length} cards · {s.releaseDate}</div>
-                <div className="flex gap-3 mt-2 text-sm">
-                  <Link href="/open" className="text-gold hover:underline">Open</Link>
-                  <Link href={`/sets/${s.id}`} className="text-mute hover:text-white">Checklist</Link>
-                </div>
-              </div>
+        {groupSetsByEra(published).map(({ era, sets: eraSets }) => (
+          <div key={era} className="mt-10 first:mt-0">
+            <div className="flex items-baseline gap-3 mb-4">
+              <h3 className="text-lg font-semibold tracking-tight">{era}</h3>
+              <span className="text-xs text-mute">
+                {eraSets.length} {eraSets.length === 1 ? 'set' : 'sets'}
+              </span>
             </div>
-          ))}
-        </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {eraSets.map((s) => (
+                <div key={s.id} className="border border-line rounded-2xl bg-panel/40 p-5 flex gap-4 items-center hover:border-neutral-600 transition-colors">
+                  <PackArt art={s.packArt} className="w-14 rounded-md ring-1 ring-neutral-800 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-medium">{s.name}</div>
+                    <div className="text-xs text-mute mt-0.5">{s.cards.length} cards · {s.releaseDate}</div>
+                    <div className="flex gap-3 mt-2 text-sm">
+                      <Link href="/open" className="text-gold hover:underline">Open</Link>
+                      <Link href={`/sets/${s.id}`} className="text-mute hover:text-white">Checklist</Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="mt-16">
