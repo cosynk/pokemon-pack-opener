@@ -1,5 +1,8 @@
 import type { CardT, PackConfig, SetT } from './types';
 
+/** slotIndices marker for god-pack composition cards (not a normal slot). */
+export const GOD_SLOT_INDEX = -1;
+
 /** Seedable RNG (mulberry32) for statistical tests; default uses crypto. */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -30,6 +33,15 @@ export function poolByRarity(set: SetT): Map<string, CardT[]> {
 export interface RolledPack {
   cards: CardT[];
   godPack: boolean;
+  /**
+   * Parallel to cards: index into cfg.slots of the slot that dealt each
+   * card, GOD_SLOT_INDEX for god-pack composition cards. The appended
+   * god-pack Energy carries its Energy slot's index. null = unknown
+   * (e.g. an older server response without slot metadata). Lets the UI
+   * show only the hit slots ("Hit stack") without guessing positions —
+   * positions alone misalign when a card is skipped for an empty pool.
+   */
+  slotIndices: (number | null)[];
 }
 
 /** Sample `count` distinct cards from a pool (partial Fisher–Yates). */
@@ -48,7 +60,9 @@ function sampleDistinct(pool: CardT[], count: number, rng: () => number): CardT[
  * whose outcomes are only 'Basic Energy'. Returns null when any rarity
  * pool is too small, so the caller falls back to a normal pack.
  */
-function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | null {
+function dealGodPack(
+  set: SetT, cfg: PackConfig, rng: () => number,
+): { cards: CardT[]; slotIndices: number[] } | null {
   const god = cfg.godPack;
   if (!god || god.composition.length === 0) return null;
   const pools = poolByRarity(set);
@@ -62,8 +76,9 @@ function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | n
   }
   // Append Energy only when the pool can cover it on top of the composition;
   // a missing Energy pool must not sink an otherwise-dealable god pack.
-  const hasEnergySlot = cfg.slots.some(
-    (s) => s.outcomes.length > 0 && s.outcomes.every((o) => o.rarity === 'Basic Energy'))
+  const energySlotIndex = cfg.slots.findIndex(
+    (s) => s.outcomes.length > 0 && s.outcomes.every((o) => o.rarity === 'Basic Energy'));
+  const hasEnergySlot = energySlotIndex >= 0
     && (pools.get('Basic Energy')?.length ?? 0) > (needed.get('Basic Energy') ?? 0);
   if (hasEnergySlot) needed.set('Basic Energy', (needed.get('Basic Energy') ?? 0) + 1);
   for (const [rarity, count] of needed) {
@@ -86,9 +101,16 @@ function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | n
     return sampled.get(rarity)!.slice(start, start + count);
   };
   const cards: CardT[] = [];
-  for (const part of god.composition) cards.push(...take(part.rarity, part.count));
-  if (hasEnergySlot) cards.push(...take('Basic Energy', 1));
-  return cards;
+  const slotIndices: number[] = [];
+  for (const part of god.composition) {
+    cards.push(...take(part.rarity, part.count));
+    for (let i = 0; i < part.count; i++) slotIndices.push(GOD_SLOT_INDEX);
+  }
+  if (hasEnergySlot) {
+    cards.push(...take('Basic Energy', 1));
+    slotIndices.push(energySlotIndex);
+  }
+  return { cards, slotIndices };
 }
 
 /**
@@ -104,15 +126,16 @@ function dealGodPack(set: SetT, cfg: PackConfig, rng: () => number): CardT[] | n
 export function rollPackDetailed(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): RolledPack {
   const god = cfg.godPack;
   if (god && god.chancePercent > 0 && rng() * 100 < god.chancePercent) {
-    const cards = dealGodPack(set, cfg, rng);
-    if (cards) return { cards, godPack: true };
+    const dealt = dealGodPack(set, cfg, rng);
+    if (dealt) return { cards: dealt.cards, godPack: true, slotIndices: dealt.slotIndices };
     // Pool too small — fall through to a normal pack.
   }
   const pools = poolByRarity(set);
   const drawn: CardT[] = [];
+  const slotIndices: number[] = [];
   const used = new Set<string>();
 
-  for (const slot of cfg.slots) {
+  for (const [slotIndex, slot] of cfg.slots.entries()) {
     if (slot.outcomes.length === 0) {
       console.warn(`rollPack: slot "${slot.name}" has no outcomes — skipped.`);
       continue;
@@ -139,9 +162,10 @@ export function rollPackDetailed(set: SetT, cfg: PackConfig, rng: () => number =
       }
       used.add(card.id);
       drawn.push(card);
+      slotIndices.push(slotIndex);
     }
   }
-  return { cards: drawn, godPack: false };
+  return { cards: drawn, godPack: false, slotIndices };
 }
 
 export function rollPack(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): CardT[] {

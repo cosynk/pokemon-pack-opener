@@ -28,7 +28,7 @@ const DEFAULT_STATE: State = {
   configs: { ...SEED_PACK_CONFIGS },
   collection: {},
   openings: [],
-  prefs: { sound: true, animationSpeed: 'normal' },
+  prefs: { sound: true, animationSpeed: 'normal', hitStack: false },
   imports: [],
   site: { siteName: 'Pack Opener', tagline: 'Real cards. Measured odds. No shortcuts.', featuredSetId: '30th-celebration' },
 };
@@ -77,7 +77,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const saved = JSON.parse(raw) as Partial<State>;
         // Union with seed so a previously persisted shrunken catalog
         // (partial DB set replacing the seed set) heals on load.
-        setState({ ...DEFAULT_STATE, ...saved, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS), configs: { ...SEED_PACK_CONFIGS, ...(saved.configs ?? {}) } });
+        setState({ ...DEFAULT_STATE, ...saved, prefs: { ...DEFAULT_STATE.prefs, ...(saved.prefs ?? {}) }, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS), configs: { ...SEED_PACK_CONFIGS, ...(saved.configs ?? {}) } });
       }
     } catch { /* fresh state */ }
     setReady(true);
@@ -202,10 +202,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const byId = new Map(set.cards.map((c) => [c.id, c]));
         const mapped: RolledPack[] = [];
         let complete = true;
-        for (const p of (j.packs ?? []) as { cardIds: string[]; godPack?: boolean }[]) {
+        for (const p of (j.packs ?? []) as { cardIds: string[]; godPack?: boolean; slotIndices?: unknown }[]) {
           const cards = p.cardIds.map((id) => byId.get(id)).filter(Boolean) as CardT[];
           if (cards.length !== p.cardIds.length) { complete = false; break; }
-          mapped.push({ cards, godPack: Boolean(p.godPack) });
+          // Slot metadata for the Hit stack view; nulls when the server
+          // didn't send it (client derives positions from the config).
+          const slotIndices = Array.isArray(p.slotIndices) && p.slotIndices.length === cards.length
+            ? p.slotIndices.map((v) => (typeof v === 'number' && Number.isFinite(v) ? v : null))
+            : cards.map(() => null);
+          mapped.push({ cards, godPack: Boolean(p.godPack), slotIndices });
         }
         if (complete && mapped.length > 0) {
           packs = mapped;

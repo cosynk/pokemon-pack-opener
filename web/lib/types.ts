@@ -58,6 +58,8 @@ export interface Opening {
 export interface Prefs {
   sound: boolean;
   animationSpeed: 'normal' | 'fast' | 'reduced';
+  /** Hit stack: stack only shows the last three non-Energy slots. */
+  hitStack: boolean;
 }
 
 /**
