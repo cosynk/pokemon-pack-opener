@@ -1,4 +1,4 @@
-import type { CardT, SetT } from './types';
+import { eraOfSet, type CardT, type SetT } from './types';
 import { ensureBasicEnergy } from './basic-energy';
 
 const TCGDEX = 'https://api.tcgdex.net/v2/en';
@@ -99,11 +99,14 @@ export async function importFromGalleryUrl(url: string): Promise<StagedImport> {
   }
 
   // Most sets don't list Basic Energy, but pack configs have an Energy
-  // slot — append the 8 standard energies (typographic tiles, no image).
+  // slot — append the 8 standard energies with era-correct artwork
+  // (era derived from the set id / TCGdex release date).
   const setId = slug || match.id;
-  const withEnergy = ensureBasicEnergy(cards, setId);
+  const releaseDate = setJson.releaseDate ?? '';
+  const era = eraOfSet({ id: setId, releaseDate });
+  const withEnergy = ensureBasicEnergy(cards, setId, era, releaseDate);
   if (withEnergy.added) {
-    notes.push('Set had no Basic Energy cards — appended the 8 standard Basic Energy (no image; add real artwork URLs in Manage Cards if desired).');
+    notes.push(`Set had no Basic Energy cards — appended the 8 standard Basic Energy with ${era} era artwork.`);
   }
   const allCards = withEnergy.cards;
 
