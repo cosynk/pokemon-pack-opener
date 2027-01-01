@@ -185,13 +185,15 @@ const ERA_BY_SET_ID: Record<string, string> = Object.fromEntries(
  * registry entry. Pre-2020 and unparseable dates are 'Other' too.
  */
 export function eraOfSet(set: Pick<SetT, 'id' | 'releaseDate'> & { era?: string }): string {
-  const explicit = set.era?.trim();
+  // Defensive: DB/local sets may carry missing or non-string fields.
+  const explicit = typeof set?.era === 'string' ? set.era.trim() : '';
   if (explicit) return explicit;
-  const known = ERA_BY_SET_ID[set.id];
+  const id = typeof set?.id === 'string' ? set.id : '';
+  const known = ERA_BY_SET_ID[id];
   if (known) return known;
-  if (set.id.startsWith('30th-')) return '30th Celebration';
-  if (set.id.startsWith('mega-')) return 'Mega Evolution';
-  const date = set.releaseDate?.slice(0, 10) ?? '';
+  if (id.startsWith('30th-')) return '30th Celebration';
+  if (id.startsWith('mega-')) return 'Mega Evolution';
+  const date = typeof set?.releaseDate === 'string' ? set.releaseDate.slice(0, 10) : '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Other';
   if (date >= '2020-01-01' && date < '2023-03-01') return 'Sword & Shield';
   if (date >= '2023-03-01' && date < '2025-09-01') return 'Scarlet & Violet';
@@ -205,7 +207,7 @@ export function compareSetsChronological(
   b: Pick<SetT, 'name' | 'releaseDate'>,
 ): number {
   return (a.releaseDate ?? '').localeCompare(b.releaseDate ?? '')
-    || a.name.localeCompare(b.name);
+    || (a.name ?? '').localeCompare(b.name ?? '');
 }
 
 /** Sorted copy of `sets`, chronological. */

@@ -46,7 +46,7 @@ export function mergeCatalogSets(
   return ids
     .map((id) => mergeOneSet(server.get(id), local.get(id), seed.get(id)))
     .sort((a, b) => (a.releaseDate || '9999').localeCompare(b.releaseDate || '9999')
-      || a.name.localeCompare(b.name));
+      || (a.name || a.id || '').localeCompare(b.name || b.id || ''));
 }
 
 function mergeOneSet(server?: SetT, local?: SetT, seed?: SetT): SetT {
@@ -55,7 +55,8 @@ function mergeOneSet(server?: SetT, local?: SetT, seed?: SetT): SetT {
   const order: string[] = [];
   const cards = new Map<string, CardT>();
   for (const source of [seed, local, server]) {
-    for (const card of source?.cards ?? []) {
+    for (const card of Array.isArray(source?.cards) ? source.cards : []) {
+      if (!card || typeof card.id !== 'string') continue;
       if (!cards.has(card.id)) order.push(card.id);
       cards.set(card.id, card);
     }
