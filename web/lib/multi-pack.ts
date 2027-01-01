@@ -19,6 +19,8 @@ export interface FlattenedPacks {
   /** God-pack flag per pack. */
   godPacks: boolean[];
   anyGodPack: boolean;
+  /** Slot index per card, parallel to cards (null = unknown). */
+  slotIndices: (number | null)[];
 }
 
 export function flattenPacks(packs: RolledPack[]): FlattenedPacks {
@@ -27,6 +29,8 @@ export function flattenPacks(packs: RolledPack[]): FlattenedPacks {
     packSizes: packs.map((p) => p.cards.length),
     godPacks: packs.map((p) => p.godPack),
     anyGodPack: packs.some((p) => p.godPack),
+    slotIndices: packs.flatMap((p) =>
+      p.cards.map((_, i) => p.slotIndices?.[i] ?? null)),
   };
 }
 

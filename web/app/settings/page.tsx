@@ -24,6 +24,19 @@ export default function SettingsPage() {
         </section>
 
         <section>
+          <h3 className="font-medium mb-3">Opening</h3>
+          <label className="flex items-center gap-3 text-sm">
+            <input type="checkbox" checked={!!prefs.hitStack}
+              onChange={(e) => setPrefs({ ...prefs, hitStack: e.target.checked })} />
+            Hit stack — only swipe through the last three slots, where hits land
+          </label>
+          <p className="text-xs text-mute mt-2">
+            Skips commons, uncommons and Energy in the stack. Every card is still
+            recorded and shown in the results. God packs show every hit card.
+          </p>
+        </section>
+
+        <section>
           <h3 className="font-medium mb-3">Animation</h3>
           <div className="flex gap-2">
             {(['normal', 'fast', 'reduced'] as const).map((s) => (
