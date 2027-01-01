@@ -400,13 +400,13 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
     : set.cards.filter(matches).slice(0, 60).map((c) => ({ card: c, setId: set.id, setName: set.name }));
 
   async function addBasicEnergy() {
-    const energy = basicEnergyCards(set.id).filter(
+    const energy = basicEnergyCards(set.id, eraOfSet(set), set.releaseDate).filter(
       (c) => !set.cards.some((x) => x.id === c.id));
     for (const card of energy) {
       saveCard(set.id, card);
       await persist('/api/admin/cards', { setId: set.id, card });
     }
-    setNotice(`Added ${energy.length} Basic Energy cards to ${set.name} (typographic tiles — paste real image URLs to add artwork).`);
+    setNotice(`Added ${energy.length} Basic Energy cards to ${set.name} (era-correct artwork).`);
   }
 
   async function saveImageUrl(rowSetId: string, card: CardT) {
@@ -454,7 +454,7 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
       {!missingOnly && !hasBasicEnergy(set.cards) && (
         <p className="text-xs text-mute mb-4">
           {set.name} has no Basic Energy cards — an Energy slot in its pack config would come up empty.
-          Add the 8 standard Basic Energy (typographic tiles, no fake artwork).
+          Add the 8 standard Basic Energy (era-correct artwork).
         </p>
       )}
 
