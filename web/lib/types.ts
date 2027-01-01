@@ -37,6 +37,13 @@ export interface GodPackConfig {
   chancePercent: number;
   /** Cards dealt instead of the normal slots, in order. */
   composition: { rarity: string; count: number }[];
+  /**
+   * Optional matched card groups (e.g. 151 starter lines, Prismatic
+   * Eeveelution god pack): one group is picked at random and its exact
+   * cards fill the composition slots of their rarities; remaining
+   * composition cards are sampled normally, excluding group cards.
+   */
+  groups?: string[][];
 }
 export interface PackConfig {
   setId: string;
@@ -46,6 +53,8 @@ export interface PackConfig {
   oddsSource: string;
   oddsStatus: 'measured-estimate' | 'official' | 'unverified';
   godPack?: GodPackConfig;
+  /** Additional god/demigod tiers rolled after godPack (e.g. Prismatic demigod). */
+  godPacks?: GodPackConfig[];
 }
 
 export interface Opening {
@@ -87,14 +96,19 @@ export function cardBorderRadius(card: Pick<CardT, 'name' | 'stage'>): string {
 }
 
 export const RARITY_ORDER = [
-  'Common', 'Uncommon', 'Rare', 'Pikachu Rare', 'Double Rare', 'Illustration Rare',
-  'Ultra Rare', 'Classic Collection', 'Mega Attack Rare', 'Special Illustration Rare',
-  'Futuristic Rare', 'Mega Hyper Rare', 'RGB Rare', 'Basic Energy',
+  'Common', 'Uncommon', 'Rare', 'Pikachu Rare', 'Poké Ball Pattern', 'Shiny Rare',
+  'Double Rare', 'ACE SPEC Rare', 'Master Ball Pattern', 'Shiny Ultra Rare',
+  'Illustration Rare', 'Ultra Rare', 'Classic Collection', 'Mega Attack Rare',
+  'Special Illustration Rare', 'Hyper Rare', 'Futuristic Rare', 'Mega Hyper Rare',
+  'Black White Rare', 'RGB Rare', 'Cosmos Energy', 'Basic Energy',
 ];
 
 export const RARITY_TIER: Record<string, number> = {
-  Common: 0, Uncommon: 0, 'Basic Energy': 0, Rare: 1, 'Pikachu Rare': 1, 'Double Rare': 2,
+  Common: 0, Uncommon: 0, 'Basic Energy': 0, Rare: 1, 'Pikachu Rare': 1,
+  'Poké Ball Pattern': 2, 'Shiny Rare': 2, 'Double Rare': 2, 'Cosmos Energy': 2,
+  'ACE SPEC Rare': 3, 'Master Ball Pattern': 3, 'Shiny Ultra Rare': 3,
   'Illustration Rare': 3, 'Ultra Rare': 3, 'Classic Collection': 3,
   'Mega Attack Rare': 4, 'Special Illustration Rare': 4,
-  'Futuristic Rare': 5, 'Mega Hyper Rare': 6, 'RGB Rare': 6,
+  'Hyper Rare': 5, 'Futuristic Rare': 5, 'Mega Hyper Rare': 6,
+  'Black White Rare': 6, 'RGB Rare': 6,
 };

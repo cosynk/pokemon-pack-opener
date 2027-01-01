@@ -1,4 +1,4 @@
-import type { CardT, PackConfig, SetT } from './types';
+import type { CardT, GodPackConfig, PackConfig, SetT } from './types';
 
 /** slotIndices marker for god-pack composition cards (not a normal slot). */
 export const GOD_SLOT_INDEX = -1;
@@ -56,14 +56,16 @@ function sampleDistinct(pool: CardT[], count: number, rng: () => number): CardT[
 
 /**
  * Try to deal a god pack: composition cards (distinct, in composition
- * order), plus 1 Basic Energy appended when the normal config has a slot
- * whose outcomes are only 'Basic Energy'. Returns null when any rarity
- * pool is too small, so the caller falls back to a normal pack.
+ * order), plus 1 Energy appended when the normal config has an
+ * energy-only slot (Basic Energy, or Basic/Cosmos for 151 — appended
+ * Energy rolls that slot's outcomes). Matched groups (god.groups):
+ * one group is picked and its exact cards fill composition slots of
+ * their rarities. Returns null when any pool is too small, so the
+ * caller falls back to a normal pack.
  */
 function dealGodPack(
-  set: SetT, cfg: PackConfig, rng: () => number,
+  set: SetT, cfg: PackConfig, god: GodPackConfig, rng: () => number,
 ): { cards: CardT[]; slotIndices: number[] } | null {
-  const god = cfg.godPack;
   if (!god || god.composition.length === 0) return null;
   const pools = poolByRarity(set);
   const needed = new Map<string, number>();
@@ -74,15 +76,46 @@ function dealGodPack(
     }
     needed.set(part.rarity, (needed.get(part.rarity) ?? 0) + part.count);
   }
+  // Matched group: exact cards pre-fill part of the composition.
+  const groupCards: CardT[] = [];
+  if (god.groups && god.groups.length > 0) {
+    const ids = god.groups[Math.floor(rng() * god.groups.length)];
+    const byId = new Map(set.cards.map((c) => [c.id, c]));
+    for (const id of ids) {
+      const card = byId.get(id);
+      if (!card) {
+        console.warn(`dealGodPack: group card "${id}" not in set "${set.id}" — normal pack dealt.`);
+        return null;
+      }
+      groupCards.push(card);
+    }
+    for (const card of groupCards) {
+      const left = (needed.get(card.slotRarity) ?? 0) - 1;
+      if (left < 0) {
+        console.warn(`dealGodPack: group card "${card.id}" (${card.slotRarity}) exceeds composition — normal pack dealt.`);
+        return null;
+      }
+      needed.set(card.slotRarity, left);
+    }
+  }
+  const groupIds = new Set(groupCards.map((c) => c.id));
   // Append Energy only when the pool can cover it on top of the composition;
   // a missing Energy pool must not sink an otherwise-dealable god pack.
   const energySlotIndex = cfg.slots.findIndex(
-    (s) => s.outcomes.length > 0 && s.outcomes.every((o) => o.rarity === 'Basic Energy'));
-  const hasEnergySlot = energySlotIndex >= 0
-    && (pools.get('Basic Energy')?.length ?? 0) > (needed.get('Basic Energy') ?? 0);
-  if (hasEnergySlot) needed.set('Basic Energy', (needed.get('Basic Energy') ?? 0) + 1);
+    (s) => s.outcomes.length > 0
+      && s.outcomes.every((o) => o.rarity === 'Basic Energy' || o.rarity === 'Cosmos Energy'));
+  let energyRarity: string | null = null;
+  if (energySlotIndex >= 0) {
+    const outcomes = cfg.slots[energySlotIndex].outcomes;
+    const roll = rng() * outcomes.reduce((sum, o) => sum + o.weight, 0);
+    let acc = 0;
+    energyRarity = outcomes[outcomes.length - 1].rarity;
+    for (const o of outcomes) { acc += o.weight; if (roll < acc) { energyRarity = o.rarity; break; } }
+    if ((pools.get(energyRarity)?.length ?? 0) <= (needed.get(energyRarity) ?? 0)) energyRarity = null;
+    else needed.set(energyRarity, (needed.get(energyRarity) ?? 0) + 1);
+  }
   for (const [rarity, count] of needed) {
-    const poolSize = pools.get(rarity)?.length ?? 0;
+    const poolSize = (pools.get(rarity) ?? []).filter((c) => !groupIds.has(c.id)).length;
     if (poolSize < count) {
       console.warn(
         `dealGodPack: god pack rolled but pool too small — need ${count} x "${rarity}", ` +
@@ -93,21 +126,35 @@ function dealGodPack(
   }
   // Sample each rarity once so repeated composition entries stay distinct.
   const sampled = new Map<string, CardT[]>();
-  for (const [rarity, count] of needed) sampled.set(rarity, sampleDistinct(pools.get(rarity)!, count, rng));
+  for (const [rarity, count] of needed) {
+    if (count > 0) {
+      sampled.set(rarity, sampleDistinct(
+        (pools.get(rarity) ?? []).filter((c) => !groupIds.has(c.id)), count, rng));
+    }
+  }
   const cursor = new Map<string, number>();
-  const take = (rarity: string, count: number): CardT[] => {
-    const start = cursor.get(rarity) ?? 0;
-    cursor.set(rarity, start + count);
-    return sampled.get(rarity)!.slice(start, start + count);
-  };
+  const groupCursor = new Map<string, number>();
+  const groupByRarity = new Map<string, CardT[]>();
+  for (const c of groupCards) {
+    const arr = groupByRarity.get(c.slotRarity) ?? [];
+    arr.push(c); groupByRarity.set(c.slotRarity, arr);
+  }
   const cards: CardT[] = [];
   const slotIndices: number[] = [];
   for (const part of god.composition) {
-    cards.push(...take(part.rarity, part.count));
+    // Group cards first within their rarity, then sampled fill.
+    const fromGroup = (groupByRarity.get(part.rarity) ?? [])
+      .slice(groupCursor.get(part.rarity) ?? 0, (groupCursor.get(part.rarity) ?? 0) + part.count);
+    groupCursor.set(part.rarity, (groupCursor.get(part.rarity) ?? 0) + fromGroup.length);
+    const fill = part.count - fromGroup.length;
+    const start = cursor.get(part.rarity) ?? 0;
+    cursor.set(part.rarity, start + fill);
+    cards.push(...fromGroup, ...(sampled.get(part.rarity) ?? []).slice(start, start + fill));
     for (let i = 0; i < part.count; i++) slotIndices.push(GOD_SLOT_INDEX);
   }
-  if (hasEnergySlot) {
-    cards.push(...take('Basic Energy', 1));
+  if (energyRarity) {
+    const start = cursor.get(energyRarity) ?? 0;
+    cards.push(...(sampled.get(energyRarity) ?? []).slice(start, start + 1));
     slotIndices.push(energySlotIndex);
   }
   return { cards, slotIndices };
@@ -124,11 +171,14 @@ function dealGodPack(
  * (plus the Basic Energy, if the config has an energy-only slot).
  */
 export function rollPackDetailed(set: SetT, cfg: PackConfig, rng: () => number = cryptoRng): RolledPack {
-  const god = cfg.godPack;
-  if (god && god.chancePercent > 0 && rng() * 100 < god.chancePercent) {
-    const dealt = dealGodPack(set, cfg, rng);
-    if (dealt) return { cards: dealt.cards, godPack: true, slotIndices: dealt.slotIndices };
-    // Pool too small — fall through to a normal pack.
+  // God/demigod tiers roll in order (godPack first, then godPacks).
+  for (const god of [cfg.godPack, ...(cfg.godPacks ?? [])]) {
+    if (god && god.chancePercent > 0 && rng() * 100 < god.chancePercent) {
+      const dealt = dealGodPack(set, cfg, god, rng);
+      if (dealt) return { cards: dealt.cards, godPack: true, slotIndices: dealt.slotIndices };
+      // Pool too small — fall through to a normal pack.
+      break;
+    }
   }
   const pools = poolByRarity(set);
   const drawn: CardT[] = [];

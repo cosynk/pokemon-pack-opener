@@ -28,9 +28,10 @@ export interface StackEntry {
   slotName: string | null;
 }
 
-/** A slot that can only deal Basic Energy (same rule the engine uses). */
+/** A slot that can only deal Energy (Basic, or Basic/Cosmos in 151). */
 export function isEnergySlot(slot: SlotConfig): boolean {
-  return slot.outcomes.length > 0 && slot.outcomes.every((o) => o.rarity === 'Basic Energy');
+  return slot.outcomes.length > 0
+    && slot.outcomes.every((o) => o.rarity === 'Basic Energy' || o.rarity === 'Cosmos Energy');
 }
 
 /** Indices of the last `count` non-Energy slots, in pack order. */
@@ -56,7 +57,7 @@ function derivedSlotIndices(
     const composition = cfg.godPack?.composition ?? [];
     if (composition.length === 0) {
       // No composition to derive from: everything but Energy is a hit.
-      return packCards.map((c) => (c.slotRarity === 'Basic Energy' ? null : GOD_SLOT_INDEX));
+      return packCards.map((c) => (c.slotRarity === 'Basic Energy' || c.slotRarity === 'Cosmos Energy' ? null : GOD_SLOT_INDEX));
     }
     const total = composition.reduce((s, p) => s + p.count, 0);
     const energySlot = cfg.slots.findIndex(isEnergySlot);
