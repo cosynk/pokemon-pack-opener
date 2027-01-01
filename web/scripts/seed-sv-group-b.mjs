@@ -18,9 +18,11 @@
 //     name cross-check. Unmatched/ambiguous cards keep image=null
 //     (TCGdex imageLow remains the fallback) and are reported —
 //     never guessed.
-//   - Basic Energy: the 8 standard energies, same verified
-//     TCGplayer product ids as seed-mega-sets.mjs /
-//     lib/basic-energy.ts (MEE group, products 656263-656270).
+//   - Basic Energy: the 8 era-correct Scarlet & Violet energies,
+//     TCGCSV group "SVE: Scarlet & Violet Energies" (24382),
+//     "Basic <Type> Energy - 001..008", products 475425-475432
+//     (verified by name + Number + Rarity, images HEAD-checked).
+//     Same ids as lib/basic-energy.ts.
 //   - galleryUrl: '' for all four — no official tcg.pokemon.com
 //     gallery URL was verifiable (search-indexed) on 2027-01-01,
 //     and the site soft-200s, so nothing is guessed.
@@ -53,11 +55,11 @@ const RARITY_CANONICAL = new Map([
   'ACE SPEC Rare', 'Shiny Rare', 'Shiny Ultra Rare',
 ].map((r) => [r.toLowerCase(), r]));
 
-// Standard Mega Evolution Basic Energy (see lib/basic-energy.ts).
+// Era-correct Basic Energy (see lib/basic-energy.ts).
 const ENERGY_TYPES = ['Grass', 'Fire', 'Water', 'Lightning', 'Psychic', 'Fighting', 'Darkness', 'Metal'];
 const ENERGY_PRODUCT_IDS = {
-  Grass: 656263, Fire: 656264, Water: 656265, Lightning: 656266,
-  Psychic: 656267, Fighting: 656268, Darkness: 656269, Metal: 656270,
+  Grass: 475425, Fire: 475426, Water: 475427, Lightning: 475428,
+  Psychic: 475429, Fighting: 475430, Darkness: 475431, Metal: 475432,
 };
 const tcgImg = (productId) => `https://tcgplayer-cdn.tcgplayer.com/product/${productId}_in_1000x1000.jpg`;
 

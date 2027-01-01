@@ -40,13 +40,12 @@
 //     Holo Rares (TCGplayer rarity "Holo Rare", stage Stage2, no
 //     VMAX in the name). Guard: "Holo Rare VMAX" with stage !=
 //     "VMAX" is treated as Holo Rare and reported.
-//   - Basic Energy: the 8 standard Mega Evolution energies, same
-//     verified TCGplayer product ids as lib/basic-energy.ts
-//     (MEE group, products 656263-656270), for consistency with
-//     the SV/Mega sets. Era energy products exist only in the
-//     Sword & Shield base group (unnumbered "<Type> Energy",
-//     products 208031-208038, plus Fairy Energy 209565 — Fairy
-//     was still in packs for the base set) — noted, not used.
+//   - Basic Energy: the 8 era-correct Sword & Shield energies,
+//     unnumbered "<Type> Energy" products in the TCGCSV
+//     "SWSH01: Sword & Shield Base Set" group (2585), products
+//     208031-208038 (Card Type "Basic Energy", ©2020; Fairy
+//     209565 excluded — discontinued, 8 types only). Same ids
+//     as lib/basic-energy.ts.
 //   - galleryUrl: no official tcg.pokemon.com card gallery for
 //     these four 2020 sets was verifiable via search on
 //     2027-01-01, so all four stay '' (not guessed from the URL
@@ -123,11 +122,11 @@ function secretSlotRarity(c) {
     ? 'Rainbow Rare' : 'Secret Rare';
 }
 
-// Standard Mega Evolution Basic Energy (see lib/basic-energy.ts).
+// Era-correct Basic Energy (see lib/basic-energy.ts).
 const ENERGY_TYPES = ['Grass', 'Fire', 'Water', 'Lightning', 'Psychic', 'Fighting', 'Darkness', 'Metal'];
 const ENERGY_PRODUCT_IDS = {
-  Grass: 656263, Fire: 656264, Water: 656265, Lightning: 656266,
-  Psychic: 656267, Fighting: 656268, Darkness: 656269, Metal: 656270,
+  Grass: 208034, Fire: 208033, Water: 208038, Lightning: 208035,
+  Psychic: 208037, Fighting: 208032, Darkness: 208031, Metal: 208036,
 };
 const tcgImg = (productId) => `https://tcgplayer-cdn.tcgplayer.com/product/${productId}_in_1000x1000.jpg`;
 

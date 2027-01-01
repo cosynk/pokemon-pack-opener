@@ -10,7 +10,16 @@ import ts from 'typescript';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'multi-pack-test-'));
 async function loadTs(rel) {
-  const src = readFileSync(join(root, rel), 'utf8');
+  let src = readFileSync(join(root, rel), 'utf8');
+  // basic-energy/catalog-merge import eraOfSet from ./types at runtime —
+  // transpile types alongside and point the import at the temp file.
+  if (src.includes("from './types'")) {
+    const typesSrc = readFileSync(join(root, 'lib/types.ts'), 'utf8');
+    writeFileSync(join(tmp, 'lib_types_ts.mjs'), ts.transpileModule(typesSrc, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    }).outputText);
+    src = src.replace("from './types'", "from './lib_types_ts.mjs'");
+  }
   const { outputText } = ts.transpileModule(src, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });
@@ -69,6 +78,15 @@ const eAsc = basicEnergyCards('ascended-heroes');
 check('ascended energy standard MEE', eAsc.every((c) => c.image) && eAsc.find((c) => c.name === 'Metal Energy').image.includes('/656270_'));
 check('unknown set falls back to standard', basicEnergyImage('future-set', 'Fire').includes('/656264_'));
 check('bad type null', basicEnergyImage('ascended-heroes', 'Dragon') === null);
+// Era-correct energy art (Chase, 2027-01-01): SWSH base-set unnumbered
+// energies, SVE 001-008, MEE for Mega; explicit era / release date too.
+check('swsh grass = 208034', basicEnergyImage('evolving-skies', 'Grass').includes('/208034_'));
+check('swsh darkness = 208031', basicEnergyCards('crown-zenith').find((c) => c.name === 'Darkness Energy').image.includes('/208031_'));
+check('sv grass = 475425', basicEnergyImage('prismatic-evolutions', 'Grass').includes('/475425_'));
+check('sv metal = 475432', basicEnergyCards('black-bolt').find((c) => c.name === 'Metal Energy').image.includes('/475432_'));
+check('mega grass stays MEE 656263', basicEnergyImage('mega-evolution', 'Grass').includes('/656263_'));
+check('explicit era wins', basicEnergyImage('imported-set', 'Fire', 'Sword & Shield').includes('/208033_'));
+check('release date derives era', basicEnergyImage('imported-set', 'Fire', null, '2024-05-24').includes('/475426_'));
 
 // Merge-fill: DB energy without image heals; admin image wins
 const dbCards = [
@@ -80,6 +98,14 @@ const filled = fillBasicEnergyImages(dbCards, 'ascended-heroes');
 check('fill null energy image', filled[0].image.includes('/656264_'));
 check('admin image preserved', filled[1].image === 'https://example.com/custom.jpg');
 check('non-energy untouched', filled[2].image === null);
+// Wrong-era standard scan persisted on a SWSH set heals to SWSH art;
+// Cosmos Energy cards are never touched.
+const wrongEra = fillBasicEnergyImages([
+  { id: 'evolving-skies-energy-grass', name: 'Grass Energy', slotRarity: 'Basic Energy', types: ['Grass'], image: 'https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg', imageLow: 'https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg' },
+  { id: 'scarlet-violet-151-cosmos-energy-grass', name: 'Basic Grass Energy (Cosmos Holo)', slotRarity: 'Cosmos Energy', types: ['Grass'], image: 'https://tcgplayer-cdn.tcgplayer.com/product/517177_in_1000x1000.jpg', imageLow: null },
+], 'evolving-skies');
+check('wrong-era MEE image healed to SWSH', wrongEra[0].image.includes('/208034_') && wrongEra[0].imageLow.includes('/208034_'));
+check('cosmos energy untouched', wrongEra[1].image.includes('/517177_'));
 const ensured = ensureBasicEnergy([{ id: 'a', name: 'Pikachu', slotRarity: 'Common', types: [], image: null }], 'ascended-heroes');
 check('ensure adds 8 imaged energy', ensured.added && ensured.cards.length === 9 && ensured.cards.slice(1).every((c) => c.image));
 

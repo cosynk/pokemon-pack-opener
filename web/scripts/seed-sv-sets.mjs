@@ -8,7 +8,7 @@
 // The per-group scripts (seed-sv-group-{a,b,c,d}.mjs) hold the actual
 // seeding logic, adapted from seed-mega-sets.mjs: TCGdex metadata,
 // TCGCSV/TCGplayer images matched by printed number + name (zero
-// guessed), real booster pack art, 8 Basic Energy (MEE scans) per
+// guessed), real booster pack art, 8 Basic Energy (SVE era scans) per
 // set, plus era specifics — 151 Cosmos Holo Energy (SVE group),
 // Paldean Fates Shiny rarities, ACE SPEC Rare, and Poké Ball /
 // Master Ball Pattern variants as distinct cards in Prismatic

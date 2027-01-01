@@ -59,6 +59,8 @@ for (const [setId, exp] of Object.entries(EXPECTED)) {
   check(`${setId} card count`, base === exp.cards, `${base} base + ${variants.length} variants + ${energy.length} energy + ${cosmos.length} cosmos`);
   check(`${setId} variants`, variants.length === (exp.variants ?? 0));
   check(`${setId} 8 energy`, energy.length === 8 && cosmos.length === (exp.cosmos ?? 0));
+  check(`${setId} era-correct SVE energy art`,
+    energy.every((c) => /product\/4754(2[5-9]|3[0-2])_/.test(c.image ?? '')));
   const imaged = set.cards.filter((c) => c.image).length;
   check(`${setId} image coverage`, imaged === (exp.imaged ?? set.cards.length),
     `${imaged}/${set.cards.length} TCGplayer, ${set.cards.filter((c) => c.image || c.imageLow).length} with fallback`);

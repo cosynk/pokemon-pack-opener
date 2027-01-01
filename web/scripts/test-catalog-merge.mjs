@@ -11,9 +11,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'catalog-merge-test-'));
 // catalog-merge imports basic-energy (energy image fill) — transpile both
 // and rewrite the relative import to the temp file.
-for (const rel of ['lib/basic-energy.ts', 'lib/catalog-merge.ts']) {
+for (const rel of ['lib/types.ts', 'lib/basic-energy.ts', 'lib/catalog-merge.ts']) {
   let src = readFileSync(join(root, rel), 'utf8');
   src = src.replace("from './basic-energy'", "from './basic-energy.mjs'");
+  src = src.replace("from './types'", "from './types.mjs'");
   const { outputText } = ts.transpileModule(src, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });
