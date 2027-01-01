@@ -1,0 +1,5515 @@
+{
+ "set": {
+  "id": "prismatic-evolutions",
+  "tcgdexId": "sv08.5",
+  "name": "Prismatic Evolutions",
+  "releaseDate": "2025-01-17",
+  "galleryUrl": "",
+  "logo": null,
+  "symbol": null,
+  "packArt": "/pack-prismatic-evolutions.jpg",
+  "published": true,
+  "cards": [
+   {
+    "id": "sv08.5-001",
+    "localId": "001",
+    "name": "Exeggcute",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Iori Suzuki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610356_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/001/high.webp"
+   },
+   {
+    "id": "sv08.5-001-poke-ball",
+    "localId": "001",
+    "name": "Exeggcute (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Iori Suzuki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610536_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610536_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-001-master-ball",
+    "localId": "001",
+    "name": "Exeggcute (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Iori Suzuki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610637_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610637_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-002",
+    "localId": "002",
+    "name": "Exeggutor",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Dsuke",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610357_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/002/high.webp"
+   },
+   {
+    "id": "sv08.5-002-poke-ball",
+    "localId": "002",
+    "name": "Exeggutor (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Dsuke",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610537_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610537_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-002-master-ball",
+    "localId": "002",
+    "name": "Exeggutor (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Dsuke",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610638_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610638_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-003",
+    "localId": "003",
+    "name": "Pinsir",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Uninori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610358_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/003/high.webp"
+   },
+   {
+    "id": "sv08.5-003-poke-ball",
+    "localId": "003",
+    "name": "Pinsir (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Uninori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610538_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610538_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-003-master-ball",
+    "localId": "003",
+    "name": "Pinsir (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Uninori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610639_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610639_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-004",
+    "localId": "004",
+    "name": "Budew",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 30,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610359_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/004/high.webp"
+   },
+   {
+    "id": "sv08.5-004-poke-ball",
+    "localId": "004",
+    "name": "Budew (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 30,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610539_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610539_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-004-master-ball",
+    "localId": "004",
+    "name": "Budew (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 30,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610640_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610640_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-005",
+    "localId": "005",
+    "name": "Leafeon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610360_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/005/high.webp"
+   },
+   {
+    "id": "sv08.5-005-poke-ball",
+    "localId": "005",
+    "name": "Leafeon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610540_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610540_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-005-master-ball",
+    "localId": "005",
+    "name": "Leafeon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610641_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610641_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-006",
+    "localId": "006",
+    "name": "Leafeon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610361_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/006/high.webp"
+   },
+   {
+    "id": "sv08.5-007",
+    "localId": "007",
+    "name": "Cottonee",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610362_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/007/high.webp"
+   },
+   {
+    "id": "sv08.5-007-poke-ball",
+    "localId": "007",
+    "name": "Cottonee (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610541_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610541_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-007-master-ball",
+    "localId": "007",
+    "name": "Cottonee (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610642_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610642_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-008",
+    "localId": "008",
+    "name": "Whimsicott",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mizue",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610363_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/008/high.webp"
+   },
+   {
+    "id": "sv08.5-008-poke-ball",
+    "localId": "008",
+    "name": "Whimsicott (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mizue",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610542_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610542_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-008-master-ball",
+    "localId": "008",
+    "name": "Whimsicott (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mizue",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610643_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610643_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-009",
+    "localId": "009",
+    "name": "Applin",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610364_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/009/high.webp"
+   },
+   {
+    "id": "sv08.5-009-poke-ball",
+    "localId": "009",
+    "name": "Applin (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610543_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610543_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-009-master-ball",
+    "localId": "009",
+    "name": "Applin (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610644_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610644_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-010",
+    "localId": "010",
+    "name": "Dipplin",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Saboteri",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610365_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/010/high.webp"
+   },
+   {
+    "id": "sv08.5-010-poke-ball",
+    "localId": "010",
+    "name": "Dipplin (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Saboteri",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610544_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610544_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-010-master-ball",
+    "localId": "010",
+    "name": "Dipplin (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Saboteri",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610645_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610645_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-011",
+    "localId": "011",
+    "name": "Hydrapple ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610366_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/011/high.webp"
+   },
+   {
+    "id": "sv08.5-012",
+    "localId": "012",
+    "name": "Teal Mask Ogerpon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610367_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/012/high.webp"
+   },
+   {
+    "id": "sv08.5-013",
+    "localId": "013",
+    "name": "Flareon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610368_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/013/high.webp"
+   },
+   {
+    "id": "sv08.5-013-poke-ball",
+    "localId": "013",
+    "name": "Flareon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610545_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610545_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-013-master-ball",
+    "localId": "013",
+    "name": "Flareon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610646_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610646_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-014",
+    "localId": "014",
+    "name": "Flareon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610369_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/014/high.webp"
+   },
+   {
+    "id": "sv08.5-015",
+    "localId": "015",
+    "name": "Litleo",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Whisker",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610370_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/015/high.webp"
+   },
+   {
+    "id": "sv08.5-015-poke-ball",
+    "localId": "015",
+    "name": "Litleo (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Whisker",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610546_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610546_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-015-master-ball",
+    "localId": "015",
+    "name": "Litleo (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Whisker",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610647_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610647_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-016",
+    "localId": "016",
+    "name": "Pyroar",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610371_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/016/high.webp"
+   },
+   {
+    "id": "sv08.5-016-poke-ball",
+    "localId": "016",
+    "name": "Pyroar (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610547_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610547_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-016-master-ball",
+    "localId": "016",
+    "name": "Pyroar (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610648_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610648_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-017",
+    "localId": "017",
+    "name": "Hearthflame Mask Ogerpon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610372_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/017/high.webp"
+   },
+   {
+    "id": "sv08.5-018",
+    "localId": "018",
+    "name": "Slowpoke",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Natsumi Yoshida",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610373_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/018/high.webp"
+   },
+   {
+    "id": "sv08.5-018-poke-ball",
+    "localId": "018",
+    "name": "Slowpoke (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Natsumi Yoshida",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610548_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610548_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-018-master-ball",
+    "localId": "018",
+    "name": "Slowpoke (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Natsumi Yoshida",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610649_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610649_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-019",
+    "localId": "019",
+    "name": "Slowking",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610374_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/019/high.webp"
+   },
+   {
+    "id": "sv08.5-019-poke-ball",
+    "localId": "019",
+    "name": "Slowking (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610549_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610549_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-019-master-ball",
+    "localId": "019",
+    "name": "Slowking (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610650_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610650_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-020",
+    "localId": "020",
+    "name": "Goldeen",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "saino misaki",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610375_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/020/high.webp"
+   },
+   {
+    "id": "sv08.5-020-poke-ball",
+    "localId": "020",
+    "name": "Goldeen (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "saino misaki",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610550_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610550_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-020-master-ball",
+    "localId": "020",
+    "name": "Goldeen (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "saino misaki",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610651_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610651_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-021",
+    "localId": "021",
+    "name": "Seaking",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Nelnal",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610376_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/021/high.webp"
+   },
+   {
+    "id": "sv08.5-021-poke-ball",
+    "localId": "021",
+    "name": "Seaking (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Nelnal",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610551_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610551_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-021-master-ball",
+    "localId": "021",
+    "name": "Seaking (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Nelnal",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610652_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610652_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-022",
+    "localId": "022",
+    "name": "Vaporeon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610377_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/022/high.webp"
+   },
+   {
+    "id": "sv08.5-022-poke-ball",
+    "localId": "022",
+    "name": "Vaporeon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610552_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610552_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-022-master-ball",
+    "localId": "022",
+    "name": "Vaporeon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610653_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610653_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-023",
+    "localId": "023",
+    "name": "Vaporeon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 280,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610378_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/023/high.webp"
+   },
+   {
+    "id": "sv08.5-024",
+    "localId": "024",
+    "name": "Suicune",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610379_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/024/high.webp"
+   },
+   {
+    "id": "sv08.5-024-poke-ball",
+    "localId": "024",
+    "name": "Suicune (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610553_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610553_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-024-master-ball",
+    "localId": "024",
+    "name": "Suicune (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kuroimori",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610654_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610654_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-025",
+    "localId": "025",
+    "name": "Glaceon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "rika",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610380_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/025/high.webp"
+   },
+   {
+    "id": "sv08.5-025-poke-ball",
+    "localId": "025",
+    "name": "Glaceon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "rika",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610554_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610554_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-025-master-ball",
+    "localId": "025",
+    "name": "Glaceon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "rika",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610655_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610655_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-026",
+    "localId": "026",
+    "name": "Glaceon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610381_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/026/high.webp"
+   },
+   {
+    "id": "sv08.5-027",
+    "localId": "027",
+    "name": "Wellspring Mask Ogerpon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610382_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/027/high.webp"
+   },
+   {
+    "id": "sv08.5-028",
+    "localId": "028",
+    "name": "Pikachu ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "N-DESIGN Inc.",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610383_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/028/high.webp"
+   },
+   {
+    "id": "sv08.5-029",
+    "localId": "029",
+    "name": "Jolteon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "sui",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610384_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/029/high.webp"
+   },
+   {
+    "id": "sv08.5-029-poke-ball",
+    "localId": "029",
+    "name": "Jolteon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "sui",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610555_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610555_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-029-master-ball",
+    "localId": "029",
+    "name": "Jolteon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "sui",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610656_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610656_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-030",
+    "localId": "030",
+    "name": "Jolteon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610385_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/030/high.webp"
+   },
+   {
+    "id": "sv08.5-031",
+    "localId": "031",
+    "name": "Iron Hands ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610386_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/031/high.webp"
+   },
+   {
+    "id": "sv08.5-032",
+    "localId": "032",
+    "name": "Iron Thorns ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610387_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/032/high.webp"
+   },
+   {
+    "id": "sv08.5-033",
+    "localId": "033",
+    "name": "Espeon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kariya",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610388_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/033/high.webp"
+   },
+   {
+    "id": "sv08.5-033-poke-ball",
+    "localId": "033",
+    "name": "Espeon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kariya",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610557_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610557_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-033-master-ball",
+    "localId": "033",
+    "name": "Espeon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kariya",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610658_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610658_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-034",
+    "localId": "034",
+    "name": "Espeon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610389_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/034/high.webp"
+   },
+   {
+    "id": "sv08.5-035",
+    "localId": "035",
+    "name": "Duskull",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "IKEDA Saki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610390_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/035/high.webp"
+   },
+   {
+    "id": "sv08.5-035-poke-ball",
+    "localId": "035",
+    "name": "Duskull (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "IKEDA Saki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610558_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610558_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-035-master-ball",
+    "localId": "035",
+    "name": "Duskull (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "IKEDA Saki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610659_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610659_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-036",
+    "localId": "036",
+    "name": "Dusclops",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Aya Kusube",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610391_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/036/high.webp"
+   },
+   {
+    "id": "sv08.5-036-poke-ball",
+    "localId": "036",
+    "name": "Dusclops (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Aya Kusube",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610559_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610559_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-036-master-ball",
+    "localId": "036",
+    "name": "Dusclops (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Aya Kusube",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610660_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610660_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-037",
+    "localId": "037",
+    "name": "Dusknoir",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "danciao",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610392_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/037/high.webp"
+   },
+   {
+    "id": "sv08.5-037-poke-ball",
+    "localId": "037",
+    "name": "Dusknoir (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "danciao",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610560_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610560_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-037-master-ball",
+    "localId": "037",
+    "name": "Dusknoir (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "danciao",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610661_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610661_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-038",
+    "localId": "038",
+    "name": "Spritzee",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610393_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/038/high.webp"
+   },
+   {
+    "id": "sv08.5-038-poke-ball",
+    "localId": "038",
+    "name": "Spritzee (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610561_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610561_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-038-master-ball",
+    "localId": "038",
+    "name": "Spritzee (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610662_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610662_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-039",
+    "localId": "039",
+    "name": "Aromatisse",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Wintr Wandr",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610394_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/039/high.webp"
+   },
+   {
+    "id": "sv08.5-039-poke-ball",
+    "localId": "039",
+    "name": "Aromatisse (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Wintr Wandr",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610562_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610562_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-039-master-ball",
+    "localId": "039",
+    "name": "Aromatisse (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Wintr Wandr",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610663_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610663_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-040",
+    "localId": "040",
+    "name": "Sylveon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MINAMINAMI Take",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610395_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/040/high.webp"
+   },
+   {
+    "id": "sv08.5-040-poke-ball",
+    "localId": "040",
+    "name": "Sylveon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MINAMINAMI Take",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610563_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610563_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-040-master-ball",
+    "localId": "040",
+    "name": "Sylveon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MINAMINAMI Take",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610664_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610664_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-041",
+    "localId": "041",
+    "name": "Sylveon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610396_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/041/high.webp"
+   },
+   {
+    "id": "sv08.5-042",
+    "localId": "042",
+    "name": "Scream Tail",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610397_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/042/high.webp"
+   },
+   {
+    "id": "sv08.5-042-poke-ball",
+    "localId": "042",
+    "name": "Scream Tail (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610564_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610564_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-042-master-ball",
+    "localId": "042",
+    "name": "Scream Tail (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610665_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610665_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-043",
+    "localId": "043",
+    "name": "Flutter Mane",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610398_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/043/high.webp"
+   },
+   {
+    "id": "sv08.5-043-poke-ball",
+    "localId": "043",
+    "name": "Flutter Mane (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610565_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610565_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-043-master-ball",
+    "localId": "043",
+    "name": "Flutter Mane (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610666_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610666_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-044",
+    "localId": "044",
+    "name": "Munkidori",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610399_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/044/high.webp"
+   },
+   {
+    "id": "sv08.5-044-poke-ball",
+    "localId": "044",
+    "name": "Munkidori (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610566_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610566_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-044-master-ball",
+    "localId": "044",
+    "name": "Munkidori (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kodama",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610667_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610667_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-045",
+    "localId": "045",
+    "name": "Fezandipiti",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610400_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/045/high.webp"
+   },
+   {
+    "id": "sv08.5-045-poke-ball",
+    "localId": "045",
+    "name": "Fezandipiti (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610567_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610567_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-045-master-ball",
+    "localId": "045",
+    "name": "Fezandipiti (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610668_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610668_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-046",
+    "localId": "046",
+    "name": "Iron Boulder",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610401_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/046/high.webp"
+   },
+   {
+    "id": "sv08.5-046-poke-ball",
+    "localId": "046",
+    "name": "Iron Boulder (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610568_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610568_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-046-master-ball",
+    "localId": "046",
+    "name": "Iron Boulder (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610669_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610669_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-047",
+    "localId": "047",
+    "name": "Larvitar",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shimaris Yukichi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610402_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/047/high.webp"
+   },
+   {
+    "id": "sv08.5-047-poke-ball",
+    "localId": "047",
+    "name": "Larvitar (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shimaris Yukichi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610569_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610569_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-047-master-ball",
+    "localId": "047",
+    "name": "Larvitar (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shimaris Yukichi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610670_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610670_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-048",
+    "localId": "048",
+    "name": "Pupitar",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610403_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/048/high.webp"
+   },
+   {
+    "id": "sv08.5-048-poke-ball",
+    "localId": "048",
+    "name": "Pupitar (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610570_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610570_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-048-master-ball",
+    "localId": "048",
+    "name": "Pupitar (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610671_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610671_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-049",
+    "localId": "049",
+    "name": "Groudon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Uta",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610404_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/049/high.webp"
+   },
+   {
+    "id": "sv08.5-049-poke-ball",
+    "localId": "049",
+    "name": "Groudon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Uta",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610571_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610571_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-049-master-ball",
+    "localId": "049",
+    "name": "Groudon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Uta",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610672_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610672_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-050",
+    "localId": "050",
+    "name": "Riolu",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610405_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/050/high.webp"
+   },
+   {
+    "id": "sv08.5-050-poke-ball",
+    "localId": "050",
+    "name": "Riolu (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610572_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610572_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-050-master-ball",
+    "localId": "050",
+    "name": "Riolu (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610673_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610673_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-051",
+    "localId": "051",
+    "name": "Lucario ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610406_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/051/high.webp"
+   },
+   {
+    "id": "sv08.5-052",
+    "localId": "052",
+    "name": "Hippopotas",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610407_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/052/high.webp"
+   },
+   {
+    "id": "sv08.5-052-poke-ball",
+    "localId": "052",
+    "name": "Hippopotas (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610573_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610573_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-052-master-ball",
+    "localId": "052",
+    "name": "Hippopotas (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610674_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610674_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-053",
+    "localId": "053",
+    "name": "Hippowdon",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610408_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/053/high.webp"
+   },
+   {
+    "id": "sv08.5-053-poke-ball",
+    "localId": "053",
+    "name": "Hippowdon (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610574_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610574_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-053-master-ball",
+    "localId": "053",
+    "name": "Hippowdon (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610675_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610675_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-054",
+    "localId": "054",
+    "name": "Bloodmoon Ursaluna",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 150,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610409_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/054/high.webp"
+   },
+   {
+    "id": "sv08.5-054-poke-ball",
+    "localId": "054",
+    "name": "Bloodmoon Ursaluna (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 150,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610575_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610575_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-054-master-ball",
+    "localId": "054",
+    "name": "Bloodmoon Ursaluna (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 150,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610676_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610676_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-055",
+    "localId": "055",
+    "name": "Great Tusk",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610410_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/055/high.webp"
+   },
+   {
+    "id": "sv08.5-055-poke-ball",
+    "localId": "055",
+    "name": "Great Tusk (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610576_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610576_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-055-master-ball",
+    "localId": "055",
+    "name": "Great Tusk (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "GIDORA",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610677_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610677_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-056",
+    "localId": "056",
+    "name": "Sandy Shocks ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610411_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/056/high.webp"
+   },
+   {
+    "id": "sv08.5-057",
+    "localId": "057",
+    "name": "Okidogi",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610412_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/057/high.webp"
+   },
+   {
+    "id": "sv08.5-057-poke-ball",
+    "localId": "057",
+    "name": "Okidogi (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610577_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610577_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-057-master-ball",
+    "localId": "057",
+    "name": "Okidogi (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610678_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610678_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-058",
+    "localId": "058",
+    "name": "Cornerstone Mask Ogerpon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610413_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/058/high.webp"
+   },
+   {
+    "id": "sv08.5-059",
+    "localId": "059",
+    "name": "Umbreon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "matazo",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610414_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/059/high.webp"
+   },
+   {
+    "id": "sv08.5-059-poke-ball",
+    "localId": "059",
+    "name": "Umbreon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "matazo",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610578_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610578_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-059-master-ball",
+    "localId": "059",
+    "name": "Umbreon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "matazo",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610679_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610679_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-060",
+    "localId": "060",
+    "name": "Umbreon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "takuyoa",
+    "hp": 280,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610415_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/060/high.webp"
+   },
+   {
+    "id": "sv08.5-061",
+    "localId": "061",
+    "name": "Sneasel",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610416_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/061/high.webp"
+   },
+   {
+    "id": "sv08.5-061-poke-ball",
+    "localId": "061",
+    "name": "Sneasel (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610579_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610579_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-061-master-ball",
+    "localId": "061",
+    "name": "Sneasel (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kurata So",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610680_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610680_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-062",
+    "localId": "062",
+    "name": "Houndour",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Mékayu",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610417_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/062/high.webp"
+   },
+   {
+    "id": "sv08.5-062-poke-ball",
+    "localId": "062",
+    "name": "Houndour (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Mékayu",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610580_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610580_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-062-master-ball",
+    "localId": "062",
+    "name": "Houndour (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Mékayu",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610681_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610681_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-063",
+    "localId": "063",
+    "name": "Houndoom",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610418_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/063/high.webp"
+   },
+   {
+    "id": "sv08.5-063-poke-ball",
+    "localId": "063",
+    "name": "Houndoom (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610581_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610581_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-063-master-ball",
+    "localId": "063",
+    "name": "Houndoom (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610682_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610682_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-064",
+    "localId": "064",
+    "name": "Tyranitar ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 340,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610419_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/064/high.webp"
+   },
+   {
+    "id": "sv08.5-065",
+    "localId": "065",
+    "name": "Roaring Moon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "hncl",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610420_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/065/high.webp"
+   },
+   {
+    "id": "sv08.5-065-poke-ball",
+    "localId": "065",
+    "name": "Roaring Moon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "hncl",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610582_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610582_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-065-master-ball",
+    "localId": "065",
+    "name": "Roaring Moon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "hncl",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610683_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610683_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-066",
+    "localId": "066",
+    "name": "Bronzor",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610421_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/066/high.webp"
+   },
+   {
+    "id": "sv08.5-066-poke-ball",
+    "localId": "066",
+    "name": "Bronzor (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610583_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610583_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-066-master-ball",
+    "localId": "066",
+    "name": "Bronzor (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610684_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610684_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-067",
+    "localId": "067",
+    "name": "Bronzong",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Scav",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610422_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/067/high.webp"
+   },
+   {
+    "id": "sv08.5-067-poke-ball",
+    "localId": "067",
+    "name": "Bronzong (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Scav",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610584_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610584_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-067-master-ball",
+    "localId": "067",
+    "name": "Bronzong (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Scav",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610685_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610685_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-068",
+    "localId": "068",
+    "name": "Heatran",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Tonji Matsuno",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610423_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/068/high.webp"
+   },
+   {
+    "id": "sv08.5-068-poke-ball",
+    "localId": "068",
+    "name": "Heatran (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Tonji Matsuno",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610585_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610585_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-068-master-ball",
+    "localId": "068",
+    "name": "Heatran (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Tonji Matsuno",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610686_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610686_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-069",
+    "localId": "069",
+    "name": "Duraludon",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610424_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/069/high.webp"
+   },
+   {
+    "id": "sv08.5-069-poke-ball",
+    "localId": "069",
+    "name": "Duraludon (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610586_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610586_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-069-master-ball",
+    "localId": "069",
+    "name": "Duraludon (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610687_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610687_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-070",
+    "localId": "070",
+    "name": "Archaludon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 180,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610425_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/070/high.webp"
+   },
+   {
+    "id": "sv08.5-070-poke-ball",
+    "localId": "070",
+    "name": "Archaludon (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 180,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610587_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610587_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-070-master-ball",
+    "localId": "070",
+    "name": "Archaludon (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Oswaldo KATO",
+    "hp": 180,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610688_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610688_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-071",
+    "localId": "071",
+    "name": "Dreepy",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "Scav",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610426_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/071/high.webp"
+   },
+   {
+    "id": "sv08.5-071-poke-ball",
+    "localId": "071",
+    "name": "Dreepy (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "Scav",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610588_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610588_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-071-master-ball",
+    "localId": "071",
+    "name": "Dreepy (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "Scav",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610689_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610689_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-072",
+    "localId": "072",
+    "name": "Drakloak",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "cochi8i",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610427_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/072/high.webp"
+   },
+   {
+    "id": "sv08.5-072-poke-ball",
+    "localId": "072",
+    "name": "Drakloak (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "cochi8i",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610589_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610589_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-072-master-ball",
+    "localId": "072",
+    "name": "Drakloak (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "cochi8i",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610690_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610690_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-073",
+    "localId": "073",
+    "name": "Dragapult ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610428_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/073/high.webp"
+   },
+   {
+    "id": "sv08.5-074",
+    "localId": "074",
+    "name": "Eevee",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610429_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/074/high.webp"
+   },
+   {
+    "id": "sv08.5-074-poke-ball",
+    "localId": "074",
+    "name": "Eevee (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610590_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610590_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-074-master-ball",
+    "localId": "074",
+    "name": "Eevee (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610691_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610691_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-075",
+    "localId": "075",
+    "name": "Eevee ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610430_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/075/high.webp"
+   },
+   {
+    "id": "sv08.5-076",
+    "localId": "076",
+    "name": "Snorlax ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "N-DESIGN Inc.",
+    "hp": 260,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610431_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/076/high.webp"
+   },
+   {
+    "id": "sv08.5-077",
+    "localId": "077",
+    "name": "Hoothoot",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Nakamura Ippan",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610432_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/077/high.webp"
+   },
+   {
+    "id": "sv08.5-077-poke-ball",
+    "localId": "077",
+    "name": "Hoothoot (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Nakamura Ippan",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610591_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610591_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-077-master-ball",
+    "localId": "077",
+    "name": "Hoothoot (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Nakamura Ippan",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610692_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610692_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-078",
+    "localId": "078",
+    "name": "Noctowl",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "matazo",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610433_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/078/high.webp"
+   },
+   {
+    "id": "sv08.5-078-poke-ball",
+    "localId": "078",
+    "name": "Noctowl (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "matazo",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610592_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610592_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-078-master-ball",
+    "localId": "078",
+    "name": "Noctowl (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "matazo",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610693_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610693_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-079",
+    "localId": "079",
+    "name": "Dunsparce",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610434_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/079/high.webp"
+   },
+   {
+    "id": "sv08.5-079-poke-ball",
+    "localId": "079",
+    "name": "Dunsparce (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610593_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610593_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-079-master-ball",
+    "localId": "079",
+    "name": "Dunsparce (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610694_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610694_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-080",
+    "localId": "080",
+    "name": "Dudunsparce",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Teeziro",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610435_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/080/high.webp"
+   },
+   {
+    "id": "sv08.5-080-poke-ball",
+    "localId": "080",
+    "name": "Dudunsparce (Poké Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Teeziro",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610594_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610594_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-080-master-ball",
+    "localId": "080",
+    "name": "Dudunsparce (Master Ball Pattern)",
+    "rarity": "Rare",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Teeziro",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610695_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610695_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-081",
+    "localId": "081",
+    "name": "Miltank",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610436_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/081/high.webp"
+   },
+   {
+    "id": "sv08.5-081-poke-ball",
+    "localId": "081",
+    "name": "Miltank (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610595_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610595_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-081-master-ball",
+    "localId": "081",
+    "name": "Miltank (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610696_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610696_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-082",
+    "localId": "082",
+    "name": "Lugia ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610437_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/082/high.webp"
+   },
+   {
+    "id": "sv08.5-083",
+    "localId": "083",
+    "name": "Buneary",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610438_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/083/high.webp"
+   },
+   {
+    "id": "sv08.5-083-poke-ball",
+    "localId": "083",
+    "name": "Buneary (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610596_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610596_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-083-master-ball",
+    "localId": "083",
+    "name": "Buneary (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610697_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610697_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-084",
+    "localId": "084",
+    "name": "Lopunny",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610439_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/084/high.webp"
+   },
+   {
+    "id": "sv08.5-084-poke-ball",
+    "localId": "084",
+    "name": "Lopunny (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610597_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610597_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-084-master-ball",
+    "localId": "084",
+    "name": "Lopunny (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610698_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610698_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-085",
+    "localId": "085",
+    "name": "Fan Rotom",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Toshinao Aoki",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610440_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/085/high.webp"
+   },
+   {
+    "id": "sv08.5-085-poke-ball",
+    "localId": "085",
+    "name": "Fan Rotom (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Toshinao Aoki",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610598_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610598_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-085-master-ball",
+    "localId": "085",
+    "name": "Fan Rotom (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Toshinao Aoki",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610699_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610699_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-086",
+    "localId": "086",
+    "name": "Regigigas",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "chibi",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610441_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/086/high.webp"
+   },
+   {
+    "id": "sv08.5-086-poke-ball",
+    "localId": "086",
+    "name": "Regigigas (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "chibi",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610599_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610599_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-086-master-ball",
+    "localId": "086",
+    "name": "Regigigas (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "chibi",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610700_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610700_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-087",
+    "localId": "087",
+    "name": "Shaymin",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Amelicart",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610442_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/087/high.webp"
+   },
+   {
+    "id": "sv08.5-087-poke-ball",
+    "localId": "087",
+    "name": "Shaymin (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Amelicart",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610600_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610600_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-087-master-ball",
+    "localId": "087",
+    "name": "Shaymin (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Amelicart",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610701_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610701_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-088",
+    "localId": "088",
+    "name": "Furfrou",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610443_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/088/high.webp"
+   },
+   {
+    "id": "sv08.5-088-poke-ball",
+    "localId": "088",
+    "name": "Furfrou (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610601_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610601_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-088-master-ball",
+    "localId": "088",
+    "name": "Furfrou (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Keisin",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610702_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610702_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-089",
+    "localId": "089",
+    "name": "Hawlucha",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "KEIICHIRO ITO",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610444_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/089/high.webp"
+   },
+   {
+    "id": "sv08.5-089-poke-ball",
+    "localId": "089",
+    "name": "Hawlucha (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "KEIICHIRO ITO",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610602_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610602_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-089-master-ball",
+    "localId": "089",
+    "name": "Hawlucha (Master Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "KEIICHIRO ITO",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610703_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610703_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-090",
+    "localId": "090",
+    "name": "Noibat",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Masako Tomii",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610445_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/090/high.webp"
+   },
+   {
+    "id": "sv08.5-090-poke-ball",
+    "localId": "090",
+    "name": "Noibat (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Masako Tomii",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610603_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610603_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-090-master-ball",
+    "localId": "090",
+    "name": "Noibat (Master Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Master Ball Pattern",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Masako Tomii",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610704_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610704_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-091",
+    "localId": "091",
+    "name": "Noivern ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "PLANETA Igarashi",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610446_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/091/high.webp"
+   },
+   {
+    "id": "sv08.5-092",
+    "localId": "092",
+    "name": "Terapagos ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610447_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/092/high.webp"
+   },
+   {
+    "id": "sv08.5-093",
+    "localId": "093",
+    "name": "Amarys",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Akira Komayama",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610448_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/093/high.webp"
+   },
+   {
+    "id": "sv08.5-093-poke-ball",
+    "localId": "093",
+    "name": "Amarys (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Akira Komayama",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610604_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610604_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-094",
+    "localId": "094",
+    "name": "Area Zero Underdepths",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610449_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/094/high.webp"
+   },
+   {
+    "id": "sv08.5-094-poke-ball",
+    "localId": "094",
+    "name": "Area Zero Underdepths (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610605_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610605_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-095",
+    "localId": "095",
+    "name": "Binding Mochi",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610450_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/095/high.webp"
+   },
+   {
+    "id": "sv08.5-095-poke-ball",
+    "localId": "095",
+    "name": "Binding Mochi (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610606_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610606_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-096",
+    "localId": "096",
+    "name": "Black Belt's Training",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610451_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/096/high.webp"
+   },
+   {
+    "id": "sv08.5-096-poke-ball",
+    "localId": "096",
+    "name": "Black Belt's Training (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610607_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610607_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-097",
+    "localId": "097",
+    "name": "Black Belt's Training",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610452_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/097/high.webp"
+   },
+   {
+    "id": "sv08.5-097-poke-ball",
+    "localId": "097",
+    "name": "Black Belt's Training (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610608_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610608_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-098",
+    "localId": "098",
+    "name": "Black Belt's Training",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610453_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/098/high.webp"
+   },
+   {
+    "id": "sv08.5-098-poke-ball",
+    "localId": "098",
+    "name": "Black Belt's Training (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610609_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610609_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-099",
+    "localId": "099",
+    "name": "Black Belt's Training",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610454_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/099/high.webp"
+   },
+   {
+    "id": "sv08.5-099-poke-ball",
+    "localId": "099",
+    "name": "Black Belt's Training (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610610_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610610_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-100",
+    "localId": "100",
+    "name": "Briar",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610455_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/100/high.webp"
+   },
+   {
+    "id": "sv08.5-100-poke-ball",
+    "localId": "100",
+    "name": "Briar (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610611_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610611_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-101",
+    "localId": "101",
+    "name": "Buddy-Buddy Poffin",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610456_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/101/high.webp"
+   },
+   {
+    "id": "sv08.5-101-poke-ball",
+    "localId": "101",
+    "name": "Buddy-Buddy Poffin (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610612_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610612_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-102",
+    "localId": "102",
+    "name": "Bug Catching Set",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610457_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/102/high.webp"
+   },
+   {
+    "id": "sv08.5-102-poke-ball",
+    "localId": "102",
+    "name": "Bug Catching Set (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610613_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610613_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-103",
+    "localId": "103",
+    "name": "Carmine",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kantaro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610458_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/103/high.webp"
+   },
+   {
+    "id": "sv08.5-103-poke-ball",
+    "localId": "103",
+    "name": "Carmine (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kantaro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610614_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610614_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-104",
+    "localId": "104",
+    "name": "Ciphermaniac's Codebreaking",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Taira Akitsu",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610459_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/104/high.webp"
+   },
+   {
+    "id": "sv08.5-104-poke-ball",
+    "localId": "104",
+    "name": "Ciphermaniac's Codebreaking (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Taira Akitsu",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610615_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610615_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-105",
+    "localId": "105",
+    "name": "Crispin",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610460_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/105/high.webp"
+   },
+   {
+    "id": "sv08.5-105-poke-ball",
+    "localId": "105",
+    "name": "Crispin (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610616_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610616_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-106",
+    "localId": "106",
+    "name": "Earthen Vessel",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610461_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/106/high.webp"
+   },
+   {
+    "id": "sv08.5-106-poke-ball",
+    "localId": "106",
+    "name": "Earthen Vessel (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610617_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610617_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-107",
+    "localId": "107",
+    "name": "Explorer's Guidance",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610462_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/107/high.webp"
+   },
+   {
+    "id": "sv08.5-107-poke-ball",
+    "localId": "107",
+    "name": "Explorer's Guidance (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610618_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610618_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-108",
+    "localId": "108",
+    "name": "Festival Grounds",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610463_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/108/high.webp"
+   },
+   {
+    "id": "sv08.5-108-poke-ball",
+    "localId": "108",
+    "name": "Festival Grounds (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610619_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610619_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-109",
+    "localId": "109",
+    "name": "Friends in Paldea",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Cona Nitanda",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610464_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/109/high.webp"
+   },
+   {
+    "id": "sv08.5-109-poke-ball",
+    "localId": "109",
+    "name": "Friends in Paldea (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Cona Nitanda",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610620_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610620_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-110",
+    "localId": "110",
+    "name": "Glass Trumpet",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610465_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/110/high.webp"
+   },
+   {
+    "id": "sv08.5-110-poke-ball",
+    "localId": "110",
+    "name": "Glass Trumpet (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610621_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610621_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-111",
+    "localId": "111",
+    "name": "Haban Berry",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610466_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/111/high.webp"
+   },
+   {
+    "id": "sv08.5-111-poke-ball",
+    "localId": "111",
+    "name": "Haban Berry (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610622_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610622_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-112",
+    "localId": "112",
+    "name": "Janine's Secret Art",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Taira Akitsu",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610467_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/112/high.webp"
+   },
+   {
+    "id": "sv08.5-112-poke-ball",
+    "localId": "112",
+    "name": "Janine's Secret Art (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Taira Akitsu",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610623_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610623_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-113",
+    "localId": "113",
+    "name": "Kieran",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610468_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/113/high.webp"
+   },
+   {
+    "id": "sv08.5-113-poke-ball",
+    "localId": "113",
+    "name": "Kieran (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610624_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610624_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-114",
+    "localId": "114",
+    "name": "Lacey",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610469_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/114/high.webp"
+   },
+   {
+    "id": "sv08.5-114-poke-ball",
+    "localId": "114",
+    "name": "Lacey (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610625_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610625_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-115",
+    "localId": "115",
+    "name": "Larry's Skill",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610470_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/115/high.webp"
+   },
+   {
+    "id": "sv08.5-115-poke-ball",
+    "localId": "115",
+    "name": "Larry's Skill (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610626_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610626_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-116",
+    "localId": "116",
+    "name": "Max Rod",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610471_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/116/high.webp"
+   },
+   {
+    "id": "sv08.5-117",
+    "localId": "117",
+    "name": "Maximum Belt",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "inose yukie",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610472_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/117/high.webp"
+   },
+   {
+    "id": "sv08.5-118",
+    "localId": "118",
+    "name": "Ogre's Mask",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610473_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/118/high.webp"
+   },
+   {
+    "id": "sv08.5-118-poke-ball",
+    "localId": "118",
+    "name": "Ogre's Mask (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610627_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610627_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-119",
+    "localId": "119",
+    "name": "Prime Catcher",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610474_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/119/high.webp"
+   },
+   {
+    "id": "sv08.5-120",
+    "localId": "120",
+    "name": "Professor Sada's Vitality",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Megumi Mizutani",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610475_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/120/high.webp"
+   },
+   {
+    "id": "sv08.5-120-poke-ball",
+    "localId": "120",
+    "name": "Professor Sada's Vitality (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Megumi Mizutani",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610628_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610628_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-121",
+    "localId": "121",
+    "name": "Professor Turo's Scenario",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610476_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/121/high.webp"
+   },
+   {
+    "id": "sv08.5-121-poke-ball",
+    "localId": "121",
+    "name": "Professor Turo's Scenario (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610629_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610629_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-122",
+    "localId": "122",
+    "name": "Professor's Research",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610477_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/122/high.webp"
+   },
+   {
+    "id": "sv08.5-122-poke-ball",
+    "localId": "122",
+    "name": "Professor's Research (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610630_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610630_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-123",
+    "localId": "123",
+    "name": "Professor's Research",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610478_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/123/high.webp"
+   },
+   {
+    "id": "sv08.5-123-poke-ball",
+    "localId": "123",
+    "name": "Professor's Research (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610631_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610631_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-124",
+    "localId": "124",
+    "name": "Professor's Research",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610479_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/124/high.webp"
+   },
+   {
+    "id": "sv08.5-124-poke-ball",
+    "localId": "124",
+    "name": "Professor's Research (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610632_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610632_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-125",
+    "localId": "125",
+    "name": "Professor's Research",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610480_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/125/high.webp"
+   },
+   {
+    "id": "sv08.5-125-poke-ball",
+    "localId": "125",
+    "name": "Professor's Research (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610633_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610633_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-126",
+    "localId": "126",
+    "name": "Rescue Board",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610481_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/126/high.webp"
+   },
+   {
+    "id": "sv08.5-126-poke-ball",
+    "localId": "126",
+    "name": "Rescue Board (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610634_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610634_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-127",
+    "localId": "127",
+    "name": "Roto-Stick",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610482_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/127/high.webp"
+   },
+   {
+    "id": "sv08.5-127-poke-ball",
+    "localId": "127",
+    "name": "Roto-Stick (Poké Ball Pattern)",
+    "rarity": "Common",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610635_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610635_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-128",
+    "localId": "128",
+    "name": "Scoop Up Cyclone",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610483_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/128/high.webp"
+   },
+   {
+    "id": "sv08.5-129",
+    "localId": "129",
+    "name": "Sparkling Crystal",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610484_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/129/high.webp"
+   },
+   {
+    "id": "sv08.5-130",
+    "localId": "130",
+    "name": "Techno Radar",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "inose yukie",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610485_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/130/high.webp"
+   },
+   {
+    "id": "sv08.5-130-poke-ball",
+    "localId": "130",
+    "name": "Techno Radar (Poké Ball Pattern)",
+    "rarity": "Uncommon",
+    "slotRarity": "Poké Ball Pattern",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "inose yukie",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610636_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/610636_in_1000x1000.jpg"
+   },
+   {
+    "id": "sv08.5-131",
+    "localId": "131",
+    "name": "Treasure Tracker",
+    "rarity": "ACE SPEC Rare",
+    "slotRarity": "ACE SPEC Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "inose yukie",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610486_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/131/high.webp"
+   },
+   {
+    "id": "sv08.5-132",
+    "localId": "132",
+    "name": "Amarys",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Akira Komayama",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610487_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/132/high.webp"
+   },
+   {
+    "id": "sv08.5-133",
+    "localId": "133",
+    "name": "Atticus",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kantaro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610488_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/133/high.webp"
+   },
+   {
+    "id": "sv08.5-134",
+    "localId": "134",
+    "name": "Atticus",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610489_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/134/high.webp"
+   },
+   {
+    "id": "sv08.5-135",
+    "localId": "135",
+    "name": "Brassius",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610490_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/135/high.webp"
+   },
+   {
+    "id": "sv08.5-136",
+    "localId": "136",
+    "name": "Eri",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ryuta Fuse",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610491_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/136/high.webp"
+   },
+   {
+    "id": "sv08.5-137",
+    "localId": "137",
+    "name": "Friends in Paldea",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Cona Nitanda",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610492_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/137/high.webp"
+   },
+   {
+    "id": "sv08.5-138",
+    "localId": "138",
+    "name": "Giacomo",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GOSSAN",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610493_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/138/high.webp"
+   },
+   {
+    "id": "sv08.5-139",
+    "localId": "139",
+    "name": "Larry's Skill",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610494_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/139/high.webp"
+   },
+   {
+    "id": "sv08.5-140",
+    "localId": "140",
+    "name": "Mela",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610495_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/140/high.webp"
+   },
+   {
+    "id": "sv08.5-141",
+    "localId": "141",
+    "name": "Ortega",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Teeziro",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610496_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/141/high.webp"
+   },
+   {
+    "id": "sv08.5-142",
+    "localId": "142",
+    "name": "Raifort",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "hncl",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610497_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/142/high.webp"
+   },
+   {
+    "id": "sv08.5-143",
+    "localId": "143",
+    "name": "Tyme",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yuu Nishida",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610498_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/143/high.webp"
+   },
+   {
+    "id": "sv08.5-144",
+    "localId": "144",
+    "name": "Leafeon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Jiro Sasumo",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610499_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/144/high.webp"
+   },
+   {
+    "id": "sv08.5-145",
+    "localId": "145",
+    "name": "Teal Mask Ogerpon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yukihiro Tada",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610500_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/145/high.webp"
+   },
+   {
+    "id": "sv08.5-146",
+    "localId": "146",
+    "name": "Flareon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Nurikabe",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610501_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/146/high.webp"
+   },
+   {
+    "id": "sv08.5-147",
+    "localId": "147",
+    "name": "Ceruledge ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "akagi",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610502_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/147/high.webp"
+   },
+   {
+    "id": "sv08.5-148",
+    "localId": "148",
+    "name": "Hearthflame Mask Ogerpon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Yukihiro Tada",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610503_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/148/high.webp"
+   },
+   {
+    "id": "sv08.5-149",
+    "localId": "149",
+    "name": "Vaporeon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Narano",
+    "hp": 280,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610504_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/149/high.webp"
+   },
+   {
+    "id": "sv08.5-150",
+    "localId": "150",
+    "name": "Glaceon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kamome Shirahama",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610505_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/150/high.webp"
+   },
+   {
+    "id": "sv08.5-151",
+    "localId": "151",
+    "name": "Palafin ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Tetsuo Hara",
+    "hp": 340,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610506_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/151/high.webp"
+   },
+   {
+    "id": "sv08.5-152",
+    "localId": "152",
+    "name": "Wellspring Mask Ogerpon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Yukihiro Tada",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610507_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/152/high.webp"
+   },
+   {
+    "id": "sv08.5-153",
+    "localId": "153",
+    "name": "Jolteon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "kantaro",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610508_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/153/high.webp"
+   },
+   {
+    "id": "sv08.5-154",
+    "localId": "154",
+    "name": "Iron Hands ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Kazumasa Yasukuni",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610509_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/154/high.webp"
+   },
+   {
+    "id": "sv08.5-155",
+    "localId": "155",
+    "name": "Espeon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "sui",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610510_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/155/high.webp"
+   },
+   {
+    "id": "sv08.5-156",
+    "localId": "156",
+    "name": "Sylveon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Cona Nitanda",
+    "hp": 270,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610511_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/156/high.webp"
+   },
+   {
+    "id": "sv08.5-157",
+    "localId": "157",
+    "name": "Iron Valiant ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "danciao",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610512_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/157/high.webp"
+   },
+   {
+    "id": "sv08.5-158",
+    "localId": "158",
+    "name": "Iron Crown ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "OKUBO",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610513_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/158/high.webp"
+   },
+   {
+    "id": "sv08.5-159",
+    "localId": "159",
+    "name": "Sandy Shocks ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Tetsu Kayama",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610514_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/159/high.webp"
+   },
+   {
+    "id": "sv08.5-160",
+    "localId": "160",
+    "name": "Cornerstone Mask Ogerpon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Yukihiro Tada",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610515_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/160/high.webp"
+   },
+   {
+    "id": "sv08.5-161",
+    "localId": "161",
+    "name": "Umbreon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "YASHIRO Nanaco",
+    "hp": 280,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610516_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/161/high.webp"
+   },
+   {
+    "id": "sv08.5-162",
+    "localId": "162",
+    "name": "Roaring Moon ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Shinji Kanda",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610517_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/162/high.webp"
+   },
+   {
+    "id": "sv08.5-163",
+    "localId": "163",
+    "name": "Pecharunt ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "osare",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610518_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/163/high.webp"
+   },
+   {
+    "id": "sv08.5-164",
+    "localId": "164",
+    "name": "Gholdengo ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610519_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/164/high.webp"
+   },
+   {
+    "id": "sv08.5-165",
+    "localId": "165",
+    "name": "Dragapult ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "Jerky",
+    "hp": 320,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610520_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/165/high.webp"
+   },
+   {
+    "id": "sv08.5-166",
+    "localId": "166",
+    "name": "Raging Bolt ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Dragon"
+    ],
+    "illustrator": "Uninori",
+    "hp": 240,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610521_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/166/high.webp"
+   },
+   {
+    "id": "sv08.5-167",
+    "localId": "167",
+    "name": "Eevee ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "tono",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610522_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/167/high.webp"
+   },
+   {
+    "id": "sv08.5-168",
+    "localId": "168",
+    "name": "Bloodmoon Ursaluna ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Yano Keiji",
+    "hp": 260,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610523_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/168/high.webp"
+   },
+   {
+    "id": "sv08.5-169",
+    "localId": "169",
+    "name": "Terapagos ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "mashu",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610524_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/169/high.webp"
+   },
+   {
+    "id": "sv08.5-170",
+    "localId": "170",
+    "name": "Amarys",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Tomowaka",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610525_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/170/high.webp"
+   },
+   {
+    "id": "sv08.5-171",
+    "localId": "171",
+    "name": "Crispin",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Tomowaka",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610526_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/171/high.webp"
+   },
+   {
+    "id": "sv08.5-172",
+    "localId": "172",
+    "name": "Drayton",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Tomowaka",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610527_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/172/high.webp"
+   },
+   {
+    "id": "sv08.5-173",
+    "localId": "173",
+    "name": "Janine's Secret Art",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ligton",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610528_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/173/high.webp"
+   },
+   {
+    "id": "sv08.5-174",
+    "localId": "174",
+    "name": "Kieran",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Iori Suzuki",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610529_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/174/high.webp"
+   },
+   {
+    "id": "sv08.5-175",
+    "localId": "175",
+    "name": "Lacey",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Tomowaka",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610530_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/175/high.webp"
+   },
+   {
+    "id": "sv08.5-176",
+    "localId": "176",
+    "name": "Iron Leaves ex",
+    "rarity": "Hyper Rare",
+    "slotRarity": "Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610531_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/176/high.webp"
+   },
+   {
+    "id": "sv08.5-177",
+    "localId": "177",
+    "name": "Teal Mask Ogerpon ex",
+    "rarity": "Hyper Rare",
+    "slotRarity": "Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610532_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/177/high.webp"
+   },
+   {
+    "id": "sv08.5-178",
+    "localId": "178",
+    "name": "Walking Wake ex",
+    "rarity": "Hyper Rare",
+    "slotRarity": "Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "takuyoa",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610533_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/178/high.webp"
+   },
+   {
+    "id": "sv08.5-179",
+    "localId": "179",
+    "name": "Pikachu ex",
+    "rarity": "Hyper Rare",
+    "slotRarity": "Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610534_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/179/high.webp"
+   },
+   {
+    "id": "sv08.5-180",
+    "localId": "180",
+    "name": "Terapagos ex",
+    "rarity": "Hyper Rare",
+    "slotRarity": "Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 230,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610535_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/sv/sv08.5/180/high.webp"
+   },
+   {
+    "id": "prismatic-evolutions-energy-grass",
+    "localId": "",
+    "name": "Grass Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-fire",
+    "localId": "",
+    "name": "Fire Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-water",
+    "localId": "",
+    "name": "Water Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Water"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-lightning",
+    "localId": "",
+    "name": "Lightning Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-psychic",
+    "localId": "",
+    "name": "Psychic Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-fighting",
+    "localId": "",
+    "name": "Fighting Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-darkness",
+    "localId": "",
+    "name": "Darkness Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg"
+   },
+   {
+    "id": "prismatic-evolutions-energy-metal",
+    "localId": "",
+    "name": "Metal Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg"
+   }
+  ]
+ }
+}
