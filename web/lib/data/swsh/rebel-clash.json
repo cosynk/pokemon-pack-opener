@@ -1,0 +1,3421 @@
+{
+ "set": {
+  "id": "rebel-clash",
+  "tcgdexId": "swsh2",
+  "name": "Rebel Clash",
+  "releaseDate": "2020-05-01",
+  "galleryUrl": "",
+  "logo": null,
+  "symbol": null,
+  "packArt": "/pack-rebel-clash.jpg",
+  "published": true,
+  "cards": [
+   {
+    "id": "rebel-clash-001",
+    "localId": "001",
+    "name": "Caterpie",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Uta",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213071_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/1/high.webp"
+   },
+   {
+    "id": "rebel-clash-002",
+    "localId": "002",
+    "name": "Metapod",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Asako Ito",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213072_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/2/high.webp"
+   },
+   {
+    "id": "rebel-clash-003",
+    "localId": "003",
+    "name": "Butterfree",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Taira Akitsu",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213073_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/3/high.webp"
+   },
+   {
+    "id": "rebel-clash-004",
+    "localId": "004",
+    "name": "Scyther",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "KEIICHIRO ITO",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213074_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/4/high.webp"
+   },
+   {
+    "id": "rebel-clash-005",
+    "localId": "005",
+    "name": "Shuckle",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213075_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/5/high.webp"
+   },
+   {
+    "id": "rebel-clash-006",
+    "localId": "006",
+    "name": "Heracross",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "otumami",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213076_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/6/high.webp"
+   },
+   {
+    "id": "rebel-clash-007",
+    "localId": "007",
+    "name": "Lotad",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Sumiyoshi Kizuki",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213077_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/7/high.webp"
+   },
+   {
+    "id": "rebel-clash-008",
+    "localId": "008",
+    "name": "Lombre",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Miki Tanaka",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213078_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/8/high.webp"
+   },
+   {
+    "id": "rebel-clash-009",
+    "localId": "009",
+    "name": "Ludicolo",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213079_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/9/high.webp"
+   },
+   {
+    "id": "rebel-clash-010",
+    "localId": "010",
+    "name": "Surskit",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213080_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/10/high.webp"
+   },
+   {
+    "id": "rebel-clash-011",
+    "localId": "011",
+    "name": "Masquerain",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "chibi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213081_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/11/high.webp"
+   },
+   {
+    "id": "rebel-clash-012",
+    "localId": "012",
+    "name": "Snover",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Shibuzoh.",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213082_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/12/high.webp"
+   },
+   {
+    "id": "rebel-clash-013",
+    "localId": "013",
+    "name": "Abomasnow",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kazuma Koda",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213083_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/13/high.webp"
+   },
+   {
+    "id": "rebel-clash-014",
+    "localId": "014",
+    "name": "Phantump",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "sui",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213084_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/14/high.webp"
+   },
+   {
+    "id": "rebel-clash-015",
+    "localId": "015",
+    "name": "Trevenant",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213085_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/15/high.webp"
+   },
+   {
+    "id": "rebel-clash-016",
+    "localId": "016",
+    "name": "Grubbin",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Tomokazu Komiya",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213086_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/16/high.webp"
+   },
+   {
+    "id": "rebel-clash-017",
+    "localId": "017",
+    "name": "Rillaboom V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213087_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/17/high.webp"
+   },
+   {
+    "id": "rebel-clash-018",
+    "localId": "018",
+    "name": "Rillaboom VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213089_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/18/high.webp"
+   },
+   {
+    "id": "rebel-clash-019",
+    "localId": "019",
+    "name": "Eldegoss V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 180,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213091_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/19/high.webp"
+   },
+   {
+    "id": "rebel-clash-020",
+    "localId": "020",
+    "name": "Applin",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mizue",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213093_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/20/high.webp"
+   },
+   {
+    "id": "rebel-clash-021",
+    "localId": "021",
+    "name": "Applin",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213094_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/21/high.webp"
+   },
+   {
+    "id": "rebel-clash-022",
+    "localId": "022",
+    "name": "Flapple",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213095_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/22/high.webp"
+   },
+   {
+    "id": "rebel-clash-023",
+    "localId": "023",
+    "name": "Appletun",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213098_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/23/high.webp"
+   },
+   {
+    "id": "rebel-clash-024",
+    "localId": "024",
+    "name": "Vulpix",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "sui",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213099_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/24/high.webp"
+   },
+   {
+    "id": "rebel-clash-025",
+    "localId": "025",
+    "name": "Ninetales",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "AKIRA EGAWA",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213100_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/25/high.webp"
+   },
+   {
+    "id": "rebel-clash-026",
+    "localId": "026",
+    "name": "Ninetales V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Saki Hayashiro",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213101_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/26/high.webp"
+   },
+   {
+    "id": "rebel-clash-027",
+    "localId": "027",
+    "name": "Growlithe",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213103_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/27/high.webp"
+   },
+   {
+    "id": "rebel-clash-028",
+    "localId": "028",
+    "name": "Arcanine",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Hasuno",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213104_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/28/high.webp"
+   },
+   {
+    "id": "rebel-clash-029",
+    "localId": "029",
+    "name": "Magmar",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213105_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/29/high.webp"
+   },
+   {
+    "id": "rebel-clash-030",
+    "localId": "030",
+    "name": "Magmortar",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Kazuma Koda",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213106_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/30/high.webp"
+   },
+   {
+    "id": "rebel-clash-031",
+    "localId": "031",
+    "name": "Litwick",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Sekio",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213107_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/31/high.webp"
+   },
+   {
+    "id": "rebel-clash-032",
+    "localId": "032",
+    "name": "Lampent",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213108_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/32/high.webp"
+   },
+   {
+    "id": "rebel-clash-033",
+    "localId": "033",
+    "name": "Chandelure",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Taira Akitsu",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213109_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/33/high.webp"
+   },
+   {
+    "id": "rebel-clash-034",
+    "localId": "034",
+    "name": "Heatmor",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Satoshi Shirai",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213110_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/34/high.webp"
+   },
+   {
+    "id": "rebel-clash-035",
+    "localId": "035",
+    "name": "Cinderace V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213111_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/35/high.webp"
+   },
+   {
+    "id": "rebel-clash-036",
+    "localId": "036",
+    "name": "Cinderace VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213113_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/36/high.webp"
+   },
+   {
+    "id": "rebel-clash-037",
+    "localId": "037",
+    "name": "Galarian Mr. Mime",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213115_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/37/high.webp"
+   },
+   {
+    "id": "rebel-clash-038",
+    "localId": "038",
+    "name": "Galarian Mr. Rime",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213116_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/38/high.webp"
+   },
+   {
+    "id": "rebel-clash-039",
+    "localId": "039",
+    "name": "Magikarp",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "kanahei",
+    "hp": 30,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213117_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/39/high.webp"
+   },
+   {
+    "id": "rebel-clash-040",
+    "localId": "040",
+    "name": "Gyarados",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "hatachu",
+    "hp": 180,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213118_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/40/high.webp"
+   },
+   {
+    "id": "rebel-clash-041",
+    "localId": "041",
+    "name": "Wingull",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "0313",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213119_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/41/high.webp"
+   },
+   {
+    "id": "rebel-clash-042",
+    "localId": "042",
+    "name": "Pelipper",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Eri Yamaki",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213120_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/42/high.webp"
+   },
+   {
+    "id": "rebel-clash-043",
+    "localId": "043",
+    "name": "Milotic V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Ayaka Yoshida",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213121_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/43/high.webp"
+   },
+   {
+    "id": "rebel-clash-044",
+    "localId": "044",
+    "name": "Tympole",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Aya Kusube",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213123_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/44/high.webp"
+   },
+   {
+    "id": "rebel-clash-045",
+    "localId": "045",
+    "name": "Palpitoad",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213124_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/45/high.webp"
+   },
+   {
+    "id": "rebel-clash-046",
+    "localId": "046",
+    "name": "Seismitoad",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213125_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/46/high.webp"
+   },
+   {
+    "id": "rebel-clash-047",
+    "localId": "047",
+    "name": "Galarian Darumaka",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213126_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/47/high.webp"
+   },
+   {
+    "id": "rebel-clash-048",
+    "localId": "048",
+    "name": "Galarian Darmanitan",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213127_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/48/high.webp"
+   },
+   {
+    "id": "rebel-clash-049",
+    "localId": "049",
+    "name": "Inteleon V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213128_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/49/high.webp"
+   },
+   {
+    "id": "rebel-clash-050",
+    "localId": "050",
+    "name": "Inteleon VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213130_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/50/high.webp"
+   },
+   {
+    "id": "rebel-clash-051",
+    "localId": "051",
+    "name": "Cramorant",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213132_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/51/high.webp"
+   },
+   {
+    "id": "rebel-clash-052",
+    "localId": "052",
+    "name": "Arrokuda",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Mina Nakai",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213133_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/52/high.webp"
+   },
+   {
+    "id": "rebel-clash-053",
+    "localId": "053",
+    "name": "Barraskewda",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213134_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/53/high.webp"
+   },
+   {
+    "id": "rebel-clash-054",
+    "localId": "054",
+    "name": "Eiscue",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213135_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/54/high.webp"
+   },
+   {
+    "id": "rebel-clash-055",
+    "localId": "055",
+    "name": "Eiscue V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213136_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/55/high.webp"
+   },
+   {
+    "id": "rebel-clash-056",
+    "localId": "056",
+    "name": "Voltorb",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Hasegawa Saki",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213137_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/56/high.webp"
+   },
+   {
+    "id": "rebel-clash-057",
+    "localId": "057",
+    "name": "Electrode",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "otumami",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213138_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/57/high.webp"
+   },
+   {
+    "id": "rebel-clash-058",
+    "localId": "058",
+    "name": "Electabuzz",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Midori Harada",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213139_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/58/high.webp"
+   },
+   {
+    "id": "rebel-clash-059",
+    "localId": "059",
+    "name": "Electivire",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213140_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/59/high.webp"
+   },
+   {
+    "id": "rebel-clash-060",
+    "localId": "060",
+    "name": "Shinx",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Uta",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213141_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/60/high.webp"
+   },
+   {
+    "id": "rebel-clash-061",
+    "localId": "061",
+    "name": "Luxio",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213142_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/61/high.webp"
+   },
+   {
+    "id": "rebel-clash-062",
+    "localId": "062",
+    "name": "Luxray",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Hasuno",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213143_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/62/high.webp"
+   },
+   {
+    "id": "rebel-clash-063",
+    "localId": "063",
+    "name": "Helioptile",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "0313",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213146_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/63/high.webp"
+   },
+   {
+    "id": "rebel-clash-064",
+    "localId": "064",
+    "name": "Heliolisk",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213147_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/64/high.webp"
+   },
+   {
+    "id": "rebel-clash-065",
+    "localId": "065",
+    "name": "Charjabug",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213148_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/65/high.webp"
+   },
+   {
+    "id": "rebel-clash-066",
+    "localId": "066",
+    "name": "Vikavolt",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213149_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/66/high.webp"
+   },
+   {
+    "id": "rebel-clash-067",
+    "localId": "067",
+    "name": "Boltund V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213150_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/67/high.webp"
+   },
+   {
+    "id": "rebel-clash-068",
+    "localId": "068",
+    "name": "Toxel",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213152_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/68/high.webp"
+   },
+   {
+    "id": "rebel-clash-069",
+    "localId": "069",
+    "name": "Toxtricity",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "TOKIYA",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213153_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/69/high.webp"
+   },
+   {
+    "id": "rebel-clash-070",
+    "localId": "070",
+    "name": "Toxtricity V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213154_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/70/high.webp"
+   },
+   {
+    "id": "rebel-clash-071",
+    "localId": "071",
+    "name": "Toxtricity VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213156_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/71/high.webp"
+   },
+   {
+    "id": "rebel-clash-072",
+    "localId": "072",
+    "name": "Pincurchin V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "PLANETA Igarashi",
+    "hp": 170,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213158_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/72/high.webp"
+   },
+   {
+    "id": "rebel-clash-073",
+    "localId": "073",
+    "name": "Morpeko",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213159_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/73/high.webp"
+   },
+   {
+    "id": "rebel-clash-074",
+    "localId": "074",
+    "name": "Clefairy",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "sowsow",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213160_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/74/high.webp"
+   },
+   {
+    "id": "rebel-clash-075",
+    "localId": "075",
+    "name": "Clefable",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "miki kudo",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213161_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/75/high.webp"
+   },
+   {
+    "id": "rebel-clash-076",
+    "localId": "076",
+    "name": "Natu",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213162_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/76/high.webp"
+   },
+   {
+    "id": "rebel-clash-077",
+    "localId": "077",
+    "name": "Xatu",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "so-taro",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213163_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/77/high.webp"
+   },
+   {
+    "id": "rebel-clash-078",
+    "localId": "078",
+    "name": "Galarian Corsola",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213164_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/78/high.webp"
+   },
+   {
+    "id": "rebel-clash-079",
+    "localId": "079",
+    "name": "Galarian Cursola",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213165_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/79/high.webp"
+   },
+   {
+    "id": "rebel-clash-080",
+    "localId": "080",
+    "name": "Sigilyph",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213166_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/80/high.webp"
+   },
+   {
+    "id": "rebel-clash-081",
+    "localId": "081",
+    "name": "Sandygast",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Yuka Morii",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213167_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/81/high.webp"
+   },
+   {
+    "id": "rebel-clash-082",
+    "localId": "082",
+    "name": "Palossand",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Hasuno",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213168_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/82/high.webp"
+   },
+   {
+    "id": "rebel-clash-083",
+    "localId": "083",
+    "name": "Hatenna",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mina Nakai",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213169_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/83/high.webp"
+   },
+   {
+    "id": "rebel-clash-084",
+    "localId": "084",
+    "name": "Hattrem",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213170_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/84/high.webp"
+   },
+   {
+    "id": "rebel-clash-085",
+    "localId": "085",
+    "name": "Hatterene",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213171_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/85/high.webp"
+   },
+   {
+    "id": "rebel-clash-086",
+    "localId": "086",
+    "name": "Milcery",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mina Nakai",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213172_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/86/high.webp"
+   },
+   {
+    "id": "rebel-clash-087",
+    "localId": "087",
+    "name": "Alcremie",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mizue",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213173_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/87/high.webp"
+   },
+   {
+    "id": "rebel-clash-088",
+    "localId": "088",
+    "name": "Indeedee",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mizue",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213174_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/88/high.webp"
+   },
+   {
+    "id": "rebel-clash-089",
+    "localId": "089",
+    "name": "Dreepy",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213175_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/89/high.webp"
+   },
+   {
+    "id": "rebel-clash-090",
+    "localId": "090",
+    "name": "Drakloak",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213176_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/90/high.webp"
+   },
+   {
+    "id": "rebel-clash-091",
+    "localId": "091",
+    "name": "Dragapult",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213177_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/91/high.webp"
+   },
+   {
+    "id": "rebel-clash-092",
+    "localId": "092",
+    "name": "Dragapult V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213178_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/92/high.webp"
+   },
+   {
+    "id": "rebel-clash-093",
+    "localId": "093",
+    "name": "Dragapult VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213180_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/93/high.webp"
+   },
+   {
+    "id": "rebel-clash-094",
+    "localId": "094",
+    "name": "Galarian Farfetch'd",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213182_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/94/high.webp"
+   },
+   {
+    "id": "rebel-clash-095",
+    "localId": "095",
+    "name": "Galarian Sirfetch'd",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "You Iribi",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213183_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/95/high.webp"
+   },
+   {
+    "id": "rebel-clash-096",
+    "localId": "096",
+    "name": "Nosepass",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Miki Tanaka",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213184_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/96/high.webp"
+   },
+   {
+    "id": "rebel-clash-097",
+    "localId": "097",
+    "name": "Meditite",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Yukiko Baba",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213185_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/97/high.webp"
+   },
+   {
+    "id": "rebel-clash-098",
+    "localId": "098",
+    "name": "Medicham",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Suwama Chiaki",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213186_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/98/high.webp"
+   },
+   {
+    "id": "rebel-clash-099",
+    "localId": "099",
+    "name": "Barboach",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Atsuko Nishida",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213187_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/99/high.webp"
+   },
+   {
+    "id": "rebel-clash-100",
+    "localId": "100",
+    "name": "Whiscash",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213188_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/100/high.webp"
+   },
+   {
+    "id": "rebel-clash-101",
+    "localId": "101",
+    "name": "Galarian Yamask",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213189_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/101/high.webp"
+   },
+   {
+    "id": "rebel-clash-102",
+    "localId": "102",
+    "name": "Galarian Runerigus",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "TOKIYA",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213190_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/102/high.webp"
+   },
+   {
+    "id": "rebel-clash-103",
+    "localId": "103",
+    "name": "Binacle",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213191_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/103/high.webp"
+   },
+   {
+    "id": "rebel-clash-104",
+    "localId": "104",
+    "name": "Barbaracle",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213192_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/104/high.webp"
+   },
+   {
+    "id": "rebel-clash-105",
+    "localId": "105",
+    "name": "Rolycoly",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213193_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/105/high.webp"
+   },
+   {
+    "id": "rebel-clash-106",
+    "localId": "106",
+    "name": "Carkol",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213194_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/106/high.webp"
+   },
+   {
+    "id": "rebel-clash-107",
+    "localId": "107",
+    "name": "Coalossal",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213195_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/107/high.webp"
+   },
+   {
+    "id": "rebel-clash-108",
+    "localId": "108",
+    "name": "Sandaconda V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213198_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/108/high.webp"
+   },
+   {
+    "id": "rebel-clash-109",
+    "localId": "109",
+    "name": "Falinks",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213200_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/109/high.webp"
+   },
+   {
+    "id": "rebel-clash-110",
+    "localId": "110",
+    "name": "Falinks V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213201_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/110/high.webp"
+   },
+   {
+    "id": "rebel-clash-111",
+    "localId": "111",
+    "name": "Stonjourner",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213203_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/111/high.webp"
+   },
+   {
+    "id": "rebel-clash-112",
+    "localId": "112",
+    "name": "Koffing",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213204_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/112/high.webp"
+   },
+   {
+    "id": "rebel-clash-113",
+    "localId": "113",
+    "name": "Galarian Weezing",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213205_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/113/high.webp"
+   },
+   {
+    "id": "rebel-clash-114",
+    "localId": "114",
+    "name": "Stunky",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213206_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/114/high.webp"
+   },
+   {
+    "id": "rebel-clash-115",
+    "localId": "115",
+    "name": "Skuntank",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "sowsow",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213207_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/115/high.webp"
+   },
+   {
+    "id": "rebel-clash-116",
+    "localId": "116",
+    "name": "Spiritomb",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Tomokazu Komiya",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213208_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/116/high.webp"
+   },
+   {
+    "id": "rebel-clash-117",
+    "localId": "117",
+    "name": "Trubbish",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213209_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/117/high.webp"
+   },
+   {
+    "id": "rebel-clash-118",
+    "localId": "118",
+    "name": "Garbodor",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "AKIRA EGAWA",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213210_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/118/high.webp"
+   },
+   {
+    "id": "rebel-clash-119",
+    "localId": "119",
+    "name": "Vullaby",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Shibuzoh.",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213213_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/119/high.webp"
+   },
+   {
+    "id": "rebel-clash-120",
+    "localId": "120",
+    "name": "Mandibuzz",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "kodama",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213214_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/120/high.webp"
+   },
+   {
+    "id": "rebel-clash-121",
+    "localId": "121",
+    "name": "Malamar V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Eske Yoshinob",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213215_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/121/high.webp"
+   },
+   {
+    "id": "rebel-clash-122",
+    "localId": "122",
+    "name": "Malamar VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 310,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213217_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/122/high.webp"
+   },
+   {
+    "id": "rebel-clash-123",
+    "localId": "123",
+    "name": "Impidimp",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213219_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/123/high.webp"
+   },
+   {
+    "id": "rebel-clash-124",
+    "localId": "124",
+    "name": "Morgrem",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Hitoshi Ariga",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213220_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/124/high.webp"
+   },
+   {
+    "id": "rebel-clash-125",
+    "localId": "125",
+    "name": "Grimmsnarl",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213221_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/125/high.webp"
+   },
+   {
+    "id": "rebel-clash-126",
+    "localId": "126",
+    "name": "Galarian Meowth",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213222_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/126/high.webp"
+   },
+   {
+    "id": "rebel-clash-127",
+    "localId": "127",
+    "name": "Galarian Perrserker",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213223_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/127/high.webp"
+   },
+   {
+    "id": "rebel-clash-128",
+    "localId": "128",
+    "name": "Scizor",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213224_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/128/high.webp"
+   },
+   {
+    "id": "rebel-clash-129",
+    "localId": "129",
+    "name": "Bronzor",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Midori Harada",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213225_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/129/high.webp"
+   },
+   {
+    "id": "rebel-clash-130",
+    "localId": "130",
+    "name": "Bronzong",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213226_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/130/high.webp"
+   },
+   {
+    "id": "rebel-clash-131",
+    "localId": "131",
+    "name": "Probopass",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213227_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/131/high.webp"
+   },
+   {
+    "id": "rebel-clash-132",
+    "localId": "132",
+    "name": "Durant",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213228_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/132/high.webp"
+   },
+   {
+    "id": "rebel-clash-133",
+    "localId": "133",
+    "name": "Honedge",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Sekio",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213229_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/133/high.webp"
+   },
+   {
+    "id": "rebel-clash-134",
+    "localId": "134",
+    "name": "Doublade",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Aya Kusube",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213230_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/134/high.webp"
+   },
+   {
+    "id": "rebel-clash-135",
+    "localId": "135",
+    "name": "Aegislash",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213231_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/135/high.webp"
+   },
+   {
+    "id": "rebel-clash-136",
+    "localId": "136",
+    "name": "Copperajah V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213232_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/136/high.webp"
+   },
+   {
+    "id": "rebel-clash-137",
+    "localId": "137",
+    "name": "Copperajah VMAX",
+    "rarity": "Holo Rare VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 340,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213234_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/137/high.webp"
+   },
+   {
+    "id": "rebel-clash-138",
+    "localId": "138",
+    "name": "Duraludon",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213236_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/138/high.webp"
+   },
+   {
+    "id": "rebel-clash-139",
+    "localId": "139",
+    "name": "Zacian",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213237_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/139/high.webp"
+   },
+   {
+    "id": "rebel-clash-140",
+    "localId": "140",
+    "name": "Zamazenta",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213240_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/140/high.webp"
+   },
+   {
+    "id": "rebel-clash-141",
+    "localId": "141",
+    "name": "Snorlax",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Eri Yamaki",
+    "hp": 150,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213241_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/141/high.webp"
+   },
+   {
+    "id": "rebel-clash-142",
+    "localId": "142",
+    "name": "Chatot",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213242_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/142/high.webp"
+   },
+   {
+    "id": "rebel-clash-143",
+    "localId": "143",
+    "name": "Pidove",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213243_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/143/high.webp"
+   },
+   {
+    "id": "rebel-clash-144",
+    "localId": "144",
+    "name": "Tranquill",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213244_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/144/high.webp"
+   },
+   {
+    "id": "rebel-clash-145",
+    "localId": "145",
+    "name": "Unfezant",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213245_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/145/high.webp"
+   },
+   {
+    "id": "rebel-clash-146",
+    "localId": "146",
+    "name": "Bunnelby",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Yuka Morii",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213246_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/146/high.webp"
+   },
+   {
+    "id": "rebel-clash-147",
+    "localId": "147",
+    "name": "Diggersby",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "kodama",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213247_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/147/high.webp"
+   },
+   {
+    "id": "rebel-clash-148",
+    "localId": "148",
+    "name": "Hawlucha",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213248_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/148/high.webp"
+   },
+   {
+    "id": "rebel-clash-149",
+    "localId": "149",
+    "name": "Stufful",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "so-taro",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213249_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/149/high.webp"
+   },
+   {
+    "id": "rebel-clash-150",
+    "localId": "150",
+    "name": "Bewear",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213250_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/150/high.webp"
+   },
+   {
+    "id": "rebel-clash-151",
+    "localId": "151",
+    "name": "Skwovet",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Mina Nakai",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213251_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/151/high.webp"
+   },
+   {
+    "id": "rebel-clash-152",
+    "localId": "152",
+    "name": "Greedent",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213252_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/152/high.webp"
+   },
+   {
+    "id": "rebel-clash-153",
+    "localId": "153",
+    "name": "Dubwool V",
+    "rarity": "Holo Rare V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213253_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/153/high.webp"
+   },
+   {
+    "id": "rebel-clash-154",
+    "localId": "154",
+    "name": "Boss's Orders (Giovanni)",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "nagimiso",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213255_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/154/high.webp"
+   },
+   {
+    "id": "rebel-clash-155",
+    "localId": "155",
+    "name": "Burning Scarf",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213258_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/155/high.webp"
+   },
+   {
+    "id": "rebel-clash-156",
+    "localId": "156",
+    "name": "Capacious Bucket",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "sadaji",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213259_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/156/high.webp"
+   },
+   {
+    "id": "rebel-clash-157",
+    "localId": "157",
+    "name": "Cursed Shovel",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213260_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/157/high.webp"
+   },
+   {
+    "id": "rebel-clash-158",
+    "localId": "158",
+    "name": "Dan",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213261_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/158/high.webp"
+   },
+   {
+    "id": "rebel-clash-159",
+    "localId": "159",
+    "name": "Full Heal",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yoshinobu Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213262_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/159/high.webp"
+   },
+   {
+    "id": "rebel-clash-160",
+    "localId": "160",
+    "name": "Galar Mine",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213263_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/160/high.webp"
+   },
+   {
+    "id": "rebel-clash-161",
+    "localId": "161",
+    "name": "Milo",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "take",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213264_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/161/high.webp"
+   },
+   {
+    "id": "rebel-clash-162",
+    "localId": "162",
+    "name": "Nugget",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "sadaji",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213267_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/162/high.webp"
+   },
+   {
+    "id": "rebel-clash-163",
+    "localId": "163",
+    "name": "Oleana",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yusuke Ohmura",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213268_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/163/high.webp"
+   },
+   {
+    "id": "rebel-clash-164",
+    "localId": "164",
+    "name": "Poké Ball",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213271_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/164/high.webp"
+   },
+   {
+    "id": "rebel-clash-165",
+    "localId": "165",
+    "name": "Scoop Up Net",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ryo Ueda",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213272_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/165/high.webp"
+   },
+   {
+    "id": "rebel-clash-166",
+    "localId": "166",
+    "name": "Skyla",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213274_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/166/high.webp"
+   },
+   {
+    "id": "rebel-clash-167",
+    "localId": "167",
+    "name": "Sonia",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yusuke Ohmura",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213275_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/167/high.webp"
+   },
+   {
+    "id": "rebel-clash-168",
+    "localId": "168",
+    "name": "Tool Scrapper",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213278_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/168/high.webp"
+   },
+   {
+    "id": "rebel-clash-169",
+    "localId": "169",
+    "name": "Training Court",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213280_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/169/high.webp"
+   },
+   {
+    "id": "rebel-clash-170",
+    "localId": "170",
+    "name": "Turffield Stadium",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "aky CG Works",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213281_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/170/high.webp"
+   },
+   {
+    "id": "rebel-clash-171",
+    "localId": "171",
+    "name": "Capture Energy",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213282_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/171/high.webp"
+   },
+   {
+    "id": "rebel-clash-172",
+    "localId": "172",
+    "name": "Horror Psychic Energy",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213283_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/172/high.webp"
+   },
+   {
+    "id": "rebel-clash-173",
+    "localId": "173",
+    "name": "Speed Lightning Energy",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213284_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/173/high.webp"
+   },
+   {
+    "id": "rebel-clash-174",
+    "localId": "174",
+    "name": "Twin Energy",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213285_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/174/high.webp"
+   },
+   {
+    "id": "rebel-clash-175",
+    "localId": "175",
+    "name": "Rillaboom V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213088_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/175/high.webp"
+   },
+   {
+    "id": "rebel-clash-176",
+    "localId": "176",
+    "name": "Eldegoss V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 180,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213092_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/176/high.webp"
+   },
+   {
+    "id": "rebel-clash-177",
+    "localId": "177",
+    "name": "Ninetales V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Saki Hayashiro",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213102_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/177/high.webp"
+   },
+   {
+    "id": "rebel-clash-178",
+    "localId": "178",
+    "name": "Cinderace V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213112_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/178/high.webp"
+   },
+   {
+    "id": "rebel-clash-179",
+    "localId": "179",
+    "name": "Milotic V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Ayaka Yoshida",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213122_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/179/high.webp"
+   },
+   {
+    "id": "rebel-clash-180",
+    "localId": "180",
+    "name": "Inteleon V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213129_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/180/high.webp"
+   },
+   {
+    "id": "rebel-clash-181",
+    "localId": "181",
+    "name": "Boltund V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213151_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/181/high.webp"
+   },
+   {
+    "id": "rebel-clash-182",
+    "localId": "182",
+    "name": "Toxtricity V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213155_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/182/high.webp"
+   },
+   {
+    "id": "rebel-clash-183",
+    "localId": "183",
+    "name": "Dragapult V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213179_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/183/high.webp"
+   },
+   {
+    "id": "rebel-clash-184",
+    "localId": "184",
+    "name": "Sandaconda V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213199_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/184/high.webp"
+   },
+   {
+    "id": "rebel-clash-185",
+    "localId": "185",
+    "name": "Falinks V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213202_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/185/high.webp"
+   },
+   {
+    "id": "rebel-clash-186",
+    "localId": "186",
+    "name": "Malamar V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Eske Yoshinob",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213216_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/186/high.webp"
+   },
+   {
+    "id": "rebel-clash-187",
+    "localId": "187",
+    "name": "Copperajah V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213233_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/187/high.webp"
+   },
+   {
+    "id": "rebel-clash-188",
+    "localId": "188",
+    "name": "Dubwool V",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213254_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/188/high.webp"
+   },
+   {
+    "id": "rebel-clash-189",
+    "localId": "189",
+    "name": "Boss's Orders (Giovanni)",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "nagimiso",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213256_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/189/high.webp"
+   },
+   {
+    "id": "rebel-clash-190",
+    "localId": "190",
+    "name": "Milo",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213265_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/190/high.webp"
+   },
+   {
+    "id": "rebel-clash-191",
+    "localId": "191",
+    "name": "Oleana",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kirisAki",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213269_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/191/high.webp"
+   },
+   {
+    "id": "rebel-clash-192",
+    "localId": "192",
+    "name": "Sonia",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213276_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/192/high.webp"
+   },
+   {
+    "id": "rebel-clash-193",
+    "localId": "193",
+    "name": "Rillaboom VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213090_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/193/high.webp"
+   },
+   {
+    "id": "rebel-clash-194",
+    "localId": "194",
+    "name": "Cinderace VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213114_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/194/high.webp"
+   },
+   {
+    "id": "rebel-clash-195",
+    "localId": "195",
+    "name": "Inteleon VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213131_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/195/high.webp"
+   },
+   {
+    "id": "rebel-clash-196",
+    "localId": "196",
+    "name": "Toxtricity VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213157_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/196/high.webp"
+   },
+   {
+    "id": "rebel-clash-197",
+    "localId": "197",
+    "name": "Dragapult VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213181_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/197/high.webp"
+   },
+   {
+    "id": "rebel-clash-198",
+    "localId": "198",
+    "name": "Malamar VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 310,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213218_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/198/high.webp"
+   },
+   {
+    "id": "rebel-clash-199",
+    "localId": "199",
+    "name": "Copperajah VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 340,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213235_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/199/high.webp"
+   },
+   {
+    "id": "rebel-clash-200",
+    "localId": "200",
+    "name": "Boss's Orders (Giovanni)",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "nagimiso",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213257_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/200/high.webp"
+   },
+   {
+    "id": "rebel-clash-201",
+    "localId": "201",
+    "name": "Milo",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213266_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/201/high.webp"
+   },
+   {
+    "id": "rebel-clash-202",
+    "localId": "202",
+    "name": "Oleana",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kirisAki",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213270_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/202/high.webp"
+   },
+   {
+    "id": "rebel-clash-203",
+    "localId": "203",
+    "name": "Sonia",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213277_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/203/high.webp"
+   },
+   {
+    "id": "rebel-clash-204",
+    "localId": "204",
+    "name": "Frosmoth",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213287_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/204/high.webp"
+   },
+   {
+    "id": "rebel-clash-205",
+    "localId": "205",
+    "name": "Galarian Perrserker",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213288_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/205/high.webp"
+   },
+   {
+    "id": "rebel-clash-206",
+    "localId": "206",
+    "name": "Big Charm",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "inose yukie",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213289_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/206/high.webp"
+   },
+   {
+    "id": "rebel-clash-207",
+    "localId": "207",
+    "name": "Scoop Up Net",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ryo Ueda",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213273_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/207/high.webp"
+   },
+   {
+    "id": "rebel-clash-208",
+    "localId": "208",
+    "name": "Tool Scrapper",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213279_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/208/high.webp"
+   },
+   {
+    "id": "rebel-clash-209",
+    "localId": "209",
+    "name": "Twin Energy",
+    "rarity": "Secret Rare",
+    "slotRarity": "Secret Rare",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/213286_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh2/209/high.webp"
+   },
+   {
+    "id": "rebel-clash-energy-grass",
+    "localId": "",
+    "name": "Grass Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-fire",
+    "localId": "",
+    "name": "Fire Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-water",
+    "localId": "",
+    "name": "Water Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Water"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-lightning",
+    "localId": "",
+    "name": "Lightning Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-psychic",
+    "localId": "",
+    "name": "Psychic Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-fighting",
+    "localId": "",
+    "name": "Fighting Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-darkness",
+    "localId": "",
+    "name": "Darkness Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg"
+   },
+   {
+    "id": "rebel-clash-energy-metal",
+    "localId": "",
+    "name": "Metal Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg"
+   }
+  ]
+ }
+}
