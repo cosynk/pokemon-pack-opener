@@ -1,3 +1,4 @@
+import { fillBasicEnergyImages } from './basic-energy';
 import type { CardT, SetT } from './types';
 
 /**
@@ -55,11 +56,14 @@ function mergeOneSet(server?: SetT, local?: SetT, seed?: SetT): SetT {
     }
   }
 
+  const setId = server?.id ?? local?.id ?? seed?.id ?? '';
   const merged: SetT = {
     ...(seed as SetT),
     ...(local as SetT),
     ...(server as SetT),
-    cards: order.map((cid) => cards.get(cid) as CardT),
+    // Heal imageless Basic Energy (DB rows imported before verified
+    // Energy scans were wired in) — existing images always win.
+    cards: fillBasicEnergyImages(order.map((cid) => cards.get(cid) as CardT), setId),
   };
   // Empty server fields must not blank out local/seed values.
   for (const field of ['name', 'releaseDate', 'galleryUrl', 'packArt'] as const) {
