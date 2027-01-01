@@ -5,7 +5,7 @@ import { DEFAULT_PACK_CONFIG, MEASURED_RATES, SEED_PACK_CONFIGS, validatePackCon
 import { mulberry32, rollPackDetailed } from '@/lib/engine';
 import { basicEnergyCards, hasBasicEnergy } from '@/lib/basic-energy';
 import { btn, btnGhost, CardFace, input, label, SectionTitle } from '@/components/ui';
-import { cardAspectRatio, cardBorderRadius, isLandscapeCard, type CardT, type PackConfig, type SetT } from '@/lib/types';
+import { ERA_ORDER, cardAspectRatio, cardBorderRadius, eraOfSet, groupSetsByEra, isLandscapeCard, type CardT, type PackConfig, type SetT } from '@/lib/types';
 
 const TABS = ['Overview', 'Manage Sets', 'Add New Set', 'Manage Cards', 'Pack Configurations', 'Pull Rates', 'Import History', 'Website Settings'] as const;
 
@@ -170,61 +170,91 @@ function Overview({ onViewMissing }: { onViewMissing: () => void }) {
   );
 }
 
+/** Set <option>s grouped by era, chronological within each era. */
+function SetOptions({ sets }: { sets: SetT[] }) {
+  return (
+    <>
+      {groupSetsByEra(sets).map(({ era, sets: eraSets }) => (
+        <optgroup key={era} label={era}>
+          {eraSets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </optgroup>
+      ))}
+    </>
+  );
+}
+
 function ManageSets({ persist, setNotice }: { persist: Persist; setNotice: (s: string) => void }) {
   const { sets, saveSet, deleteSet } = useStore();
   const [editing, setEditing] = useState<SetT | null>(null);
   return (
-    <div className="space-y-4">
-      {sets.map((s) => (
-        <div key={s.id} className="border border-line rounded-sm p-4">
-          <div className="flex flex-wrap items-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.packArt} alt="" className="w-10 rounded-[2px]" />
-            <div className="min-w-48">
-              <div className="font-medium">{s.name}</div>
-              <div className="text-xs text-mute">{s.id} · {s.cards.length} cards · {s.published ? 'Published' : 'Unpublished'}</div>
-            </div>
-            <div className="ml-auto flex gap-2">
-              <button className={btnGhost} onClick={() => setEditing({ ...s })}>Edit</button>
-              <button className={btnGhost} onClick={async () => {
-                const next = { ...s, published: !s.published };
-                saveSet(next); await persist('/api/admin/sets', { set: next });
-                setNotice(`${s.name} ${next.published ? 'published' : 'unpublished'}.`);
-              }}>{s.published ? 'Unpublish' : 'Publish'}</button>
-              <button className="border border-red-900 text-red-400 px-4 py-2 text-sm rounded-sm"
-                onClick={async () => {
-                  if (!confirm(`Delete set "${s.name}" and its ${s.cards.length} cards?`)) return;
-                  deleteSet(s.id); await persist('/api/admin/sets', { id: s.id }, 'DELETE');
-                  setNotice(`${s.name} deleted.`);
-                }}>Delete</button>
-            </div>
-          </div>
-          {editing?.id === s.id && (
-            <form className="grid sm:grid-cols-2 gap-4 mt-5" onSubmit={async (e) => {
-              e.preventDefault(); saveSet(editing);
-              await persist('/api/admin/sets', { set: editing });
-              setEditing(null); setNotice('Set saved.');
-            }}>
-              <div><label className={label}>Name</label>
-                <input className={input} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></div>
-              <div><label className={label}>Release date</label>
-                <input className={input} value={editing.releaseDate} onChange={(e) => setEditing({ ...editing, releaseDate: e.target.value })} /></div>
-              <div><label className={label}>Booster artwork URL / path</label>
-                <input className={input} value={editing.packArt} onChange={(e) => setEditing({ ...editing, packArt: e.target.value })} /></div>
-              <div><label className={label}>Gallery URL</label>
-                <input className={input} value={editing.galleryUrl} onChange={(e) => setEditing({ ...editing, galleryUrl: e.target.value })} /></div>
-              <div className="flex gap-2">
-                <button className={btn} type="submit">Save set</button>
-                <button className={btnGhost} type="button" onClick={() => setEditing(null)}>Cancel</button>
+    <div className="space-y-8">
+      <datalist id="era-options">
+        {ERA_ORDER.map((e) => <option key={e} value={e} />)}
+      </datalist>
+      {groupSetsByEra(sets).map(({ era, sets: eraSets }) => (
+        <section key={era}>
+          <h3 className="text-base font-semibold tracking-tight">
+            {era}{' '}
+            <span className="text-xs font-normal text-mute">
+              {eraSets.length} {eraSets.length === 1 ? 'set' : 'sets'}
+            </span>
+          </h3>
+          <div className="space-y-4 mt-3">
+            {eraSets.map((s) => (
+              <div key={s.id} className="border border-line rounded-sm p-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.packArt} alt="" className="w-10 rounded-[2px]" />
+                  <div className="min-w-48">
+                    <div className="font-medium">{s.name}</div>
+                    <div className="text-xs text-mute">{s.id} · {eraOfSet(s)} · {s.cards.length} cards · {s.published ? 'Published' : 'Unpublished'}</div>
+                  </div>
+                  <div className="ml-auto flex gap-2">
+                    <button className={btnGhost} onClick={() => setEditing({ ...s })}>Edit</button>
+                    <button className={btnGhost} onClick={async () => {
+                      const next = { ...s, published: !s.published };
+                      saveSet(next); await persist('/api/admin/sets', { set: next });
+                      setNotice(`${s.name} ${next.published ? 'published' : 'unpublished'}.`);
+                    }}>{s.published ? 'Unpublish' : 'Publish'}</button>
+                    <button className="border border-red-900 text-red-400 px-4 py-2 text-sm rounded-sm"
+                      onClick={async () => {
+                        if (!confirm(`Delete set "${s.name}" and its ${s.cards.length} cards?`)) return;
+                        deleteSet(s.id); await persist('/api/admin/sets', { id: s.id }, 'DELETE');
+                        setNotice(`${s.name} deleted.`);
+                      }}>Delete</button>
+                  </div>
+                </div>
+                {editing?.id === s.id && (
+                  <form className="grid sm:grid-cols-2 gap-4 mt-5" onSubmit={async (e) => {
+                    e.preventDefault(); saveSet(editing);
+                    await persist('/api/admin/sets', { set: editing });
+                    setEditing(null); setNotice('Set saved.');
+                  }}>
+                    <div><label className={label}>Name</label>
+                      <input className={input} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></div>
+                    <div><label className={label}>Release date</label>
+                      <input className={input} value={editing.releaseDate} onChange={(e) => setEditing({ ...editing, releaseDate: e.target.value })} /></div>
+                    <div><label className={label}>Era (blank = derived)</label>
+                      <input className={input} list="era-options" value={editing.era ?? ''} placeholder={eraOfSet(editing)}
+                        onChange={(e) => setEditing({ ...editing, era: e.target.value || undefined })} /></div>
+                    <div><label className={label}>Booster artwork URL / path</label>
+                      <input className={input} value={editing.packArt} onChange={(e) => setEditing({ ...editing, packArt: e.target.value })} /></div>
+                    <div><label className={label}>Gallery URL</label>
+                      <input className={input} value={editing.galleryUrl} onChange={(e) => setEditing({ ...editing, galleryUrl: e.target.value })} /></div>
+                    <div className="flex gap-2">
+                      <button className={btn} type="submit">Save set</button>
+                      <button className={btnGhost} type="button" onClick={() => setEditing(null)}>Cancel</button>
+                    </div>
+                  </form>
+                )}
               </div>
-            </form>
-          )}
-        </div>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );
 }
-
 function AddSet({ persist, setNotice }: { persist: Persist; setNotice: (s: string) => void }) {
   const { sets, saveSet, addImport, authHeaders } = useStore();
   const [url, setUrl] = useState('');
@@ -395,7 +425,7 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
         <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm" value={set.id}
           disabled={missingOnly}
           onChange={(e) => setSetId(e.target.value)}>
-          {sets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          <SetOptions sets={sets} />
         </select>
         <input className={`${input} max-w-56`} placeholder="Search name or number" value={query}
           onChange={(e) => setQuery(e.target.value)} />
@@ -583,7 +613,7 @@ function PackConfigs({ persist, setNotice }: { persist: Persist; setNotice: (s: 
     <div className="max-w-3xl">
       <select className="bg-panel border border-line rounded-sm px-3 py-2 text-sm mb-5" value={set.id}
         onChange={(e) => setSetId(e.target.value)}>
-        {sets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        <SetOptions sets={sets} />
       </select>
 
       <div className="grid sm:grid-cols-3 gap-4 mb-6">
@@ -758,7 +788,7 @@ function SiteSettings() {
       <div><label className={label}>Featured set</label>
         <select className={input} value={draft.featuredSetId}
           onChange={(e) => setDraft({ ...draft, featuredSetId: e.target.value })}>
-          {sets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          <SetOptions sets={sets} />
         </select></div>
       <button className={btn} type="submit">Save settings</button>
       {saved && <p className="text-sm text-mute">Saved.</p>}
