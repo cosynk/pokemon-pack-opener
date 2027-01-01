@@ -4,7 +4,8 @@ import { useStore } from '@/lib/store';
 import { CardFace, InspectModal, PackArt, btn, btnGhost } from '@/components/ui';
 import { playCardSlide, playHit, playTear } from '@/lib/sound';
 import { RARITY_TIER, cardAspectRatio, cardBorderRadius, isLandscapeCard, type CardT } from '@/lib/types';
-import { MAX_PACKS, PACK_PRESETS, clampPackCount, flattenPacks, packIndexForCard, summarizeRarities } from '@/lib/multi-pack';
+import { MAX_PACKS, PACK_PRESETS, clampPackCount, flattenPacks, summarizeRarities } from '@/lib/multi-pack';
+import { buildDisplayStack, type StackEntry } from '@/lib/hit-stack';
 
 type Phase = 'idle' | 'opening' | 'stack' | 'results';
 type Step = 'rip' | 'slide' | 'done';
@@ -24,6 +25,11 @@ export default function OpenPage() {
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState<Step>('rip');
   const [cards, setCards] = useState<CardT[]>([]);
+  // Cards the swipe/tap stack walks through: every card, or only the
+  // hit slots when Hit stack was on at rip time (snapshot — toggling
+  // mid-stack applies from the next pack). Results always show `cards`.
+  const [entries, setEntries] = useState<StackEntry[]>([]);
+  const [hitMode, setHitMode] = useState(false);
   const [packSizes, setPackSizes] = useState<number[]>([]);
   const [godPacks, setGodPacks] = useState<boolean[]>([]);
   const [amount, setAmount] = useState(1);
@@ -67,7 +73,8 @@ export default function OpenPage() {
   const speed = prefs.animationSpeed === 'fast' ? 0.55 : reduced ? 0.05 : 1;
   const cfg = set ? configs[set.id] : undefined;
   const bestTier = useMemo(() => Math.max(0, ...cards.map((c) => RARITY_TIER[c.slotRarity] ?? 0)), [cards]);
-  const top = cards[index];
+  const topEntry = entries[index];
+  const top = topEntry?.card;
   const topTier = top ? RARITY_TIER[top.slotRarity] ?? 0 : 0;
   const nearestK = Math.round(pos);
   const nearestSet = published.length ? published[mod(nearestK, published.length)] : undefined;
@@ -111,9 +118,13 @@ export default function OpenPage() {
     try {
       const { packs, partialError } = await openPacks(set.id, amount); // recorded once, here
       const flat = flattenPacks(packs);
-      // Preload the first two packs; the rest load as the stack thins.
-      flat.cards.slice(0, 24).forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } });
+      const useHitStack = !!prefs.hitStack;
+      const display = buildDisplayStack(flat, cfg, useHitStack);
+      // Preload the first cards the stack will show; the rest load as it thins.
+      display.slice(0, 24).forEach(({ card }) => { const src = card.image ?? card.imageLow; if (src) { const i = new Image(); i.src = src; } });
       setCards(flat.cards);
+      setEntries(display);
+      setHitMode(useHitStack);
       setPackSizes(flat.packSizes);
       setGodPacks(flat.godPacks);
       if (partialError) setError(partialError);
@@ -123,7 +134,7 @@ export default function OpenPage() {
       later(() => { setStep('done'); setPhase('stack'); }, 450 * speed);
     } catch (e) {
       openedRef.current = false;
-      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0);
+      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setEntries([]); setHitMode(false); setPackSizes([]); setGodPacks([]); setIndex(0);
       setError(e instanceof Error ? e.message : 'Could not open pack');
     }
   }
@@ -133,7 +144,7 @@ export default function OpenPage() {
     if (prefs.sound) playCardSlide();
     const finish = () => {
       setFlying(0); setDx(0);
-      if (index >= cards.length - 1) setPhase('results');
+      if (index >= entries.length - 1) setPhase('results');
       else setIndex(index + 1);
     };
     if (reduced) { finish(); return; }
@@ -201,7 +212,7 @@ export default function OpenPage() {
     timers.current = [];
     openedRef.current = false;
     hitPlayed.current = new Set();
-    setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
+    setCards([]); setEntries([]); setHitMode(false); setPackSizes([]); setGodPacks([]); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
   }
 
   // --- Pack-selection carousel ---
@@ -313,7 +324,7 @@ export default function OpenPage() {
   const bodyTransition = `transform ${0.35 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.3 * speed}s ease ${0.05 * speed}s`;
   const stackShown = phase === 'stack' || phase === 'results' || step === 'slide';
   const packCount = packSizes.length;
-  const currentPack = packCount > 0 ? packIndexForCard(packSizes, Math.min(index, cards.length - 1)) : 0;
+  const currentPack = topEntry?.packIndex ?? Math.max(0, packCount - 1);
   const currentGod = godPacks[currentPack] ?? false;
   const anyGod = godPacks.some(Boolean);
   const expectedCards = cfg ? cfg.cardsPerPack * Math.max(1, packCount) : cards.length;
@@ -325,7 +336,7 @@ export default function OpenPage() {
           <h1 className="text-3xl font-semibold tracking-tight">Open a pack</h1>
           <p className="text-mute text-sm mt-1">{set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</p>
         </div>
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <div className="flex items-center gap-1 flex-1 sm:flex-none bg-panel border border-line rounded-full p-1" role="group" aria-label="Packs to open">
             {PACK_PRESETS.map((n) => (
               <button key={n} disabled={phase === 'opening' || phase === 'stack'}
@@ -340,6 +351,16 @@ export default function OpenPage() {
               className="w-12 shrink-0 h-12 bg-panel border border-line rounded-full px-2 text-center text-sm outline-none focus:border-neutral-500 disabled:opacity-40" />
             <span className="text-mute text-xs shrink-0 hidden min-[400px]:inline">packs</span>
           </div>
+          <button aria-pressed={!!prefs.hitStack}
+            disabled={phase === 'opening' || phase === 'stack'}
+            title="Hit stack: only swipe through the last three slots, where hits land. Applies from the next pack."
+            onClick={() => setPrefs({ ...prefs, hitStack: !prefs.hitStack })}
+            className={`shrink-0 inline-flex items-center gap-2.5 h-12 pl-3.5 pr-2.5 border rounded-full text-sm whitespace-nowrap active:scale-[.98] transition disabled:opacity-40 ${prefs.hitStack ? 'border-gold/60 text-gold bg-gold/10' : 'border-line hover:bg-panel hover:border-neutral-600'}`}>
+            Hit stack
+            <span aria-hidden="true" className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${prefs.hitStack ? 'bg-gold' : 'bg-neutral-700'}`}>
+              <span className="absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all" style={{ left: prefs.hitStack ? 18 : 2 }} />
+            </span>
+          </button>
           <button aria-pressed={prefs.sound} onClick={() => setPrefs({ ...prefs, sound: !prefs.sound })}
             className="shrink-0 inline-flex items-center gap-2 h-12 px-3.5 border border-line rounded-full text-sm whitespace-nowrap hover:bg-panel hover:border-neutral-600 active:scale-[.98] transition">
             <span aria-hidden="true" className={`h-2 w-2 rounded-full ${prefs.sound ? 'bg-gold' : 'bg-neutral-600'}`} />
@@ -366,6 +387,16 @@ export default function OpenPage() {
         </div>
       )}
 
+      {phase === 'stack' && hitMode && entries.length === 0 && cards.length > 0 && (
+        <div className="mt-6 border border-line rounded-2xl px-5 py-4 text-center" role="alert">
+          <p className="text-sm">No hit-slot cards were dealt this time.</p>
+          <p className="text-mute text-xs mt-1">
+            The full pack was still recorded — see everything you pulled in the results.
+          </p>
+          <button className={`${btn} mt-4`} onClick={() => setPhase('results')}>View results</button>
+        </div>
+      )}
+
       {((phase === 'stack' && currentGod) || (phase === 'results' && anyGod)) && (
         <div className="mt-8 flex justify-center" role="status">
           <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2.5 rounded-full">
@@ -378,7 +409,7 @@ export default function OpenPage() {
       {/* Stage */}
       <div className={`relative mt-8 sm:mt-10 flex items-start justify-center ${phase === 'idle' || phase === 'opening' ? 'min-h-[485px] sm:min-h-[582px]' : ''}`}>
         {/* Flat stack, face forward */}
-        {phase !== 'results' && cards.length > 0 && (
+        {phase !== 'results' && entries.length > 0 && (
           <div
             className="relative shrink-0 self-start w-[min(80vw,320px)] sm:w-[340px]"
             style={{
@@ -389,14 +420,15 @@ export default function OpenPage() {
             }}
             tabIndex={phase === 'stack' ? 0 : -1}
             role={phase === 'stack' ? 'button' : undefined}
-            aria-label={phase === 'stack' && top ? `Card ${index + 1} of ${cards.length}: ${top.name}, ${top.slotRarity}. Tap, swipe left or right, or press arrow keys, for the next card.` : undefined}
+            aria-label={phase === 'stack' && top ? `Card ${index + 1} of ${entries.length}${hitMode ? ' in the hit stack' : ''}: ${top.name}, ${top.slotRarity}${hitMode && topEntry?.slotName ? `, ${topEntry.slotName}` : ''}. Tap, swipe left or right, or press arrow keys, for the next card.` : undefined}
             onKeyDown={(e) => {
               if (phase !== 'stack') return;
               if (e.key === 'ArrowLeft') advance(-1);
               if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(1); }
             }}
           >
-            {cards.map((card, i) => {
+            {entries.map((entry, i) => {
+              const card = entry.card;
               if (i < index || i > index + 4) return null; // fat stacks: render top 5 only
               const depth = i - index;
               const isTop = depth === 0;
@@ -404,11 +436,11 @@ export default function OpenPage() {
               const flyX = isTop && flying !== 0 ? flying * (typeof window !== 'undefined' ? window.innerWidth : 600) : 0;
               return (
                 <div
-                  key={`${card.id}-${i}`}
+                  key={`${card.id}-${entry.flatIndex}`}
                   ref={isTop ? cardRef : undefined}
                   className="absolute inset-0 select-none"
                   style={{
-                    zIndex: cards.length - depth,
+                    zIndex: entries.length - depth,
                     touchAction: isTop && phase === 'stack' ? 'none' : undefined,
                     cursor: isTop && phase === 'stack' ? 'grab' : undefined,
                     transform: isTop
@@ -639,6 +671,9 @@ export default function OpenPage() {
           {published.length > 1 && tear <= 0.05 && (
             <p className="text-mute text-xs mt-1">Drag the packs, tap a neighbor, or use the arrows to choose a set</p>
           )}
+          {prefs.hitStack && tear <= 0.05 && (
+            <p className="text-gold/80 text-xs mt-1">Hit stack on — you&rsquo;ll only swipe through the last three slots</p>
+          )}
           <button className={`${btnGhost} mt-4`} disabled={carouselBusy} onClick={() => void commitRip()}>{amount > 1 ? `Tear open ${amount} packs` : 'Tear open pack'}</button>
         </div>
       )}
@@ -649,32 +684,32 @@ export default function OpenPage() {
       {phase === 'stack' && top && (
         <div className="flex flex-col items-center mt-6">
           <p className="text-sm" aria-live="polite">
-            {top.name} <span className="text-mute">· #{top.localId || '—'} · {top.slotRarity}</span>
+            {top.name} <span className="text-mute">· #{top.localId || '—'} · {top.slotRarity}{hitMode && topEntry?.slotName ? ` · ${topEntry.slotName}` : ''}</span>
           </p>
           <p className="text-mute text-xs mt-1">
-            Card {index + 1} of {cards.length}
+            Card {index + 1} of {entries.length}{hitMode ? ' · Hit stack' : ''}
             {packCount > 1 ? ` · Pack ${currentPack + 1} of ${packCount}` : ''}
           </p>
-          {cards.length <= 12 ? (
+          {entries.length <= 12 ? (
             <div className="flex gap-1.5 mt-3" aria-hidden="true">
-              {cards.map((_, i) => (
+              {entries.map((_, i) => (
                 <span key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i <= index ? '#e8c766' : '#333' }} />
               ))}
             </div>
           ) : (
             <div className="w-56 h-1 rounded-full bg-neutral-800 mt-3" aria-hidden="true">
-              <div className="h-full rounded-full" style={{ width: `${((index + 1) / cards.length) * 100}%`, background: '#e8c766', transition: 'width .2s ease' }} />
+              <div className="h-full rounded-full" style={{ width: `${((index + 1) / entries.length) * 100}%`, background: '#e8c766', transition: 'width .2s ease' }} />
             </div>
           )}
           <p className="text-mute text-sm mt-4">
-            {index === 0 ? 'Tap or swipe left or right for the next card' : index === cards.length - 1 ? 'Tap or swipe to finish' : 'Tap or swipe for the next card'}
+            {index === 0 ? 'Tap or swipe left or right for the next card' : index === entries.length - 1 ? 'Tap or swipe to finish' : 'Tap or swipe for the next card'}
           </p>
           <div className="flex gap-3 mt-4">
             <button className={btnGhost} onClick={() => advance(1)}>
-              {index === cards.length - 1 ? 'Finish' : 'Next card'}
+              {index === entries.length - 1 ? 'Finish' : 'Next card'}
             </button>
             <button className={btnGhost} onClick={() => setInspect(top)}>Inspect</button>
-            {cards.length > 12 && (
+            {entries.length > 12 && (
               <button className={btnGhost} onClick={() => setPhase('results')}>Skip to results</button>
             )}
           </div>
