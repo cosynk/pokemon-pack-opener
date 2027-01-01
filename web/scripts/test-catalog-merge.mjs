@@ -9,12 +9,17 @@ import ts from 'typescript';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'catalog-merge-test-'));
-const src = readFileSync(join(root, 'lib/catalog-merge.ts'), 'utf8');
-const { outputText } = ts.transpileModule(src, {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-});
+// catalog-merge imports basic-energy (energy image fill) — transpile both
+// and rewrite the relative import to the temp file.
+for (const rel of ['lib/basic-energy.ts', 'lib/catalog-merge.ts']) {
+  let src = readFileSync(join(root, rel), 'utf8');
+  src = src.replace("from './basic-energy'", "from './basic-energy.mjs'");
+  const { outputText } = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  writeFileSync(join(tmp, rel.split('/')[1].replace('.ts', '.mjs')), outputText);
+}
 const file = join(tmp, 'catalog-merge.mjs');
-writeFileSync(file, outputText);
 const { mergeCatalogSets } = await import(pathToFileURL(file).href);
 
 const seedSets = JSON.parse(readFileSync(join(root, 'lib/data/sets.json'), 'utf8')).sets;

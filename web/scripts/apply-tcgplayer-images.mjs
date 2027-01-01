@@ -10,9 +10,9 @@
 // TCGdex 30th-c sequence, not the printed number). Cards with no exact
 // match keep their existing image (or none) and are reported.
 //
-// Basic Energy: no Energy products exist in either TCGCSV 30th
-// Celebration group (checked 2026-12-31), so the 8 foil Basic Energy
-// stay imageless rather than using wrong artwork from another set.
+// Basic Energy: the 8 foil 30th Celebration Energy live in TCGplayer's
+// "MEE: Mega Evolution Energies" group (009-016, products 713248-713255),
+// wired in lib/basic-energy.ts + sets.json directly (verified 2026-12-31).
 //
 // Usage: node scripts/apply-tcgplayer-images.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
