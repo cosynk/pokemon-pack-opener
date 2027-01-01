@@ -72,18 +72,18 @@ export async function POST(req: Request) {
   // Roll + record each pack as its own opening (multi-pack batches keep
   // per-pack history and god-pack flags). On a mid-batch failure, return
   // the packs that did open with an error note instead of losing them.
-  const packs: { openingId: string; cardIds: string[]; godPack: boolean }[] = [];
+  const packs: { openingId: string; cardIds: string[]; godPack: boolean; slotIndices: (number | null)[] }[] = [];
   const pulled = new Map<string, number>();
   let batchError: string | undefined;
   for (let i = 0; i < packCount; i++) {
-    const { cards, godPack } = rollPackDetailed(set, cfg);
+    const { cards, godPack, slotIndices } = rollPackDetailed(set, cfg);
     const { data: opening, error } = await admin
       .from('openings').insert({ user_id: user.id, set_id: set.id }).select().single();
     if (error) { batchError = error.message; break; }
     await admin.from('opening_cards').insert(
       cards.map((c, j) => ({ opening_id: opening.id, card_id: c.id, slot_index: j })));
     for (const c of cards) pulled.set(c.id, (pulled.get(c.id) ?? 0) + 1);
-    packs.push({ openingId: opening.id, cardIds: cards.map((c) => c.id), godPack });
+    packs.push({ openingId: opening.id, cardIds: cards.map((c) => c.id), godPack, slotIndices });
   }
   if (packs.length === 0) {
     return NextResponse.json({ error: batchError ?? 'Could not open pack' }, { status: 500 });
@@ -102,6 +102,7 @@ export async function POST(req: Request) {
     packs,
     // Back-compat single-pack fields.
     openingId: packs[0].openingId, cardIds: packs[0].cardIds, godPack: packs[0].godPack,
+    slotIndices: packs[0].slotIndices,
     ...(batchError ? { error: batchError } : {}),
   });
 }
