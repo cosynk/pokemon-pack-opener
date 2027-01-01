@@ -41,7 +41,12 @@ export function mergeCatalogSets(
     for (const s of seedSets) if (!ids.includes(s.id)) ids.push(s.id);
   }
 
-  return ids.map((id) => mergeOneSet(server.get(id), local.get(id), seed.get(id)));
+  // Chronological by release date so the pack carousel / set lists read
+  // in era order regardless of which source a set came from.
+  return ids
+    .map((id) => mergeOneSet(server.get(id), local.get(id), seed.get(id)))
+    .sort((a, b) => (a.releaseDate || '9999').localeCompare(b.releaseDate || '9999')
+      || a.name.localeCompare(b.name));
 }
 
 function mergeOneSet(server?: SetT, local?: SetT, seed?: SetT): SetT {

@@ -2,7 +2,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_SETS } from './data';
 import { mergeCatalogSets } from './catalog-merge';
-import { DEFAULT_PACK_CONFIG } from './pack-config';
+import { DEFAULT_PACK_CONFIG, SEED_PACK_CONFIGS } from './pack-config';
 import { rollPackDetailed, type RolledPack } from './engine';
 import { clampPackCount } from './multi-pack';
 import { supabaseBrowser, supabaseConfigured } from './supabase';
@@ -25,7 +25,7 @@ interface State {
 
 const DEFAULT_STATE: State = {
   sets: SEED_SETS,
-  configs: { [DEFAULT_PACK_CONFIG.setId]: DEFAULT_PACK_CONFIG },
+  configs: { ...SEED_PACK_CONFIGS },
   collection: {},
   openings: [],
   prefs: { sound: true, animationSpeed: 'normal' },
@@ -77,7 +77,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const saved = JSON.parse(raw) as Partial<State>;
         // Union with seed so a previously persisted shrunken catalog
         // (partial DB set replacing the seed set) heals on load.
-        setState({ ...DEFAULT_STATE, ...saved, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS) });
+        setState({ ...DEFAULT_STATE, ...saved, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS), configs: { ...SEED_PACK_CONFIGS, ...(saved.configs ?? {}) } });
       }
     } catch { /* fresh state */ }
     setReady(true);
@@ -112,7 +112,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           // local-only drafts kept. Never shrinks a set.
           sets: mergeCatalogSets(serverSets, s.sets, SEED_SETS),
           // Server configs win per set; local configs for other sets stay.
-          configs: { ...s.configs, ...serverConfigs },
+          configs: { ...SEED_PACK_CONFIGS, ...s.configs, ...serverConfigs },
         }));
       } catch { /* offline / guest: keep local catalog + configs */ }
     })();
@@ -182,7 +182,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   ): Promise<{ packs: RolledPack[]; partialError?: string }> => {
     const set = state.sets.find((s) => s.id === setId);
     if (!set) throw new Error('Set not found');
-    const cfg = state.configs[setId] ?? DEFAULT_PACK_CONFIG;
+    const cfg = state.configs[setId] ?? SEED_PACK_CONFIGS[setId] ?? DEFAULT_PACK_CONFIG;
     const n = clampPackCount(count);
     let packs: RolledPack[] | null = null;
     let partialError: string | undefined;
