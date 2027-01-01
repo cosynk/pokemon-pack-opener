@@ -60,6 +60,30 @@ export interface Prefs {
   animationSpeed: 'normal' | 'fast' | 'reduced';
 }
 
+/**
+ * Landscape-printed cards: BREAK (XY era) and LEGEND (HGSS era) cards are
+ * printed sideways — the physical card is landscape (88x63) and scans are
+ * landscape files with upright text (verified 2026-12-31: TCGplayer
+ * 920x660 for Greninja BREAK + both Darkrai & Cresselia LEGEND halves).
+ * They must render in an 88/63 frame, NOT rotated and NOT squeezed into
+ * the portrait 63/88 frame. Detection is by name/stage pattern so future
+ * sets (e.g. Scarlet & Violet era reprints) work without data changes;
+ * add patterns here if new landscape mechanics appear.
+ */
+const LANDSCAPE_PATTERNS = [/\bBREAK\b/, /\bLEGEND\b/];
+export function isLandscapeCard(card: Pick<CardT, 'name' | 'stage'>): boolean {
+  return LANDSCAPE_PATTERNS.some((p) => p.test(card.name))
+    || card.stage === 'BREAK' || card.stage === 'LEGEND';
+}
+/** CSS aspect-ratio for a card's frame. */
+export function cardAspectRatio(card: Pick<CardT, 'name' | 'stage'>): string {
+  return isLandscapeCard(card) ? '88 / 63' : '63 / 88';
+}
+/** Real-card corner radius (~4.8% of the short edge), axes swapped for landscape. */
+export function cardBorderRadius(card: Pick<CardT, 'name' | 'stage'>): string {
+  return isLandscapeCard(card) ? '3.4% / 4.8%' : '4.8% / 3.4%';
+}
+
 export const RARITY_ORDER = [
   'Common', 'Uncommon', 'Rare', 'Pikachu Rare', 'Double Rare', 'Illustration Rare',
   'Ultra Rare', 'Classic Collection', 'Mega Attack Rare', 'Special Illustration Rare',
