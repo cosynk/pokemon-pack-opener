@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { SEED_SETS } from '@/lib/data';
 import { cardRowToCard, setRowToSet } from '@/lib/db-map';
 import { mergeCatalogSets } from '@/lib/catalog-merge';
-import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
+import { SEED_PACK_CONFIGS } from '@/lib/pack-config';
 import { rollPackDetailed } from '@/lib/engine';
 import { clampPackCount } from '@/lib/multi-pack';
 import { supabaseAdmin, userFromRequest } from '@/lib/supabase';
@@ -57,12 +57,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: `Unknown set "${setId}"` }, { status: 404 });
   }
 
-  // Pack config from DB; the seed default only applies to its own set.
+  // Pack config from DB (Admin-saved wins); seed default per set otherwise.
   let cfg: PackConfig | null = null;
   const { data: cfgRow } = await admin
     .from('pack_configs').select('config').eq('set_id', set.id).maybeSingle();
   if (cfgRow?.config) cfg = cfgRow.config as PackConfig;
-  else if (set.id === DEFAULT_PACK_CONFIG.setId) cfg = DEFAULT_PACK_CONFIG;
+  else cfg = SEED_PACK_CONFIGS[set.id] ?? null;
   if (!cfg) {
     return NextResponse.json(
       { error: `No pack configuration saved for "${set.name}" — save one in Admin → Pack Configurations.` },
