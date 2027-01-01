@@ -20,7 +20,10 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 export default function OpenPage() {
   const { sets, openPacks, prefs, setPrefs, configs } = useStore();
   const published = sets.filter((s) => s.published);
-  const [setId, setSetId] = useState(published[0]?.id ?? '');
+  // Carousel is chronological (SV era first), but start on Mega
+  // Evolution as before so the opening screen doesn't change.
+  const initialIndex = Math.max(0, published.findIndex((s) => s.id === 'mega-evolution'));
+  const [setId, setSetId] = useState(published[initialIndex]?.id ?? published[0]?.id ?? '');
   const set = published.find((s) => s.id === setId) ?? published[0];
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState<Step>('rip');
@@ -56,8 +59,8 @@ export default function OpenPage() {
   // Pack-selection carousel state. `pos` is a continuous position in pack
   // units (unbounded — wrapping is mod(pos, setCount), so it spins forever
   // in either direction). The integer nearest pos is the center pack.
-  const [pos, setPos] = useState(0);
-  const posRef = useRef(0);
+  const [pos, setPos] = useState(initialIndex);
+  const posRef = useRef(initialIndex);
   const [carouselDragging, setCarouselDragging] = useState(false);
   const [carouselAnimating, setCarouselAnimating] = useState(false);
   const [spacing, setSpacing] = useState(150); // px between pack centers
