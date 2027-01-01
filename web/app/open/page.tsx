@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { CardFace, InspectModal, PackArt, btn, btnGhost } from '@/components/ui';
 import { playCardSlide, playHit, playTear } from '@/lib/sound';
-import { RARITY_TIER, cardAspectRatio, cardBorderRadius, isLandscapeCard, type CardT } from '@/lib/types';
+import { ERA_ORDER, RARITY_TIER, cardAspectRatio, cardBorderRadius, eraOfSet, groupSetsByEra, isLandscapeCard, sortSetsChronological, type CardT } from '@/lib/types';
 import { MAX_PACKS, PACK_PRESETS, clampPackCount, flattenPacks, summarizeRarities } from '@/lib/multi-pack';
 import { buildDisplayStack, type StackEntry } from '@/lib/hit-stack';
 
@@ -17,14 +17,43 @@ const STRIP_CLIP = `polygon(0% 0%, 100% 0%, 100% ${TEAR_Y - 0.3}%, 89% ${TEAR_Y 
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
+const ERA_STORAGE_KEY = 'ppo-era-selection-v1';
+const DEFAULT_ERA = 'Mega Evolution';
+
 export default function OpenPage() {
   const { sets, openPacks, prefs, setPrefs, configs } = useStore();
-  const published = sets.filter((s) => s.published);
-  // Carousel is chronological (SV era first), but start on Mega
-  // Evolution as before so the opening screen doesn't change.
-  const initialIndex = Math.max(0, published.findIndex((s) => s.id === 'mega-evolution'));
-  const [setId, setSetId] = useState(published[initialIndex]?.id ?? published[0]?.id ?? '');
+  const publishedAll = useMemo(
+    () => sortSetsChronological(sets.filter((s) => s.published)),
+    [sets],
+  );
+  // Dropdown eras: the known eras always (an era with no sets yet,
+  // e.g. Sword & Shield before registration, shows an empty state
+  // instead of vanishing), plus any custom eras present, 'Other' last.
+  const eraOptions = useMemo(() => {
+    const present = groupSetsByEra(publishedAll).map((g) => g.era);
+    const custom = present.filter((e) => !(ERA_ORDER as readonly string[]).includes(e));
+    return [
+      ...ERA_ORDER.filter((e) => e !== 'Other'),
+      ...custom,
+      ...(present.includes('Other') ? ['Other'] : []),
+    ];
+  }, [publishedAll]);
+  const [era, setEra] = useState<string>(DEFAULT_ERA);
+  // The carousel only ever sees the selected era's sets, chronological.
+  const published = useMemo(
+    () => publishedAll.filter((s) => eraOfSet(s) === era),
+    [publishedAll, era],
+  );
+  // Start on Mega Evolution as before so the opening screen doesn't
+  // change (a remembered era/set from localStorage restores after mount).
+  const [setId, setSetId] = useState(
+    () => publishedAll.find((s) => s.id === 'mega-evolution')?.id
+      ?? publishedAll.find((s) => eraOfSet(s) === DEFAULT_ERA)?.id
+      ?? publishedAll[0]?.id ?? '',
+  );
   const set = published.find((s) => s.id === setId) ?? published[0];
+  // Last-selected set per era, remembered in memory + localStorage.
+  const rememberedRef = useRef<Record<string, string>>({});
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState<Step>('rip');
   const [cards, setCards] = useState<CardT[]>([]);
@@ -59,8 +88,9 @@ export default function OpenPage() {
   // Pack-selection carousel state. `pos` is a continuous position in pack
   // units (unbounded — wrapping is mod(pos, setCount), so it spins forever
   // in either direction). The integer nearest pos is the center pack.
-  const [pos, setPos] = useState(initialIndex);
-  const posRef = useRef(initialIndex);
+  const initialPos = Math.max(0, published.findIndex((s) => s.id === setId));
+  const [pos, setPos] = useState(initialPos);
+  const posRef = useRef(initialPos);
   const [carouselDragging, setCarouselDragging] = useState(false);
   const [carouselAnimating, setCarouselAnimating] = useState(false);
   const [spacing, setSpacing] = useState(150); // px between pack centers
@@ -87,6 +117,78 @@ export default function OpenPage() {
     timers.current.forEach(clearTimeout);
     if (spring.current) cancelAnimationFrame(spring.current.raf);
   }, []);
+
+  // --- Era selection ---
+  function persistSelection(eraName: string, byEra: Record<string, string>) {
+    try { localStorage.setItem(ERA_STORAGE_KEY, JSON.stringify({ era: eraName, byEra })); } catch { /* private mode */ }
+  }
+  function rememberSelection(eraName: string, id: string) {
+    if (!id || rememberedRef.current[eraName] === id) return;
+    rememberedRef.current = { ...rememberedRef.current, [eraName]: id };
+    persistSelection(eraName, rememberedRef.current);
+  }
+  /** Switch the carousel to an era, landing on its remembered set (or its first). */
+  function applyEra(nextEra: string, byEra: Record<string, string> = rememberedRef.current) {
+    const nextSets = publishedAll.filter((s) => eraOfSet(s) === nextEra);
+    const target = nextSets.find((s) => s.id === byEra[nextEra]) ?? nextSets[0];
+    stopSpring();
+    reset();
+    setEra(nextEra);
+    setSetId(target?.id ?? '');
+    setPosBoth(target ? nextSets.indexOf(target) : 0);
+    persistSelection(nextEra, byEra);
+  }
+  function selectEra(nextEra: string) {
+    if (nextEra === era || phase === 'opening' || phase === 'stack') return;
+    const byEra = { ...rememberedRef.current, ...(set ? { [era]: set.id } : {}) };
+    rememberedRef.current = byEra;
+    applyEra(nextEra, byEra);
+  }
+
+  // Restore the remembered era/set once on mount. A remembered set
+  // that isn't in the catalog yet (e.g. a DB set still hydrating)
+  // falls back to the era's first set without forgetting it.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(ERA_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { era?: unknown; byEra?: unknown };
+      const byEra: Record<string, string> = {};
+      if (saved.byEra && typeof saved.byEra === 'object') {
+        for (const [k, v] of Object.entries(saved.byEra as Record<string, unknown>)) {
+          if (typeof v === 'string') byEra[k] = v;
+        }
+      }
+      rememberedRef.current = byEra;
+      const savedEra = typeof saved.era === 'string' ? saved.era : '';
+      if (savedEra && savedEra !== DEFAULT_ERA && eraOptions.includes(savedEra)) {
+        applyEra(savedEra, byEra);
+      } else if (byEra[DEFAULT_ERA]) {
+        const idx = published.findIndex((s) => s.id === byEra[DEFAULT_ERA]);
+        if (idx >= 0) { setSetId(byEra[DEFAULT_ERA]); setPosBoth(idx); }
+      }
+    } catch { /* corrupted storage: keep the Mega Evolution default */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep the carousel centered on the selected set when the era's set
+  // list changes underneath it (DB hydration adding a set shifts
+  // indices; a set being unpublished can orphan the selection).
+  const eraSetIds = published.map((s) => s.id).join(',');
+  useEffect(() => {
+    if (phase !== 'idle' || carouselBusy || published.length === 0) return;
+    const idx = published.findIndex((s) => s.id === setId);
+    if (idx < 0) {
+      const target = published.find((s) => s.id === rememberedRef.current[era]) ?? published[0];
+      setSetId(target.id);
+      setPosBoth(published.indexOf(target));
+    } else if (Math.round(posRef.current) !== idx) {
+      setPosBoth(idx);
+    }
+    // setId/pos are read, not triggers: snapTo updates setId while the
+    // spring is still animating pos toward it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eraSetIds, era, phase, carouselBusy]);
 
   // Carousel spacing tracks stage width so neighbors peek on any screen.
   useEffect(() => {
@@ -233,6 +335,7 @@ export default function OpenPage() {
     const targetSet = published[mod(k, published.length)];
     // Selecting a pack retargets the rip exactly as the old dropdown did.
     if (targetSet.id !== setId) { setSetId(targetSet.id); reset(); }
+    rememberSelection(era, targetSet.id);
     stopSpring();
     if (reduced || Math.abs(k - posRef.current) < 0.0001) { setPosBoth(k); return; }
     const omega = prefs.animationSpeed === 'fast' ? 15 : 11; // spring stiffness
@@ -321,8 +424,6 @@ export default function OpenPage() {
     snapTo(Math.round(posRef.current + vel * 0.22), vel);
   }
 
-  if (!set) return <p className="py-16 text-mute">No published sets yet. Publish one in Admin.</p>;
-
   const sealTransition = dragging ? 'none' : `transform ${0.18 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.18 * speed}s ease`;
   const bodyTransition = `transform ${0.35 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.3 * speed}s ease ${0.05 * speed}s`;
   const stackShown = phase === 'stack' || phase === 'results' || step === 'slide';
@@ -337,25 +438,45 @@ export default function OpenPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Open a pack</h1>
-          <p className="text-mute text-sm mt-1">{set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</p>
+          <p className="text-mute text-sm mt-1">
+            {set
+              ? <>{era} · {set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</>
+              : <>{era} · no published sets yet</>}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-auto shrink-0">
+            <label className="sr-only" htmlFor="era-select">Era</label>
+            <select
+              id="era-select"
+              value={era}
+              disabled={phase === 'opening' || phase === 'stack'}
+              onChange={(e) => selectEra(e.target.value)}
+              className="h-12 w-full sm:w-auto appearance-none bg-panel border border-line rounded-full pl-4 pr-10 text-sm outline-none cursor-pointer hover:border-neutral-600 focus:border-neutral-500 disabled:opacity-40 disabled:cursor-default transition"
+            >
+              {eraOptions.map((e) => <option key={e} value={e}>{e}</option>)}
+            </select>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-mute">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           <div className="flex items-center gap-1 flex-1 sm:flex-none bg-panel border border-line rounded-full p-1" role="group" aria-label="Packs to open">
             {PACK_PRESETS.map((n) => (
-              <button key={n} disabled={phase === 'opening' || phase === 'stack'}
+              <button key={n} disabled={phase === 'opening' || phase === 'stack' || !set}
                 onClick={() => setAmount(n)}
                 className={`flex-1 sm:flex-none min-w-9 h-10 px-2.5 text-sm font-medium rounded-full transition disabled:opacity-40 ${amount === n ? 'bg-white text-black' : 'text-mute hover:text-white hover:bg-white/5'}`}>
                 {n}
               </button>
             ))}
             <input type="number" min={1} max={MAX_PACKS} value={amount} aria-label="Custom pack amount"
-              disabled={phase === 'opening' || phase === 'stack'}
+              disabled={phase === 'opening' || phase === 'stack' || !set}
               onChange={(e) => setAmount(clampPackCount(e.target.value))}
               className="w-12 shrink-0 h-12 bg-panel border border-line rounded-full px-2 text-center text-sm outline-none focus:border-neutral-500 disabled:opacity-40" />
             <span className="text-mute text-xs shrink-0 hidden min-[400px]:inline">packs</span>
           </div>
           <button aria-pressed={!!prefs.hitStack}
-            disabled={phase === 'opening' || phase === 'stack'}
+            disabled={phase === 'opening' || phase === 'stack' || !set}
             title="Hit stack: only swipe through the last three slots, where hits land. Applies from the next pack."
             onClick={() => setPrefs({ ...prefs, hitStack: !prefs.hitStack })}
             className={`shrink-0 inline-flex items-center gap-2.5 h-12 pl-3.5 pr-2.5 border rounded-full text-sm whitespace-nowrap active:scale-[.98] transition disabled:opacity-40 ${prefs.hitStack ? 'border-gold/60 text-gold bg-gold/10' : 'border-line hover:bg-panel hover:border-neutral-600'}`}>
@@ -382,7 +503,7 @@ export default function OpenPage() {
               : `Dealt only ${cards.length} of ${expectedCards} cards.`}
           </p>
           <p className="text-mute text-xs mt-1">
-            Some rarity pools for {set.name} are empty — check the set&rsquo;s cards and pack configuration in Admin.
+            Some rarity pools for {set?.name} are empty — check the set&rsquo;s cards and pack configuration in Admin.
           </p>
           {cards.length === 0 && (
             <button className={`${btn} mt-4`} onClick={reset}>Open another pack</button>
@@ -411,6 +532,12 @@ export default function OpenPage() {
 
       {/* Stage */}
       <div className={`relative mt-8 sm:mt-10 flex items-start justify-center ${phase === 'idle' || phase === 'opening' ? 'min-h-[485px] sm:min-h-[582px]' : ''}`}>
+        {!set && (
+          <div className="self-center text-center px-6">
+            <p className="font-medium">No {era} sets published yet.</p>
+            <p className="text-mute text-sm mt-1">Pick another era above — new sets appear here once published in Admin.</p>
+          </div>
+        )}
         {/* Flat stack, face forward */}
         {phase !== 'results' && entries.length > 0 && (
           <div
@@ -521,8 +648,9 @@ export default function OpenPage() {
 
         {/* Pack-selection carousel — the center pack is the rip target.
             Dragging below the top seal spins; the top strip still rips. */}
-        {phase !== 'results' && phase !== 'stack' && (
+        {set && phase !== 'results' && phase !== 'stack' && (
           <div
+            key={era}
             ref={carouselRef}
             role="group"
             aria-roledescription="carousel"
@@ -634,15 +762,16 @@ export default function OpenPage() {
         )}
       </div>
 
-      {phase === 'idle' && (
+      {phase === 'idle' && set && (
         <div className="flex flex-col items-center mt-6">
-          {published.length > 1 && nearestSet && (
+          {nearestSet && (
             <>
               <p className="text-base font-medium" aria-live="polite">
                 {nearestSet.name}
                 {nearestCfg && <span className="text-mute text-sm font-normal"> · {nearestCfg.cardsPerPack} cards per pack</span>}
               </p>
-              <div className="flex gap-1 mt-3" role="group" aria-label="Sets">
+              {published.length > 1 && (
+                <div className="flex flex-wrap justify-center gap-1 mt-3 max-w-full px-2" role="group" aria-label="Sets in this era">
                 {published.map((s, i) => {
                   const active = mod(nearestK, published.length) === i;
                   return (
@@ -665,10 +794,11 @@ export default function OpenPage() {
                     </button>
                   );
                 })}
-              </div>
+                </div>
+              )}
             </>
           )}
-          <p className={`text-mute text-sm ${published.length > 1 ? 'mt-3' : ''}`} aria-live="polite">
+          <p className="text-mute text-sm mt-3" aria-live="polite">
             {tear > 0.05 ? 'Keep swiping…' : 'Swipe across the top to rip'}
           </p>
           {published.length > 1 && tear <= 0.05 && (

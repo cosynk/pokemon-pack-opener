@@ -160,13 +160,14 @@ check('god marker agreement engine/hit-stack', GOD_SLOT_INDEX === -1);
   const cfg = { setId: 'x', cardsPerPack: 6, allowDuplicatesInPack: false, oddsStatus: 'unverified', oddsSource: 'test',
     slots: [
       { name: 'Commons', count: 2, outcomes: [{ rarity: 'Common', weight: 100 }] },
-      { name: 'Hits', count: 3, outcomes: [{ rarity: 'Rare', weight: 100 }] },
+      { name: 'Hits', count: 3, outcomes: [{ rarity: 'Double Rare', weight: 100 }] },
       { name: 'Energy', count: 1, outcomes: [{ rarity: 'Basic Energy', weight: 100 }] },
     ] };
   const pack = rollPackDetailed(megaSet, cfg, mulberry32(4));
   const entries = buildDisplayStack(flattenPacks([pack]), cfg, true);
-  check('count>1 hit slot expands (2 non-energy slots shown)', entries.length === 5
-    && eq(entries.map((e) => e.flatIndex), [0, 1, 2, 3, 4]));
+  // Bulk Commons slot excluded; count>1 hit slot expands to all 3 cards.
+  check('count>1 hit slot expands, bulk excluded', entries.length === 3
+    && eq(entries.map((e) => e.flatIndex), [2, 3, 4]));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

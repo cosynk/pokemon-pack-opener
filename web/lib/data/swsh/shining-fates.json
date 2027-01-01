@@ -1,0 +1,3233 @@
+{
+ "set": {
+  "id": "shining-fates",
+  "tcgdexId": "swsh4.5",
+  "name": "Shining Fates",
+  "releaseDate": "2021-02-19",
+  "galleryUrl": "",
+  "logo": null,
+  "symbol": null,
+  "packArt": "/pack-shining-fates.jpg",
+  "published": true,
+  "cards": [
+   {
+    "id": "shining-fates-001",
+    "localId": "001",
+    "name": "Yanma",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232348_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/1/high.webp"
+   },
+   {
+    "id": "shining-fates-002",
+    "localId": "002",
+    "name": "Yanmega",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232349_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/2/high.webp"
+   },
+   {
+    "id": "shining-fates-003",
+    "localId": "003",
+    "name": "Celebi",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yuu Nishida",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232352_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/3/high.webp"
+   },
+   {
+    "id": "shining-fates-004",
+    "localId": "004",
+    "name": "Cacnea",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Uta",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232355_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/4/high.webp"
+   },
+   {
+    "id": "shining-fates-005",
+    "localId": "005",
+    "name": "Tropius",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232358_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/5/high.webp"
+   },
+   {
+    "id": "shining-fates-006",
+    "localId": "006",
+    "name": "Rowlet",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232364_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/6/high.webp"
+   },
+   {
+    "id": "shining-fates-007",
+    "localId": "007",
+    "name": "Dartrix",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "AKIRA EGAWA",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232367_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/7/high.webp"
+   },
+   {
+    "id": "shining-fates-008",
+    "localId": "008",
+    "name": "Decidueye",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232372_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/8/high.webp"
+   },
+   {
+    "id": "shining-fates-009",
+    "localId": "009",
+    "name": "Dhelmise V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Eske Yoshinob",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232376_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/9/high.webp"
+   },
+   {
+    "id": "shining-fates-010",
+    "localId": "010",
+    "name": "Dhelmise VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232380_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/10/high.webp"
+   },
+   {
+    "id": "shining-fates-011",
+    "localId": "011",
+    "name": "Grookey",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232381_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/11/high.webp"
+   },
+   {
+    "id": "shining-fates-012",
+    "localId": "012",
+    "name": "Thwackey",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "0313",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232386_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/12/high.webp"
+   },
+   {
+    "id": "shining-fates-013",
+    "localId": "013",
+    "name": "Rillaboom",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232389_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/13/high.webp"
+   },
+   {
+    "id": "shining-fates-014",
+    "localId": "014",
+    "name": "Gossifleur",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yukiko Baba",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232392_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/14/high.webp"
+   },
+   {
+    "id": "shining-fates-015",
+    "localId": "015",
+    "name": "Eldegoss",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "kodama",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232394_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/15/high.webp"
+   },
+   {
+    "id": "shining-fates-016",
+    "localId": "016",
+    "name": "Zarude",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232398_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/16/high.webp"
+   },
+   {
+    "id": "shining-fates-017",
+    "localId": "017",
+    "name": "Reshiram",
+    "rarity": "Amazing Rare",
+    "slotRarity": "Amazing Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232402_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/17/high.webp"
+   },
+   {
+    "id": "shining-fates-018",
+    "localId": "018",
+    "name": "Cinderace V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232406_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/18/high.webp"
+   },
+   {
+    "id": "shining-fates-019",
+    "localId": "019",
+    "name": "Cinderace VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232407_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/19/high.webp"
+   },
+   {
+    "id": "shining-fates-020",
+    "localId": "020",
+    "name": "Horsea",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Taira Akitsu",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232409_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/20/high.webp"
+   },
+   {
+    "id": "shining-fates-021",
+    "localId": "021",
+    "name": "Kyogre",
+    "rarity": "Amazing Rare",
+    "slotRarity": "Amazing Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232414_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/21/high.webp"
+   },
+   {
+    "id": "shining-fates-022",
+    "localId": "022",
+    "name": "Buizel",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232418_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/22/high.webp"
+   },
+   {
+    "id": "shining-fates-023",
+    "localId": "023",
+    "name": "Floatzel",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "AKIRA EGAWA",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232419_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/23/high.webp"
+   },
+   {
+    "id": "shining-fates-024",
+    "localId": "024",
+    "name": "Manaphy",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Narumi Sato",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232424_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/24/high.webp"
+   },
+   {
+    "id": "shining-fates-025",
+    "localId": "025",
+    "name": "Volcanion",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232427_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/25/high.webp"
+   },
+   {
+    "id": "shining-fates-026",
+    "localId": "026",
+    "name": "Chewtle",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "sowsow",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232430_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/26/high.webp"
+   },
+   {
+    "id": "shining-fates-027",
+    "localId": "027",
+    "name": "Drednaw",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232433_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/27/high.webp"
+   },
+   {
+    "id": "shining-fates-028",
+    "localId": "028",
+    "name": "Cramorant",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232438_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/28/high.webp"
+   },
+   {
+    "id": "shining-fates-029",
+    "localId": "029",
+    "name": "Snom",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Tika Matsuno",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232446_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/29/high.webp"
+   },
+   {
+    "id": "shining-fates-030",
+    "localId": "030",
+    "name": "Frosmoth",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232448_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/30/high.webp"
+   },
+   {
+    "id": "shining-fates-031",
+    "localId": "031",
+    "name": "Shinx",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Uta",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232455_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/31/high.webp"
+   },
+   {
+    "id": "shining-fates-032",
+    "localId": "032",
+    "name": "Luxio",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "NC Empire",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232459_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/32/high.webp"
+   },
+   {
+    "id": "shining-fates-033",
+    "localId": "033",
+    "name": "Luxray",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Hasuno",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232463_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/33/high.webp"
+   },
+   {
+    "id": "shining-fates-034",
+    "localId": "034",
+    "name": "Rotom",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "ryoma uratsuka",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232467_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/34/high.webp"
+   },
+   {
+    "id": "shining-fates-035",
+    "localId": "035",
+    "name": "Morpeko",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232468_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/35/high.webp"
+   },
+   {
+    "id": "shining-fates-036",
+    "localId": "036",
+    "name": "Morpeko",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232470_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/36/high.webp"
+   },
+   {
+    "id": "shining-fates-037",
+    "localId": "037",
+    "name": "Morpeko V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 170,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232475_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/37/high.webp"
+   },
+   {
+    "id": "shining-fates-038",
+    "localId": "038",
+    "name": "Morpeko VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 300,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232478_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/38/high.webp"
+   },
+   {
+    "id": "shining-fates-039",
+    "localId": "039",
+    "name": "Indeedee V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 180,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232484_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/39/high.webp"
+   },
+   {
+    "id": "shining-fates-040",
+    "localId": "040",
+    "name": "Trapinch",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232490_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/40/high.webp"
+   },
+   {
+    "id": "shining-fates-041",
+    "localId": "041",
+    "name": "Koffing",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Pani Kobayashi",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232497_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/41/high.webp"
+   },
+   {
+    "id": "shining-fates-042",
+    "localId": "042",
+    "name": "Galarian Weezing",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232505_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/42/high.webp"
+   },
+   {
+    "id": "shining-fates-043",
+    "localId": "043",
+    "name": "Spinarak",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "sowsow",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232509_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/43/high.webp"
+   },
+   {
+    "id": "shining-fates-044",
+    "localId": "044",
+    "name": "Crobat V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 180,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232512_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/44/high.webp"
+   },
+   {
+    "id": "shining-fates-045",
+    "localId": "045",
+    "name": "Crobat VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 300,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232515_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/45/high.webp"
+   },
+   {
+    "id": "shining-fates-046",
+    "localId": "046",
+    "name": "Yveltal",
+    "rarity": "Amazing Rare",
+    "slotRarity": "Amazing Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Hasuno",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232519_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/46/high.webp"
+   },
+   {
+    "id": "shining-fates-047",
+    "localId": "047",
+    "name": "Nickit",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232520_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/47/high.webp"
+   },
+   {
+    "id": "shining-fates-048",
+    "localId": "048",
+    "name": "Thievul",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232522_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/48/high.webp"
+   },
+   {
+    "id": "shining-fates-049",
+    "localId": "049",
+    "name": "Cufant",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "0313",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232523_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/49/high.webp"
+   },
+   {
+    "id": "shining-fates-050",
+    "localId": "050",
+    "name": "Ditto V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Saki Hayashiro",
+    "hp": 170,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232524_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/50/high.webp"
+   },
+   {
+    "id": "shining-fates-051",
+    "localId": "051",
+    "name": "Ditto VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232526_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/51/high.webp"
+   },
+   {
+    "id": "shining-fates-052",
+    "localId": "052",
+    "name": "Eevee",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "so-taro",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232528_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/52/high.webp"
+   },
+   {
+    "id": "shining-fates-053",
+    "localId": "053",
+    "name": "Greedent V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "PLANETA Igarashi",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232530_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/53/high.webp"
+   },
+   {
+    "id": "shining-fates-054",
+    "localId": "054",
+    "name": "Cramorant V",
+    "rarity": "Pokémon V",
+    "slotRarity": "Pokémon V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 200,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232532_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/54/high.webp"
+   },
+   {
+    "id": "shining-fates-055",
+    "localId": "055",
+    "name": "Cramorant VMAX",
+    "rarity": "VMAX",
+    "slotRarity": "VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232534_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/55/high.webp"
+   },
+   {
+    "id": "shining-fates-056",
+    "localId": "056",
+    "name": "Indeedee",
+    "rarity": "Holo Rare",
+    "slotRarity": "Holo Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232547_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/56/high.webp"
+   },
+   {
+    "id": "shining-fates-057",
+    "localId": "057",
+    "name": "Ball Guy",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232540_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/57/high.webp"
+   },
+   {
+    "id": "shining-fates-058",
+    "localId": "058",
+    "name": "Boss's Orders (Lysandre)",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ryuta Fuse",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232546_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/58/high.webp"
+   },
+   {
+    "id": "shining-fates-059",
+    "localId": "059",
+    "name": "Gym Trainer",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Ryuta Fuse",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232536_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/59/high.webp"
+   },
+   {
+    "id": "shining-fates-060",
+    "localId": "060",
+    "name": "Professor's Research (Professor Juniper)",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232545_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/60/high.webp"
+   },
+   {
+    "id": "shining-fates-061",
+    "localId": "061",
+    "name": "Rusted Shield",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232544_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/61/high.webp"
+   },
+   {
+    "id": "shining-fates-062",
+    "localId": "062",
+    "name": "Rusted Sword",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "5ban Graphics",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232543_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/62/high.webp"
+   },
+   {
+    "id": "shining-fates-063",
+    "localId": "063",
+    "name": "Team Yell Towel",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232542_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/63/high.webp"
+   },
+   {
+    "id": "shining-fates-064",
+    "localId": "064",
+    "name": "Alcremie V",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Ayaka Yoshida",
+    "hp": 170,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232541_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/64/high.webp"
+   },
+   {
+    "id": "shining-fates-065",
+    "localId": "065",
+    "name": "Ball Guy",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232539_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/65/high.webp"
+   },
+   {
+    "id": "shining-fates-066",
+    "localId": "066",
+    "name": "Bird Keeper",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hideki Ishikawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232538_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/66/high.webp"
+   },
+   {
+    "id": "shining-fates-067",
+    "localId": "067",
+    "name": "Cara Liss",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Hitoshi Ariga",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232537_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/67/high.webp"
+   },
+   {
+    "id": "shining-fates-068",
+    "localId": "068",
+    "name": "Gym Trainer",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "nagimiso",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232535_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/68/high.webp"
+   },
+   {
+    "id": "shining-fates-069",
+    "localId": "069",
+    "name": "Piers",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Megumi Mizutani",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232533_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/69/high.webp"
+   },
+   {
+    "id": "shining-fates-070",
+    "localId": "070",
+    "name": "Poké Kid",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232531_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/70/high.webp"
+   },
+   {
+    "id": "shining-fates-071",
+    "localId": "071",
+    "name": "Rose",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Megumi Mizutani",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232529_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/71/high.webp"
+   },
+   {
+    "id": "shining-fates-072",
+    "localId": "072",
+    "name": "Skyla",
+    "rarity": "Full Art",
+    "slotRarity": "Full Art",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "kirisAki",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232527_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/72/high.webp"
+   },
+   {
+    "id": "shining-fates-073",
+    "localId": "073",
+    "name": "Alcremie VMAX",
+    "rarity": "Rainbow Rare",
+    "slotRarity": "Rainbow Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 310,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232525_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/swsh/swsh4.5/73/high.webp"
+   },
+   {
+    "id": "shining-fates-SV001",
+    "localId": "SV001",
+    "name": "Rowlet",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232343_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV002",
+    "localId": "SV002",
+    "name": "Dartrix",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232344_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV003",
+    "localId": "SV003",
+    "name": "Decidueye",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232345_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV004",
+    "localId": "SV004",
+    "name": "Grookey",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232346_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV005",
+    "localId": "SV005",
+    "name": "Thwackey",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232347_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV006",
+    "localId": "SV006",
+    "name": "Rillaboom",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232350_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV007",
+    "localId": "SV007",
+    "name": "Blipbug",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232351_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV008",
+    "localId": "SV008",
+    "name": "Dottler",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 70,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232353_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV009",
+    "localId": "SV009",
+    "name": "Orbeetle",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 130,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232354_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV010",
+    "localId": "SV010",
+    "name": "Gossifleur",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232356_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV011",
+    "localId": "SV011",
+    "name": "Eldegoss",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mizue",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232357_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV012",
+    "localId": "SV012",
+    "name": "Applin",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "otumami",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232359_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV013",
+    "localId": "SV013",
+    "name": "Flapple",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232360_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV014",
+    "localId": "SV014",
+    "name": "Appletun",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232361_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV015",
+    "localId": "SV015",
+    "name": "Scorbunny",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232362_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV016",
+    "localId": "SV016",
+    "name": "Raboot",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Lee HyunJung",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232363_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV017",
+    "localId": "SV017",
+    "name": "Cinderace",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Hitoshi Ariga",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232365_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV018",
+    "localId": "SV018",
+    "name": "Sizzlipede",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232366_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV019",
+    "localId": "SV019",
+    "name": "Centiskorch",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232368_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV020",
+    "localId": "SV020",
+    "name": "Galarian Mr. Mime",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232369_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV021",
+    "localId": "SV021",
+    "name": "Galarian Mr. Rime",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232370_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV022",
+    "localId": "SV022",
+    "name": "Suicune",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232371_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV023",
+    "localId": "SV023",
+    "name": "Galarian Darumaka",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232373_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV024",
+    "localId": "SV024",
+    "name": "Galarian Darmanitan",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232374_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV025",
+    "localId": "SV025",
+    "name": "Sobble",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232375_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV026",
+    "localId": "SV026",
+    "name": "Drizzile",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232377_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV027",
+    "localId": "SV027",
+    "name": "Inteleon",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232378_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV028",
+    "localId": "SV028",
+    "name": "Chewtle",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "otumami",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232379_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV029",
+    "localId": "SV029",
+    "name": "Drednaw",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232382_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV030",
+    "localId": "SV030",
+    "name": "Cramorant",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232383_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV031",
+    "localId": "SV031",
+    "name": "Arrokuda",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232384_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV032",
+    "localId": "SV032",
+    "name": "Barraskewda",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232385_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV033",
+    "localId": "SV033",
+    "name": "Snom",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Yumi",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232387_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV034",
+    "localId": "SV034",
+    "name": "Frosmoth",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232388_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV035",
+    "localId": "SV035",
+    "name": "Eiscue",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232390_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV036",
+    "localId": "SV036",
+    "name": "Dracovish",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232391_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV037",
+    "localId": "SV037",
+    "name": "Arctovish",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232521_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV038",
+    "localId": "SV038",
+    "name": "Rotom",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232393_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV039",
+    "localId": "SV039",
+    "name": "Yamper",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "sowsow",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232395_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV040",
+    "localId": "SV040",
+    "name": "Boltund",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232397_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV041",
+    "localId": "SV041",
+    "name": "Toxel",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232399_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV042",
+    "localId": "SV042",
+    "name": "Toxtricity",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232400_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV043",
+    "localId": "SV043",
+    "name": "Pincurchin",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Motofumi Fujiwara",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232401_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV044",
+    "localId": "SV044",
+    "name": "Morpeko",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232403_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV045",
+    "localId": "SV045",
+    "name": "Dracozolt",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 160,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232404_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV046",
+    "localId": "SV046",
+    "name": "Arctozolt",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232405_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV047",
+    "localId": "SV047",
+    "name": "Galarian Ponyta",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232408_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV048",
+    "localId": "SV048",
+    "name": "Galarian Rapidash",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232410_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV049",
+    "localId": "SV049",
+    "name": "Galarian Corsola",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mizue",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232411_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV050",
+    "localId": "SV050",
+    "name": "Galarian Cursola",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232412_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV051",
+    "localId": "SV051",
+    "name": "Dedenne",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mizue",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232413_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV052",
+    "localId": "SV052",
+    "name": "Sinistea",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 30,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232415_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV053",
+    "localId": "SV053",
+    "name": "Polteageist",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Sanosuke Sakuma",
+    "hp": 60,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232416_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV054",
+    "localId": "SV054",
+    "name": "Hatenna",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "otumami",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232417_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV055",
+    "localId": "SV055",
+    "name": "Hattrem",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Lee HyunJung",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232420_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV056",
+    "localId": "SV056",
+    "name": "Hatterene",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232421_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV057",
+    "localId": "SV057",
+    "name": "Milcery",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Motofumi Fujiwara",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232422_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV058",
+    "localId": "SV058",
+    "name": "Alcremie",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232423_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV059",
+    "localId": "SV059",
+    "name": "Indeedee",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232425_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV060",
+    "localId": "SV060",
+    "name": "Dreepy",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232426_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV061",
+    "localId": "SV061",
+    "name": "Drakloak",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232428_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV062",
+    "localId": "SV062",
+    "name": "Dragapult",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232429_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV063",
+    "localId": "SV063",
+    "name": "Galarian Farfetch'd",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232431_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV064",
+    "localId": "SV064",
+    "name": "Galarian Sirfetch'd",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232432_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV065",
+    "localId": "SV065",
+    "name": "Galarian Yamask",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "sowsow",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232435_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV066",
+    "localId": "SV066",
+    "name": "Galarian Runerigus",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232436_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV067",
+    "localId": "SV067",
+    "name": "Rolycoly",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232437_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV068",
+    "localId": "SV068",
+    "name": "Carkol",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232439_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV069",
+    "localId": "SV069",
+    "name": "Coalossal",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232440_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV070",
+    "localId": "SV070",
+    "name": "Silicobra",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Akira Komayama",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232441_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV071",
+    "localId": "SV071",
+    "name": "Sandaconda",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232442_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV072",
+    "localId": "SV072",
+    "name": "Clobbopus",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232444_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV073",
+    "localId": "SV073",
+    "name": "Grapploct",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232445_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV074",
+    "localId": "SV074",
+    "name": "Falinks",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232447_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV075",
+    "localId": "SV075",
+    "name": "Stonjourner",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Hitoshi Ariga",
+    "hp": 140,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232449_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV076",
+    "localId": "SV076",
+    "name": "Koffing",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Yumi",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232451_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV077",
+    "localId": "SV077",
+    "name": "Galarian Weezing",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232452_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV078",
+    "localId": "SV078",
+    "name": "Galarian Zigzagoon",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232454_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV079",
+    "localId": "SV079",
+    "name": "Galarian Linoone",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232456_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV080",
+    "localId": "SV080",
+    "name": "Galarian Obstagoon",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232457_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV081",
+    "localId": "SV081",
+    "name": "Nickit",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Saya Tsuruta",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232460_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV082",
+    "localId": "SV082",
+    "name": "Thievul",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232462_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV083",
+    "localId": "SV083",
+    "name": "Impidimp",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232464_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV084",
+    "localId": "SV084",
+    "name": "Morgrem",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "SATOSHI NAKAI",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232465_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV085",
+    "localId": "SV085",
+    "name": "Grimmsnarl",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232466_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV086",
+    "localId": "SV086",
+    "name": "Galarian Meowth",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232469_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV087",
+    "localId": "SV087",
+    "name": "Galarian Perrserker",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232471_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV088",
+    "localId": "SV088",
+    "name": "Galarian Stunfisk",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "tetsuya koizumi",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232472_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV089",
+    "localId": "SV089",
+    "name": "Corviknight",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232473_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV090",
+    "localId": "SV090",
+    "name": "Cufant",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "sowsow",
+    "hp": 100,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232474_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV091",
+    "localId": "SV091",
+    "name": "Copperajah",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 190,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232476_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV092",
+    "localId": "SV092",
+    "name": "Duraludon",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232477_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV093",
+    "localId": "SV093",
+    "name": "Minccino",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "MAHOU",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232479_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV094",
+    "localId": "SV094",
+    "name": "Cinccino",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "kirisAki",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232480_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV095",
+    "localId": "SV095",
+    "name": "Ducklett",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232482_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV096",
+    "localId": "SV096",
+    "name": "Swanna",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Kagemaru Himeno",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232483_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV097",
+    "localId": "SV097",
+    "name": "Bunnelby",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Misa Tsutsui",
+    "hp": 40,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232485_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV098",
+    "localId": "SV098",
+    "name": "Oranguru",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232486_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV099",
+    "localId": "SV099",
+    "name": "Skwovet",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoki Saito",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232487_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV100",
+    "localId": "SV100",
+    "name": "Greedent",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232488_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV101",
+    "localId": "SV101",
+    "name": "Rookidee",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Lee HyunJung",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232489_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV102",
+    "localId": "SV102",
+    "name": "Corvisquire",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Masakazu Fukuda",
+    "hp": 80,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232491_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV103",
+    "localId": "SV103",
+    "name": "Wooloo",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Kyoko Umemoto",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232492_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV104",
+    "localId": "SV104",
+    "name": "Dubwool",
+    "rarity": "Shiny Rare",
+    "slotRarity": "Shiny Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Kouki Saitou",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232493_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV105",
+    "localId": "SV105",
+    "name": "Rillaboom V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232494_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV106",
+    "localId": "SV106",
+    "name": "Rillaboom VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232495_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV107",
+    "localId": "SV107",
+    "name": "Charizard VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232496_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV108",
+    "localId": "SV108",
+    "name": "Centiskorch V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232498_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV109",
+    "localId": "SV109",
+    "name": "Centiskorch VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232500_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV110",
+    "localId": "SV110",
+    "name": "Lapras V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232501_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV111",
+    "localId": "SV111",
+    "name": "Lapras VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232502_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV112",
+    "localId": "SV112",
+    "name": "Toxtricity V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232504_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV113",
+    "localId": "SV113",
+    "name": "Toxtricity VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232506_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV114",
+    "localId": "SV114",
+    "name": "Indeedee V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 180,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232507_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV115",
+    "localId": "SV115",
+    "name": "Falinks V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 160,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232508_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV116",
+    "localId": "SV116",
+    "name": "Grimmsnarl V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "PLANETA Mochizuki",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232510_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV117",
+    "localId": "SV117",
+    "name": "Grimmsnarl VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232511_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV118",
+    "localId": "SV118",
+    "name": "Ditto V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Saki Hayashiro",
+    "hp": 170,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232513_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV119",
+    "localId": "SV119",
+    "name": "Ditto VMAX",
+    "rarity": "Shiny VMAX",
+    "slotRarity": "Shiny VMAX",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "PLANETA Tsuji",
+    "hp": 320,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232514_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV120",
+    "localId": "SV120",
+    "name": "Dubwool V",
+    "rarity": "Shiny V",
+    "slotRarity": "Shiny V",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 210,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232516_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV121",
+    "localId": "SV121",
+    "name": "Eternatus V",
+    "rarity": "Shiny Secret Rare",
+    "slotRarity": "Shiny Secret Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 220,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232517_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-SV122",
+    "localId": "SV122",
+    "name": "Eternatus VMAX",
+    "rarity": "Shiny Secret Rare",
+    "slotRarity": "Shiny Secret Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 340,
+    "stage": "VMAX",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/232518_in_1000x1000.jpg",
+    "imageLow": null
+   },
+   {
+    "id": "shining-fates-energy-grass",
+    "localId": "",
+    "name": "Grass Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-fire",
+    "localId": "",
+    "name": "Fire Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-water",
+    "localId": "",
+    "name": "Water Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Water"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-lightning",
+    "localId": "",
+    "name": "Lightning Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-psychic",
+    "localId": "",
+    "name": "Psychic Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-fighting",
+    "localId": "",
+    "name": "Fighting Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-darkness",
+    "localId": "",
+    "name": "Darkness Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg"
+   },
+   {
+    "id": "shining-fates-energy-metal",
+    "localId": "",
+    "name": "Metal Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg"
+   }
+  ]
+ }
+}

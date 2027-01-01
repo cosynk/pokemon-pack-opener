@@ -17,6 +17,8 @@ export interface SetT {
   id: string;
   tcgdexId?: string;
   name: string;
+  /** Era name (see ERA_ORDER). Optional: derived by eraOfSet when absent. */
+  era?: string;
   releaseDate: string;
   galleryUrl: string;
   logo: string | null;
@@ -101,6 +103,12 @@ export const RARITY_ORDER = [
   'Illustration Rare', 'Ultra Rare', 'Classic Collection', 'Mega Attack Rare',
   'Special Illustration Rare', 'Hyper Rare', 'Futuristic Rare', 'Mega Hyper Rare',
   'Black White Rare', 'RGB Rare', 'Cosmos Energy', 'Basic Energy',
+  // Sword & Shield era
+  'Holo Rare', 'Peelable Ditto', 'Amazing Rare', 'Radiant Rare',
+  'Trainer Gallery', 'Galarian Gallery', 'Pokémon V', 'Shiny V',
+  'VMAX', 'VSTAR', 'Full Art', 'Texture Energy', 'Shiny VMAX',
+  'Alternate Art', 'Rainbow Rare', 'Alternate Art VMAX', 'Secret Rare',
+  'Shiny Secret Rare',
 ];
 
 export const RARITY_TIER: Record<string, number> = {
@@ -111,4 +119,121 @@ export const RARITY_TIER: Record<string, number> = {
   'Mega Attack Rare': 4, 'Special Illustration Rare': 4,
   'Hyper Rare': 5, 'Futuristic Rare': 5, 'Mega Hyper Rare': 6,
   'Black White Rare': 6, 'RGB Rare': 6,
+  // Sword & Shield era
+  'Holo Rare': 1, 'Peelable Ditto': 2, 'Amazing Rare': 2,
+  'Radiant Rare': 2, 'Trainer Gallery': 2, 'Galarian Gallery': 2,
+  'Pokémon V': 2, 'Shiny V': 3, VMAX: 3, VSTAR: 3, 'Full Art': 3,
+  'Texture Energy': 3, 'Shiny VMAX': 4, 'Alternate Art': 4,
+  'Rainbow Rare': 4, 'Alternate Art VMAX': 5, 'Secret Rare': 5,
+  'Shiny Secret Rare': 5,
 };
+
+/**
+ * Eras, in chronological order. 'Other' is the fallback for sets that
+ * don't belong to (or can't be placed in) a known era, and always
+ * sorts last. A set may carry an explicit `era` (e.g. set in Admin);
+ * otherwise eraOfSet derives it from the known set-id registry below,
+ * then from the release date. Keep the registry in sync when seeding
+ * new sets — ids not listed here still classify by date.
+ */
+export const ERA_ORDER = [
+  'Sword & Shield',
+  'Scarlet & Violet',
+  'Mega Evolution',
+  '30th Celebration',
+  'Other',
+] as const;
+export type EraName = (typeof ERA_ORDER)[number];
+/** Alias for ERA_ORDER. */
+export const ERAS = ERA_ORDER;
+
+const ERA_SET_IDS: Record<string, readonly string[]> = {
+  'Sword & Shield': [
+    'sword-shield', 'rebel-clash', 'darkness-ablaze', 'champions-path',
+    'vivid-voltage', 'shining-fates', 'battle-styles', 'chilling-reign',
+    'evolving-skies', 'celebrations', 'fusion-strike', 'brilliant-stars',
+    'astral-radiance', 'pokemon-go', 'lost-origin', 'silver-tempest',
+    'crown-zenith',
+  ],
+  'Scarlet & Violet': [
+    'scarlet-violet', 'paldea-evolved', 'obsidian-flames',
+    'scarlet-violet-151', 'paradox-rift', 'paldean-fates',
+    'temporal-forces', 'twilight-masquerade', 'shrouded-fable',
+    'stellar-crown', 'surging-sparks', 'prismatic-evolutions',
+    'journey-together', 'destined-rivals', 'black-bolt', 'white-flare',
+  ],
+  'Mega Evolution': [
+    'mega-evolution', 'phantasmal-flames', 'ascended-heroes',
+    'perfect-order', 'chaos-rising', 'pitch-black', 'delta-reign',
+  ],
+  '30th Celebration': ['30th-celebration', '30th-classic-collection'],
+};
+
+const ERA_BY_SET_ID: Record<string, string> = Object.fromEntries(
+  Object.entries(ERA_SET_IDS).flatMap(([era, ids]) => ids.map((id) => [id, era])),
+);
+
+/**
+ * Era for a set: explicit `era` field first, then the known set-id
+ * registry / id prefixes, then release date. Date cutoffs follow the
+ * real era boundaries — Sword & Shield ran 2020–Jan 2023 (Crown
+ * Zenith), Scarlet & Violet Mar 2023–Jul 2025 (Black Bolt / White
+ * Flare), Mega Evolution from Sep 2025. From Sep 2026 the 30th
+ * Celebration and Mega Evolution eras overlap (e.g. Delta Reign,
+ * Nov 2026), so an unknown set dated then can't be placed by date
+ * alone and lands in 'Other' until given an explicit era or a
+ * registry entry. Pre-2020 and unparseable dates are 'Other' too.
+ */
+export function eraOfSet(set: Pick<SetT, 'id' | 'releaseDate'> & { era?: string }): string {
+  const explicit = set.era?.trim();
+  if (explicit) return explicit;
+  const known = ERA_BY_SET_ID[set.id];
+  if (known) return known;
+  if (set.id.startsWith('30th-')) return '30th Celebration';
+  if (set.id.startsWith('mega-')) return 'Mega Evolution';
+  const date = set.releaseDate?.slice(0, 10) ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Other';
+  if (date >= '2020-01-01' && date < '2023-03-01') return 'Sword & Shield';
+  if (date >= '2023-03-01' && date < '2025-09-01') return 'Scarlet & Violet';
+  if (date >= '2025-09-01' && date < '2026-09-01') return 'Mega Evolution';
+  return 'Other';
+}
+
+/** Chronological set order: release date, then name for same-day sets. */
+export function compareSetsChronological(
+  a: Pick<SetT, 'name' | 'releaseDate'>,
+  b: Pick<SetT, 'name' | 'releaseDate'>,
+): number {
+  return (a.releaseDate ?? '').localeCompare(b.releaseDate ?? '')
+    || a.name.localeCompare(b.name);
+}
+
+/** Sorted copy of `sets`, chronological. */
+export function sortSetsChronological<T extends Pick<SetT, 'name' | 'releaseDate'>>(sets: T[]): T[] {
+  return [...sets].sort(compareSetsChronological);
+}
+
+export interface EraGroup<T> { era: string; sets: T[] }
+
+/**
+ * Sets grouped by era: ERA_ORDER first (only eras that have sets),
+ * then any explicit custom eras in first-seen order, then 'Other'
+ * last. Sets within each era are chronological.
+ */
+export function groupSetsByEra<T extends Pick<SetT, 'id' | 'name' | 'releaseDate'> & { era?: string }>(
+  sets: T[],
+): EraGroup<T>[] {
+  const byEra = new Map<string, T[]>();
+  for (const set of sets) {
+    const era = eraOfSet(set);
+    const list = byEra.get(era);
+    if (list) list.push(set);
+    else byEra.set(era, [set]);
+  }
+  const known = ERA_ORDER.filter((era) => era !== 'Other' && byEra.has(era));
+  const custom = Array.from(byEra.keys()).filter(
+    (era) => !(ERA_ORDER as readonly string[]).includes(era),
+  );
+  const order = [...known, ...custom, ...(byEra.has('Other') ? ['Other'] : [])];
+  return order.map((era) => ({ era, sets: sortSetsChronological(byEra.get(era)!) }));
+}
