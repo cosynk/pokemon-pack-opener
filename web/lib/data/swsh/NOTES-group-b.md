@@ -10,7 +10,7 @@ number + name cross-check, zero guessed). Card ids are
 `<setId>-<localId>` with zero-padded main-set localIds
 (`vivid-voltage-001`, `shining-fates-SV001`). Each set also gets the 8
 auto-added Basic Energy (`<setId>-energy-<type>`, slotRarity
-"Basic Energy", MEE product ids 656263–656270, same as seed-sv).
+"Basic Energy", SWSH product ids 208031–208038).
 `galleryUrl` is `''` for all four: no official tcg.pokemon.com gallery
 URL was verifiable (search-indexed) on 2027-01-01 and the site
 soft-200s, so nothing was guessed (same as SV groups). Release dates

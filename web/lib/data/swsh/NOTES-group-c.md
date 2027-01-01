@@ -5,8 +5,8 @@ Seeded 2027-01-01 by `scripts/seed-swsh-group-c.mjs` (adapted from
 Images/pack art: TCGCSV (TCGplayer catalog mirror, UA header),
 matched by printed number + name cross-check (Classic Collection by
 unique name, see below), zero guessed. Each set also gets the 8
-auto-added Basic Energy (`<setId>-energy-<type>`, MEE TCGplayer
-products 656263–656270), so file card counts = base (+ subset) + 8.
+auto-added Basic Energy (`<setId>-energy-<type>`, SWSH TCGplayer
+products 208031–208038), so file card counts = base (+ subset) + 8.
 That includes Celebrations, whose real packs contain no Energy:
 appended for collection consistency, unused unless a pack config
 references a Basic Energy slot (coordinator's call).

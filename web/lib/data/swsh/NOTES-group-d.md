@@ -15,8 +15,7 @@ gallery subsets are their own TCGCSV groups; cards matched by printed
 number + name cross-check, zero guessed, identifying UA header sent).
 Every seeded image URL was HEAD-verified in the seed run. Each set
 also gets the 8 auto-added Basic Energy (`<setId>-energy-<type>`,
-slotRarity "Basic Energy", MEE product ids 656263–656270, same as
-seed-mega/SV). Release dates are the English dates and agree across
+slotRarity "Basic Energy", SWSH product ids 208031–208038). Release dates are the English dates and agree across
 TCGdex and TCGCSV `publishedOn` for all five sets.
 
 `galleryUrl` is `''` for all five: no exact official

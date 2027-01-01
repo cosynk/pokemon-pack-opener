@@ -12,7 +12,7 @@ match), images + pack art from TCGCSV/TCGplayer catalog (group by
 exact name after the `SWSHxx:` prefix — Champion's Path group has
 no prefix — cards matched by printed number with a name
 cross-check, zero guessed), 8 Basic Energy auto-added from the
-same MEE products as the SV/Mega sets (656263–656270, ids
+era-correct SWSH base-set products (208031–208038, ids
 `<setId>-energy-<type>`, slotRarity `Basic Energy`). Card ids are
 `<setId>-<localId>` with localId zero-padded to 3 (printed
 numbering, e.g. `sword-shield-001`); `tcgdexId` is kept on the set
@@ -170,9 +170,9 @@ three sets (~3.4–3.9%).
   `Grass Energy` 208034, `Lightning Energy` 208035,
   `Metal Energy` 208036, `Psychic Energy` 208037,
   `Water Energy` 208038, plus `Fairy Energy` 209565). Per the SV
-  pattern these were **not** used; the MEE energies
-  (656263–656270) are used for consistency. Disclosed in case
-  the coordinator prefers era-correct art — and note Fairy
+  pattern these were originally not used; switched 2027-01-01
+  at Chase's request to these era-correct SWSH energies
+  (208031–208038, Fairy excluded). Note Fairy
   Energy really was in base-set packs (Fairy type was retired
   after this set), so a 9-type Energy slot for `sword-shield`
   only would be the era-accurate option; the JSON currently
