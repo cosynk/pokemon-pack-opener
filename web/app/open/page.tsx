@@ -14,6 +14,8 @@ const TEAR_Y = 11; // % from top of pack artwork
 const BODY_CLIP = `polygon(0% ${TEAR_Y + 0.7}%, 8% ${TEAR_Y - 0.4}%, 17% ${TEAR_Y + 0.9}%, 26% ${TEAR_Y - 0.6}%, 35% ${TEAR_Y + 0.5}%, 44% ${TEAR_Y - 0.8}%, 53% ${TEAR_Y + 0.8}%, 62% ${TEAR_Y - 0.5}%, 71% ${TEAR_Y + 0.6}%, 80% ${TEAR_Y - 0.7}%, 89% ${TEAR_Y + 0.4}%, 100% ${TEAR_Y - 0.3}%, 100% 100%, 0% 100%)`;
 const STRIP_CLIP = `polygon(0% 0%, 100% 0%, 100% ${TEAR_Y - 0.3}%, 89% ${TEAR_Y + 0.4}%, 80% ${TEAR_Y - 0.7}%, 71% ${TEAR_Y + 0.6}%, 62% ${TEAR_Y - 0.5}%, 53% ${TEAR_Y + 0.8}%, 44% ${TEAR_Y - 0.8}%, 35% ${TEAR_Y + 0.5}%, 26% ${TEAR_Y - 0.6}%, 17% ${TEAR_Y + 0.9}%, 8% ${TEAR_Y - 0.4}%, 0% ${TEAR_Y + 0.7}%)`;
 
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
 export default function OpenPage() {
   const { sets, openPacks, prefs, setPrefs, configs } = useStore();
   const published = sets.filter((s) => s.published);
@@ -42,8 +44,24 @@ export default function OpenPage() {
   const [cardDragging, setCardDragging] = useState(false);
   const [flying, setFlying] = useState(0); // -1 left, 1 right, 0 not flying
   const cardRef = useRef<HTMLDivElement>(null);
-  const cardDrag = useRef<{ x: number; t: number; id: number } | null>(null);
+  const cardDrag = useRef<{ x: number; y: number; t: number; id: number } | null>(null);
   const hitPlayed = useRef<Set<number>>(new Set());
+
+  // Pack-selection carousel state. `pos` is a continuous position in pack
+  // units (unbounded — wrapping is mod(pos, setCount), so it spins forever
+  // in either direction). The integer nearest pos is the center pack.
+  const [pos, setPos] = useState(0);
+  const posRef = useRef(0);
+  const [carouselDragging, setCarouselDragging] = useState(false);
+  const [carouselAnimating, setCarouselAnimating] = useState(false);
+  const [spacing, setSpacing] = useState(150); // px between pack centers
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const carouselDrag = useRef<{
+    id: number; x: number; y: number; t: number; startPos: number;
+    lastPos: number; lastT: number; vel: number; downK: number | null;
+  } | null>(null);
+  const spring = useRef<{ raf: number; target: number; vel: number; last: number } | null>(null);
+  const carouselBusy = carouselDragging || carouselAnimating;
 
   const reduced = prefs.animationSpeed === 'reduced';
   const speed = prefs.animationSpeed === 'fast' ? 0.55 : reduced ? 0.05 : 1;
@@ -51,8 +69,25 @@ export default function OpenPage() {
   const bestTier = useMemo(() => Math.max(0, ...cards.map((c) => RARITY_TIER[c.slotRarity] ?? 0)), [cards]);
   const top = cards[index];
   const topTier = top ? RARITY_TIER[top.slotRarity] ?? 0 : 0;
+  const nearestK = Math.round(pos);
+  const nearestSet = published.length ? published[mod(nearestK, published.length)] : undefined;
+  const nearestCfg = nearestSet ? configs[nearestSet.id] : undefined;
 
-  useEffect(() => () => { timers.current.forEach(clearTimeout); }, []);
+  useEffect(() => () => {
+    timers.current.forEach(clearTimeout);
+    if (spring.current) cancelAnimationFrame(spring.current.raf);
+  }, []);
+
+  // Carousel spacing tracks stage width so neighbors peek on any screen.
+  useEffect(() => {
+    const measure = () => {
+      const w = carouselRef.current?.clientWidth ?? Math.min(window.innerWidth - 32, 1104);
+      setSpacing(Math.max(128, Math.min(179, w * 0.4)));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
   const later = (fn: () => void, ms: number) => { timers.current.push(setTimeout(fn, ms)); };
 
   // Hit effect when a rare+ card becomes the top of the stack.
@@ -108,7 +143,7 @@ export default function OpenPage() {
 
   function onCardDown(e: React.PointerEvent) {
     if (phase !== 'stack' || flying !== 0) return;
-    cardDrag.current = { x: e.clientX, t: performance.now(), id: e.pointerId };
+    cardDrag.current = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
     setCardDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   }
@@ -118,18 +153,28 @@ export default function OpenPage() {
   }
   function onCardUp(e: React.PointerEvent) {
     if (!cardDrag.current || e.pointerId !== cardDrag.current.id) return;
+    const totalDx = e.clientX - cardDrag.current.x;
+    const totalDy = e.clientY - cardDrag.current.y;
     const w = cardRef.current?.getBoundingClientRect().width ?? 300;
     const dt = Math.max(1, performance.now() - cardDrag.current.t);
-    const velocity = Math.abs(dx) / dt; // px per ms
-    const dir = dx < 0 ? -1 : 1;
+    const velocity = Math.abs(totalDx) / dt; // px per ms
+    const dir = totalDx < 0 ? -1 : 1;
     cardDrag.current = null;
     setCardDragging(false);
-    if (Math.abs(dx) > w * 0.25 || (velocity > 0.55 && Math.abs(dx) > 42)) advance(dir);
+    // Tap: barely moved and brief — advance with the same fly animation.
+    if (Math.abs(totalDx) < 10 && Math.abs(totalDy) < 10 && dt < 300) { setDx(0); advance(1); }
+    else if (Math.abs(totalDx) > w * 0.25 || (velocity > 0.55 && Math.abs(totalDx) > 42)) advance(dir);
     else setDx(0); // spring back
+  }
+  function onCardCancel(e: React.PointerEvent) {
+    if (!cardDrag.current || e.pointerId !== cardDrag.current.id) return;
+    cardDrag.current = null;
+    setCardDragging(false);
+    setDx(0);
   }
 
   function onPackDown(e: React.PointerEvent) {
-    if (phase !== 'idle' || !packRef.current) return;
+    if (phase !== 'idle' || carouselBusy || !packRef.current) return;
     const r = packRef.current.getBoundingClientRect();
     if (e.clientY - r.top > r.height * 0.18) return;
     dragStart.current = { x: e.clientX, id: e.pointerId };
@@ -159,6 +204,109 @@ export default function OpenPage() {
     setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
   }
 
+  // --- Pack-selection carousel ---
+  function setPosBoth(p: number) { posRef.current = p; setPos(p); }
+
+  function stopSpring() {
+    if (spring.current) cancelAnimationFrame(spring.current.raf);
+    spring.current = null;
+    setCarouselAnimating(false);
+  }
+
+  /** Snap the carousel to pack index k (any integer; wraps), carrying flick velocity. */
+  function snapTo(k: number, initialVel = 0) {
+    if (phase !== 'idle' || published.length < 2) return;
+    const targetSet = published[mod(k, published.length)];
+    // Selecting a pack retargets the rip exactly as the old dropdown did.
+    if (targetSet.id !== setId) { setSetId(targetSet.id); reset(); }
+    stopSpring();
+    if (reduced || Math.abs(k - posRef.current) < 0.0001) { setPosBoth(k); return; }
+    const omega = prefs.animationSpeed === 'fast' ? 15 : 11; // spring stiffness
+    const damping = 2 * 0.9 * omega; // near-critically damped: momentum, minimal overshoot
+    const s = {
+      raf: 0, target: k,
+      vel: Math.max(-7, Math.min(7, initialVel)), // packs per second
+      last: performance.now(),
+    };
+    spring.current = s;
+    setCarouselAnimating(true);
+    const tick = (now: number) => {
+      if (spring.current !== s) return;
+      const dt = Math.min(0.033, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      let p = posRef.current;
+      for (let i = 0; i < 2; i++) { // substeps keep the spring stable
+        const h = dt / 2;
+        s.vel += (-omega * omega * (p - s.target) - damping * s.vel) * h;
+        p += s.vel * h;
+      }
+      if (Math.abs(p - s.target) < 0.0015 && Math.abs(s.vel) < 0.02) {
+        spring.current = null;
+        setCarouselAnimating(false);
+        setPosBoth(s.target);
+        return;
+      }
+      setPosBoth(p);
+      s.raf = requestAnimationFrame(tick);
+    };
+    s.raf = requestAnimationFrame(tick);
+  }
+
+  function stepCarousel(delta: number) {
+    const base = spring.current ? spring.current.target : Math.round(posRef.current);
+    snapTo(base + delta, spring.current?.vel ?? 0);
+  }
+
+  function onCarouselDown(e: React.PointerEvent) {
+    if (phase !== 'idle' || published.length < 2 || e.button > 0) return;
+    if ((e.target as HTMLElement).closest('button')) return;
+    // Top strip of the center pack is the rip zone — unless a spin is in
+    // flight, in which case grabbing anywhere (incl. the top) stops it.
+    if (!carouselAnimating && packRef.current) {
+      const r = packRef.current.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY - r.top <= r.height * 0.18 && e.clientY >= r.top) return;
+    }
+    stopSpring();
+    const item = (e.target as HTMLElement).closest<HTMLElement>('[data-pack-k]');
+    carouselDrag.current = {
+      id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(),
+      startPos: posRef.current, lastPos: posRef.current, lastT: performance.now(),
+      vel: 0, downK: item ? Number(item.dataset.packK) : null,
+    };
+    setCarouselDragging(true);
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  }
+  function onCarouselMove(e: React.PointerEvent) {
+    const d = carouselDrag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const p = d.startPos - (e.clientX - d.x) / spacing;
+    const now = performance.now();
+    const dt = (now - d.lastT) / 1000;
+    if (dt > 0.001) {
+      d.vel = d.vel * 0.65 + ((p - d.lastPos) / dt) * 0.35;
+      d.lastPos = p; d.lastT = now;
+    }
+    setPosBoth(p);
+  }
+  function onCarouselUp(e: React.PointerEvent, cancelled = false) {
+    const d = carouselDrag.current;
+    if (!d || e.pointerId !== d.id) return;
+    carouselDrag.current = null;
+    setCarouselDragging(false);
+    const totalDx = e.clientX - d.x;
+    const totalDy = e.clientY - d.y;
+    const dt = performance.now() - d.t;
+    if (cancelled) { snapTo(Math.round(posRef.current)); return; }
+    // Tap on a neighboring pack brings it to center; tap on center settles.
+    if (Math.abs(totalDx) < 10 && Math.abs(totalDy) < 10 && dt < 300) {
+      snapTo(d.downK ?? Math.round(posRef.current));
+      return;
+    }
+    // Momentum: project the flick forward, snap to the nearest pack.
+    const vel = performance.now() - d.lastT > 80 ? 0 : d.vel;
+    snapTo(Math.round(posRef.current + vel * 0.22), vel);
+  }
+
   if (!set) return <p className="py-16 text-mute">No published sets yet. Publish one in Admin.</p>;
 
   const sealTransition = dragging ? 'none' : `transform ${0.3 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.3 * speed}s ease`;
@@ -178,13 +326,6 @@ export default function OpenPage() {
           <p className="text-mute text-sm mt-1">{set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</p>
         </div>
         <div className="flex items-center gap-3">
-          {published.length > 1 && (
-            <select value={set.id} disabled={phase === 'opening' || phase === 'stack'}
-              onChange={(e) => { setSetId(e.target.value); reset(); }}
-              className="bg-panel border border-line rounded-sm px-3 py-2 text-sm disabled:opacity-40">
-              {published.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
-          )}
           <div className="flex items-center gap-1.5" role="group" aria-label="Packs to open">
             {PACK_PRESETS.map((n) => (
               <button key={n} disabled={phase === 'opening' || phase === 'stack'}
@@ -233,7 +374,7 @@ export default function OpenPage() {
       )}
 
       {/* Stage */}
-      <div className="relative mt-10 flex justify-center" style={{ minHeight: phase === 'results' ? undefined : 'min(112vw, 560px)' }}>
+      <div className={`relative mt-10 flex justify-center ${phase === 'results' ? '' : 'min-h-[485px] sm:min-h-[582px]'}`}>
         {/* Flat stack, face forward */}
         {phase !== 'results' && cards.length > 0 && (
           <div
@@ -246,7 +387,7 @@ export default function OpenPage() {
             }}
             tabIndex={phase === 'stack' ? 0 : -1}
             role={phase === 'stack' ? 'button' : undefined}
-            aria-label={phase === 'stack' && top ? `Card ${index + 1} of ${cards.length}: ${top.name}, ${top.slotRarity}. Swipe left or right, or press arrow keys, for the next card.` : undefined}
+            aria-label={phase === 'stack' && top ? `Card ${index + 1} of ${cards.length}: ${top.name}, ${top.slotRarity}. Tap, swipe left or right, or press arrow keys, for the next card.` : undefined}
             onKeyDown={(e) => {
               if (phase !== 'stack') return;
               if (e.key === 'ArrowLeft') advance(-1);
@@ -279,7 +420,7 @@ export default function OpenPage() {
                   onPointerDown={isTop ? onCardDown : undefined}
                   onPointerMove={isTop ? onCardMove : undefined}
                   onPointerUp={isTop ? onCardUp : undefined}
-                  onPointerCancel={isTop ? onCardUp : undefined}
+                  onPointerCancel={isTop ? onCardCancel : undefined}
                 >
                   <div className={`relative w-full h-full rounded-[10px] overflow-hidden ring-1 bg-panel shadow-[0_24px_50px_rgba(0,0,0,.7)] ${isTop && tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
                     <CardFace card={card} eager />
@@ -336,64 +477,162 @@ export default function OpenPage() {
           </div>
         )}
 
-        {/* The pack itself */}
+        {/* Pack-selection carousel — the center pack is the rip target.
+            Dragging below the top seal spins; the top strip still rips. */}
         {phase !== 'results' && phase !== 'stack' && (
-          <div className="absolute inset-x-0 top-0 flex justify-center pointer-events-none" style={{ zIndex: 20 }}>
-            <div
-              ref={packRef}
-              role="img"
-              aria-label={`${set.name} booster pack. Swipe across the top to rip it open.`}
-              className="relative w-60 sm:w-72 select-none pointer-events-auto"
-              style={{ touchAction: 'none', aspectRatio: '638 / 1279' }}
-              onPointerDown={onPackDown}
-              onPointerMove={onPackMove}
-              onPointerUp={onPackUp}
-              onPointerCancel={onPackUp}
-            >
-              <div className="absolute left-0 right-0 top-0 rounded-t-[3px]"
-                style={{
-                  height: `${TEAR_Y + 1}%`,
-                  background: 'linear-gradient(180deg,#d7d9de,#9aa0a8 55%,#c9ccd2)',
-                  opacity: tear > 0 && step === 'rip' ? 1 : 0,
-                  transition: bodyTransition,
-                  transform: step === 'slide' ? 'translateY(112%) rotate(3deg)' : 'none',
-                }} />
-              <div className="absolute inset-0"
-                style={{
-                  clipPath: BODY_CLIP, transition: bodyTransition,
-                  transform: step === 'slide'
-                    ? 'translateY(112%) rotate(3.5deg) scale(.97)'
-                    : phase === 'opening' ? 'translateY(4px) rotate(.6deg)' : 'none',
-                  opacity: step === 'slide' ? 0 : 1,
-                }}>
-                <PackArt art={set.packArt} className="w-full h-full object-cover rounded-[3px] shadow-[0_36px_70px_rgba(0,0,0,.7)] ring-1 ring-neutral-800" />
-              </div>
-              <div className="absolute inset-0 pointer-events-none"
-                style={{
-                  clipPath: STRIP_CLIP, transition: sealTransition,
-                  transformOrigin: '15% 8%',
-                  transform: step === 'slide'
-                    ? 'translate(120px, -150px) rotate(-34deg)'
-                    : `translate(${tear * 46}px, ${-tear * 64}px) rotate(${-tear * 16}deg)`,
-                  opacity: step === 'slide' ? 0 : 1,
-                  filter: tear > 0 ? 'drop-shadow(0 10px 14px rgba(0,0,0,.55))' : 'none',
-                }}>
-                <PackArt art={set.packArt} className="w-full h-full object-cover rounded-[3px]" />
-              </div>
-              {phase === 'idle' && (
-                <div className="absolute left-0 pointer-events-none" style={{ top: `${TEAR_Y}%`, width: `${tear * 100}%`, height: 2, background: 'rgba(255,255,255,.85)', boxShadow: '0 0 8px rgba(255,255,255,.6)' }} />
-              )}
-            </div>
+          <div
+            ref={carouselRef}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label={published.length > 1 && nearestSet
+              ? `Choose a set. ${nearestSet.name} selected. Drag, tap a neighboring pack, or use the left and right arrow keys to browse sets. Swipe across the top of the center pack to rip it open.`
+              : `${set.name} booster pack. Swipe across the top to rip it open.`}
+            tabIndex={phase === 'idle' && published.length > 1 ? 0 : -1}
+            className="absolute inset-0 rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-neutral-600"
+            style={{
+              zIndex: 20, perspective: '1200px', touchAction: 'pan-y',
+              cursor: phase === 'idle' && published.length > 1 ? (carouselDragging ? 'grabbing' : 'grab') : undefined,
+            }}
+            onPointerDown={onCarouselDown}
+            onPointerMove={onCarouselMove}
+            onPointerUp={(e) => onCarouselUp(e)}
+            onPointerCancel={(e) => onCarouselUp(e, true)}
+            onKeyDown={(e) => {
+              if (phase !== 'idle') return;
+              if (e.key === 'ArrowLeft') { e.preventDefault(); stepCarousel(-1); }
+              if (e.key === 'ArrowRight') { e.preventDefault(); stepCarousel(1); }
+            }}
+          >
+            {(published.length > 1 ? [nearestK - 2, nearestK - 1, nearestK, nearestK + 1, nearestK + 2] : [nearestK]).map((k) => {
+              const s = published[mod(k, published.length)];
+              const rel = k - pos;
+              const abs = Math.abs(rel);
+              const capped = Math.min(abs, 2);
+              const isCenter = k === nearestK;
+              const exiting = phase !== 'idle' && !isCenter;
+              const itemTear = isCenter ? tear : 0;
+              return (
+                <div
+                  key={k}
+                  data-pack-k={k}
+                  ref={isCenter ? packRef : undefined}
+                  role={isCenter ? 'img' : undefined}
+                  aria-hidden={!isCenter || undefined}
+                  aria-label={isCenter ? `${s.name} booster pack. Swipe across the top to rip it open.` : undefined}
+                  className="absolute left-1/2 top-0 w-60 select-none sm:w-72"
+                  style={{
+                    aspectRatio: '638 / 1279',
+                    zIndex: 30 - Math.round(capped * 10),
+                    opacity: exiting ? 0 : Math.max(0, 1 - abs * 0.3) * (abs > 2 ? Math.max(0, (2.6 - abs) / 0.6) : 1),
+                    touchAction: isCenter ? 'none' : undefined,
+                    pointerEvents: exiting ? 'none' : undefined,
+                    transform: `translateX(calc(-50% + ${rel * spacing * (exiting ? 1.45 : 1)}px)) translateZ(${-capped * 110}px) rotateY(${Math.max(-38, Math.min(38, -rel * 30))}deg) rotate(${rel * 1.2}deg) scale(${1 - capped * 0.17})`,
+                    transition: carouselBusy ? 'none' : `transform ${0.45 * speed}s cubic-bezier(.22,.9,.26,1), opacity ${0.35 * speed}s ease`,
+                  }}
+                  onPointerDown={isCenter ? onPackDown : undefined}
+                  onPointerMove={isCenter ? onPackMove : undefined}
+                  onPointerUp={isCenter ? onPackUp : undefined}
+                  onPointerCancel={isCenter ? onPackUp : undefined}
+                >
+                  <div className="absolute left-0 right-0 top-0 rounded-t-[3px]"
+                    style={{
+                      height: `${TEAR_Y + 1}%`,
+                      background: 'linear-gradient(180deg,#d7d9de,#9aa0a8 55%,#c9ccd2)',
+                      opacity: itemTear > 0 && step === 'rip' ? 1 : 0,
+                      transition: bodyTransition,
+                      transform: isCenter && step === 'slide' ? 'translateY(112%) rotate(3deg)' : 'none',
+                    }} />
+                  <div className="absolute inset-0"
+                    style={{
+                      clipPath: BODY_CLIP, transition: bodyTransition,
+                      transform: isCenter && step === 'slide'
+                        ? 'translateY(112%) rotate(3.5deg) scale(.97)'
+                        : isCenter && phase === 'opening' ? 'translateY(4px) rotate(.6deg)' : 'none',
+                      opacity: isCenter && step === 'slide' ? 0 : 1,
+                    }}>
+                    <PackArt art={s.packArt} className="h-full w-full rounded-[3px] object-cover shadow-[0_36px_70px_rgba(0,0,0,.7)] ring-1 ring-neutral-800" />
+                  </div>
+                  <div className="pointer-events-none absolute inset-0"
+                    style={{
+                      clipPath: STRIP_CLIP, transition: sealTransition,
+                      transformOrigin: '15% 8%',
+                      transform: isCenter && step === 'slide'
+                        ? 'translate(120px, -150px) rotate(-34deg)'
+                        : `translate(${itemTear * 46}px, ${-itemTear * 64}px) rotate(${-itemTear * 16}deg)`,
+                      opacity: isCenter && step === 'slide' ? 0 : 1,
+                      filter: itemTear > 0 ? 'drop-shadow(0 10px 14px rgba(0,0,0,.55))' : 'none',
+                    }}>
+                    <PackArt art={s.packArt} className="h-full w-full rounded-[3px] object-cover" />
+                  </div>
+                  {abs > 0.01 && (
+                    <div className="pointer-events-none absolute inset-0 rounded-[3px] bg-black" style={{ opacity: Math.min(abs, 1) * 0.38 }} />
+                  )}
+                  {phase === 'idle' && isCenter && (
+                    <div className="pointer-events-none absolute left-0" style={{ top: `${TEAR_Y}%`, width: `${tear * 100}%`, height: 2, background: 'rgba(255,255,255,.85)', boxShadow: '0 0 8px rgba(255,255,255,.6)' }} />
+                  )}
+                </div>
+              );
+            })}
+            {published.length > 1 && (['prev', 'next'] as const).map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                disabled={phase !== 'idle'}
+                aria-label={dir === 'prev' ? 'Previous set' : 'Next set'}
+                onClick={() => stepCarousel(dir === 'prev' ? -1 : 1)}
+                className={`absolute top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-black/50 text-mute backdrop-blur-sm transition hover:bg-panel hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:pointer-events-none ${dir === 'prev' ? 'left-0 sm:left-2' : 'right-0 sm:right-2'}`}
+                style={{ opacity: phase === 'idle' ? 1 : 0 }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d={dir === 'prev' ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            ))}
           </div>
         )}
       </div>
 
       {phase === 'idle' && (
         <div className="flex flex-col items-center mt-6">
-          <p className="text-mute text-sm" aria-live="polite">
+          {published.length > 1 && nearestSet && (
+            <>
+              <p className="text-base font-medium" aria-live="polite">
+                {nearestSet.name}
+                {nearestCfg && <span className="text-mute text-sm font-normal"> · {nearestCfg.cardsPerPack} cards per pack</span>}
+              </p>
+              <div className="flex gap-1 mt-3" role="group" aria-label="Sets">
+                {published.map((s, i) => {
+                  const active = mod(nearestK, published.length) === i;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-label={`Select ${s.name}`}
+                      aria-current={active || undefined}
+                      className="px-1 py-2"
+                      onClick={() => {
+                        let d = mod(i - mod(nearestK, published.length), published.length);
+                        if (d > published.length / 2) d -= published.length;
+                        snapTo(nearestK + d);
+                      }}
+                    >
+                      <span
+                        className="block h-1.5 w-[18px] rounded-full transition-transform duration-300"
+                        style={{ background: active ? '#e8c766' : '#3f3f46', transform: `scaleX(${active ? 1 : 0.33})` }}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          <p className={`text-mute text-sm ${published.length > 1 ? 'mt-3' : ''}`} aria-live="polite">
             {tear > 0.05 ? 'Keep swiping…' : 'Swipe across the top to rip'}
           </p>
-          <button className={`${btnGhost} mt-4`} onClick={() => void commitRip()}>{amount > 1 ? `Tear open ${amount} packs` : 'Tear open pack'}</button>
+          {published.length > 1 && tear <= 0.05 && (
+            <p className="text-mute text-xs mt-1">Drag the packs, tap a neighbor, or use the arrows to choose a set</p>
+          )}
+          <button className={`${btnGhost} mt-4`} disabled={carouselBusy} onClick={() => void commitRip()}>{amount > 1 ? `Tear open ${amount} packs` : 'Tear open pack'}</button>
         </div>
       )}
       {phase === 'opening' && (
@@ -421,7 +660,7 @@ export default function OpenPage() {
             </div>
           )}
           <p className="text-mute text-sm mt-4">
-            {index === 0 ? 'Swipe left or right for the next card' : index === cards.length - 1 ? 'Swipe to finish' : 'Swipe for the next card'}
+            {index === 0 ? 'Tap or swipe left or right for the next card' : index === cards.length - 1 ? 'Tap or swipe to finish' : 'Tap or swipe for the next card'}
           </p>
           <div className="flex gap-3 mt-4">
             <button className={btnGhost} onClick={() => advance(1)}>
