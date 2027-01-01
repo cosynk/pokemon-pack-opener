@@ -7,7 +7,7 @@ Method: card metadata from TCGdex (exact name match), images + pack art
 from TCGCSV/TCGplayer (group by exact set name after prefix, matched by
 printed number + name cross-check, zero guessed). Each set also gets the
 8 auto-added Basic Energy (`<setId>-energy-<type>`, slotRarity
-"Basic Energy", MEE product ids 656263–656270, same as seed-mega).
+"Basic Energy", SVE product ids 475425–475432).
 `galleryUrl` is `''` for all four: no official tcg.pokemon.com gallery
 URL was verifiable (search-indexed) on 2027-01-01 and the site
 soft-200s, so nothing was guessed. Release dates below are TCGdex's and

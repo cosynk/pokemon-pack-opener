@@ -57,6 +57,8 @@ for (const [setId, exp] of Object.entries(EXPECTED)) {
   const energy = set.cards.filter((c) => c.slotRarity === 'Basic Energy');
   check(`${setId} card count`, set.cards.length - energy.length === exp.cards && energy.length === 8,
     `${set.cards.length - energy.length} cards + ${energy.length} energy`);
+  check(`${setId} era-correct SWSH energy art`,
+    energy.every((c) => /product\/20803[1-8]_/.test(c.image ?? '')));
   const imaged = set.cards.filter((c) => c.image).length;
   check(`${setId} image coverage`, imaged === (exp.imaged ?? set.cards.length),
     `${imaged}/${set.cards.length} TCGplayer`);

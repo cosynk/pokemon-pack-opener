@@ -11,7 +11,7 @@ https://tcgcsv.com/tcgplayer/3/groups, matched by exact set name after the
 `SV09: `/`SV10: `/`SV: ` prefix; cards matched by printed number +
 name cross-check, zero guessed, identifying UA header sent). Each set also
 gets the 8 auto-added Basic Energy (`<setId>-energy-<type>`, slotRarity
-"Basic Energy", MEE product ids 656263–656270, same as seed-mega).
+"Basic Energy", SVE product ids 475425–475432).
 Release dates are TCGdex's (see Black Bolt/White Flare anomaly below).
 `galleryUrl` values are exact search-indexed official URLs verified
 2027-01-01 (note: no `/en-us/` segment in the indexed URLs; Black Bolt and

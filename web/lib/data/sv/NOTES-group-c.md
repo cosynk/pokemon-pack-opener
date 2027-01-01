@@ -5,7 +5,7 @@ Seeded 2027-01-01 by `scripts/seed-sv-group-c.mjs` (adapted from
 Images/pack art: TCGCSV (TCGplayer catalog mirror, UA header),
 matched by printed number + name cross-check, zero guessed.
 Each set also gets the 8 auto-added Basic Energy
-(`<setId>-energy-<type>`, MEE TCGplayer products 656263–656270),
+(`<setId>-energy-<type>`, SVE TCGplayer products 475425–475432),
 so file card counts = base (+ variants) + 8.
 
 `galleryUrl` is `''` for all four: no official

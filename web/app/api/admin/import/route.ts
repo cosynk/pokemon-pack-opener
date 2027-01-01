@@ -39,7 +39,7 @@ export async function POST(req: Request) {
           notes: [
             'Imported from CSV fallback.',
             ...(energyAdded
-              ? ['Set had no Basic Energy cards — appended the 8 standard Basic Energy (no image; add real artwork URLs in Manage Cards if desired).']
+              ? ['Set had no Basic Energy cards — appended the 8 standard Basic Energy with era artwork (era from set id; set the era in Admin if wrong).']
               : []),
           ],
         },

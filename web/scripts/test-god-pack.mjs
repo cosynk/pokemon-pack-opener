@@ -11,7 +11,16 @@ import ts from 'typescript';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'god-pack-test-'));
 async function loadTs(rel) {
-  const src = readFileSync(join(root, rel), 'utf8');
+  let src = readFileSync(join(root, rel), 'utf8');
+  // basic-energy/catalog-merge import eraOfSet from ./types at runtime —
+  // transpile types alongside and point the import at the temp file.
+  if (src.includes("from './types'")) {
+    const typesSrc = readFileSync(join(root, 'lib/types.ts'), 'utf8');
+    writeFileSync(join(tmp, 'lib_types_ts.mjs'), ts.transpileModule(typesSrc, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    }).outputText);
+    src = src.replace("from './types'", "from './lib_types_ts.mjs'");
+  }
   const { outputText } = ts.transpileModule(src, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });

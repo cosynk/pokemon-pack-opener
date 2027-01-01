@@ -1,5 +1,5 @@
 import { fillBasicEnergyImages } from './basic-energy';
-import type { CardT, SetT } from './types';
+import { eraOfSet, type CardT, type SetT } from './types';
 
 /**
  * Catalog merge that can never shrink a set.
@@ -63,13 +63,23 @@ function mergeOneSet(server?: SetT, local?: SetT, seed?: SetT): SetT {
   }
 
   const setId = server?.id ?? local?.id ?? seed?.id ?? '';
+  const eraSource = {
+    id: setId,
+    releaseDate: server?.releaseDate || local?.releaseDate || seed?.releaseDate || '',
+    era: server?.era || local?.era || seed?.era,
+  };
   const merged: SetT = {
     ...(seed as SetT),
     ...(local as SetT),
     ...(server as SetT),
-    // Heal imageless Basic Energy (DB rows imported before verified
-    // Energy scans were wired in) — existing images always win.
-    cards: fillBasicEnergyImages(order.map((cid) => cards.get(cid) as CardT), setId),
+    // Heal imageless / wrong-era Basic Energy (DB rows imported before
+    // era-correct Energy scans were wired in) — custom images win.
+    cards: fillBasicEnergyImages(
+      order.map((cid) => cards.get(cid) as CardT),
+      setId,
+      eraOfSet(eraSource),
+      eraSource.releaseDate,
+    ),
   };
   // Empty server fields must not blank out local/seed values.
   for (const field of ['name', 'releaseDate', 'galleryUrl', 'packArt'] as const) {
