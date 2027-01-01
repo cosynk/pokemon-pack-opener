@@ -1,0 +1,2183 @@
+{
+ "set": {
+  "id": "phantasmal-flames",
+  "tcgdexId": "me02",
+  "name": "Phantasmal Flames",
+  "releaseDate": "2025-11-14",
+  "galleryUrl": "https://tcg.pokemon.com/en-us/galleries/phantasmal-flames/",
+  "logo": null,
+  "symbol": null,
+  "packArt": "/pack-phantasmal-flames.jpg",
+  "published": true,
+  "cards": [
+   {
+    "id": "me02-001",
+    "localId": "001",
+    "name": "Oddish",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "MINAMINAMI Take",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662205_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/001/high.webp"
+   },
+   {
+    "id": "me02-002",
+    "localId": "002",
+    "name": "Gloom",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 70,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662164_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/002/high.webp"
+   },
+   {
+    "id": "me02-003",
+    "localId": "003",
+    "name": "Vileplume",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Shibuzoh.",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662238_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/003/high.webp"
+   },
+   {
+    "id": "me02-004",
+    "localId": "004",
+    "name": "Mega Heracross ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 280,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662186_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/004/high.webp"
+   },
+   {
+    "id": "me02-005",
+    "localId": "005",
+    "name": "Lotad",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Wintr Wandr",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662178_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/005/high.webp"
+   },
+   {
+    "id": "me02-006",
+    "localId": "006",
+    "name": "Lombre",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662177_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/006/high.webp"
+   },
+   {
+    "id": "me02-007",
+    "localId": "007",
+    "name": "Ludicolo",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662179_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/007/high.webp"
+   },
+   {
+    "id": "me02-008",
+    "localId": "008",
+    "name": "Genesect",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Mitsuhiro Arita",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662161_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/008/high.webp"
+   },
+   {
+    "id": "me02-009",
+    "localId": "009",
+    "name": "Nymble",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Yuka Morii",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662203_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/009/high.webp"
+   },
+   {
+    "id": "me02-010",
+    "localId": "010",
+    "name": "Lokix",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Taiga Kasai",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662176_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/010/high.webp"
+   },
+   {
+    "id": "me02-011",
+    "localId": "011",
+    "name": "Charmander",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "HYOGONOSUKE",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662143_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/011/high.webp"
+   },
+   {
+    "id": "me02-012",
+    "localId": "012",
+    "name": "Charmeleon",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Uninori",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662144_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/012/high.webp"
+   },
+   {
+    "id": "me02-013",
+    "localId": "013",
+    "name": "Mega Charizard X ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "takuyoa",
+    "hp": 360,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662182_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/013/high.webp"
+   },
+   {
+    "id": "me02-014",
+    "localId": "014",
+    "name": "Moltres",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Kazumasa Yasukuni",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662201_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/014/high.webp"
+   },
+   {
+    "id": "me02-015",
+    "localId": "015",
+    "name": "Darumaka",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "NC Empire",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662147_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/015/high.webp"
+   },
+   {
+    "id": "me02-016",
+    "localId": "016",
+    "name": "Darmanitan",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Uta",
+    "hp": 150,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662146_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/016/high.webp"
+   },
+   {
+    "id": "me02-017",
+    "localId": "017",
+    "name": "Reshiram",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "AKIRA EGAWA",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662219_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/017/high.webp"
+   },
+   {
+    "id": "me02-018",
+    "localId": "018",
+    "name": "Oricorio ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "akagi",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662206_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/018/high.webp"
+   },
+   {
+    "id": "me02-019",
+    "localId": "019",
+    "name": "Charcadet",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Tomokazu Komiya",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662142_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/019/high.webp"
+   },
+   {
+    "id": "me02-020",
+    "localId": "020",
+    "name": "Ceruledge",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Gemi",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662141_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/020/high.webp"
+   },
+   {
+    "id": "me02-021",
+    "localId": "021",
+    "name": "Seel",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "svlt",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662226_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/021/high.webp"
+   },
+   {
+    "id": "me02-022",
+    "localId": "022",
+    "name": "Dewgong",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Taira Akitsu",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662151_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/022/high.webp"
+   },
+   {
+    "id": "me02-023",
+    "localId": "023",
+    "name": "Swinub",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "imoniii",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662230_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/023/high.webp"
+   },
+   {
+    "id": "me02-024",
+    "localId": "024",
+    "name": "Piloswine",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Shinya Komatsu",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662213_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/024/high.webp"
+   },
+   {
+    "id": "me02-025",
+    "localId": "025",
+    "name": "Mamoswine",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Takumi Wada",
+    "hp": 180,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662181_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/025/high.webp"
+   },
+   {
+    "id": "me02-026",
+    "localId": "026",
+    "name": "Suicune",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662229_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/026/high.webp"
+   },
+   {
+    "id": "me02-027",
+    "localId": "027",
+    "name": "Piplup",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Hideki Ishikawa",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662214_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/027/high.webp"
+   },
+   {
+    "id": "me02-028",
+    "localId": "028",
+    "name": "Prinplup",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Atsuya Uki",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662216_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/028/high.webp"
+   },
+   {
+    "id": "me02-029",
+    "localId": "029",
+    "name": "Rotom ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662220_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/029/high.webp"
+   },
+   {
+    "id": "me02-030",
+    "localId": "030",
+    "name": "Yamper",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Ayako Ozaki",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662242_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/030/high.webp"
+   },
+   {
+    "id": "me02-031",
+    "localId": "031",
+    "name": "Boltund",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Orca",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662134_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/031/high.webp"
+   },
+   {
+    "id": "me02-032",
+    "localId": "032",
+    "name": "Pawmi",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Shimaris Yukichi",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662210_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/032/high.webp"
+   },
+   {
+    "id": "me02-033",
+    "localId": "033",
+    "name": "Pawmo",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Taiga Kayama",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662211_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/033/high.webp"
+   },
+   {
+    "id": "me02-034",
+    "localId": "034",
+    "name": "Pawmot",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "satoma",
+    "hp": 140,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662212_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/034/high.webp"
+   },
+   {
+    "id": "me02-035",
+    "localId": "035",
+    "name": "Misdreavus",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Mousho",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662198_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/035/high.webp"
+   },
+   {
+    "id": "me02-036",
+    "localId": "036",
+    "name": "Mismagius ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662199_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/036/high.webp"
+   },
+   {
+    "id": "me02-037",
+    "localId": "037",
+    "name": "Snubbull",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Gapao",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662228_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/037/high.webp"
+   },
+   {
+    "id": "me02-038",
+    "localId": "038",
+    "name": "Granbull",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662165_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/038/high.webp"
+   },
+   {
+    "id": "me02-039",
+    "localId": "039",
+    "name": "Cresselia",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Raita Kazama",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662145_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/039/high.webp"
+   },
+   {
+    "id": "me02-040",
+    "localId": "040",
+    "name": "Meloetta",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "MINAMINAMI Take",
+    "hp": 90,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662194_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/040/high.webp"
+   },
+   {
+    "id": "me02-041",
+    "localId": "041",
+    "name": "Mega Diancie ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "aky CG Works",
+    "hp": 270,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660379_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/041/high.webp"
+   },
+   {
+    "id": "me02-042",
+    "localId": "042",
+    "name": "Mimikyu",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "miki kudo",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662197_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/042/high.webp"
+   },
+   {
+    "id": "me02-043",
+    "localId": "043",
+    "name": "Milcery",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Taiga Kayama",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662196_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/043/high.webp"
+   },
+   {
+    "id": "me02-044",
+    "localId": "044",
+    "name": "Alcremie",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Narumi Sato",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660384_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/044/high.webp"
+   },
+   {
+    "id": "me02-045",
+    "localId": "045",
+    "name": "Zacian",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "kawayoo",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662244_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/045/high.webp"
+   },
+   {
+    "id": "me02-046",
+    "localId": "046",
+    "name": "Bramblin",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Takeshi Nakamura",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662136_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/046/high.webp"
+   },
+   {
+    "id": "me02-047",
+    "localId": "047",
+    "name": "Brambleghast",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Tetsu Kayama",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662135_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/047/high.webp"
+   },
+   {
+    "id": "me02-048",
+    "localId": "048",
+    "name": "Paldean Tauros",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Souichirou Gunjima",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662208_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/048/high.webp"
+   },
+   {
+    "id": "me02-049",
+    "localId": "049",
+    "name": "Gligar",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Kazumasa Yasukuni",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662162_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/049/high.webp"
+   },
+   {
+    "id": "me02-050",
+    "localId": "050",
+    "name": "Gliscor",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Dsuke",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662163_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/050/high.webp"
+   },
+   {
+    "id": "me02-051",
+    "localId": "051",
+    "name": "Trapinch",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Uta",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662236_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/051/high.webp"
+   },
+   {
+    "id": "me02-052",
+    "localId": "052",
+    "name": "Vibrava",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Miki Tanaka",
+    "hp": 90,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662237_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/052/high.webp"
+   },
+   {
+    "id": "me02-053",
+    "localId": "053",
+    "name": "Flygon",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Jerky",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662159_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/053/high.webp"
+   },
+   {
+    "id": "me02-054",
+    "localId": "054",
+    "name": "Gastly",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Saboteri",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660495_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/054/high.webp"
+   },
+   {
+    "id": "me02-055",
+    "localId": "055",
+    "name": "Haunter",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Rianti Hidayat",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660408_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/055/high.webp"
+   },
+   {
+    "id": "me02-056",
+    "localId": "056",
+    "name": "Mega Gengar ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 350,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660380_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/056/high.webp"
+   },
+   {
+    "id": "me02-057",
+    "localId": "057",
+    "name": "Murkrow",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Tomokazu Komiya",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662202_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/057/high.webp"
+   },
+   {
+    "id": "me02-058",
+    "localId": "058",
+    "name": "Honchkrow",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Anesaki Dynamic",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662169_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/058/high.webp"
+   },
+   {
+    "id": "me02-059",
+    "localId": "059",
+    "name": "Sableye",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "osare",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660412_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/059/high.webp"
+   },
+   {
+    "id": "me02-060",
+    "localId": "060",
+    "name": "Carvanha",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Shin Nagasawa",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662140_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/060/high.webp"
+   },
+   {
+    "id": "me02-061",
+    "localId": "061",
+    "name": "Mega Sharpedo ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662191_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/061/high.webp"
+   },
+   {
+    "id": "me02-062",
+    "localId": "062",
+    "name": "Seviper",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "hncl",
+    "hp": 120,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660413_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/062/high.webp"
+   },
+   {
+    "id": "me02-063",
+    "localId": "063",
+    "name": "Absol",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Takumi Wada",
+    "hp": 110,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662125_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/063/high.webp"
+   },
+   {
+    "id": "me02-064",
+    "localId": "064",
+    "name": "Sandile",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Taiga Kasai",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662225_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/064/high.webp"
+   },
+   {
+    "id": "me02-065",
+    "localId": "065",
+    "name": "Krokorok",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Uninori",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662173_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/065/high.webp"
+   },
+   {
+    "id": "me02-066",
+    "localId": "066",
+    "name": "Krookodile",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Ryuta Fuse",
+    "hp": 170,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662174_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/066/high.webp"
+   },
+   {
+    "id": "me02-067",
+    "localId": "067",
+    "name": "Toxel",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "OKACHEKE",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660411_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/067/high.webp"
+   },
+   {
+    "id": "me02-068",
+    "localId": "068",
+    "name": "Toxtricity",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "DOM",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660409_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/068/high.webp"
+   },
+   {
+    "id": "me02-069",
+    "localId": "069",
+    "name": "Eternatus",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "akagi",
+    "hp": 150,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660406_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/069/high.webp"
+   },
+   {
+    "id": "me02-070",
+    "localId": "070",
+    "name": "Empoleon ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662155_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/070/high.webp"
+   },
+   {
+    "id": "me02-071",
+    "localId": "071",
+    "name": "Bronzor",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "OKUBO",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662138_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/071/high.webp"
+   },
+   {
+    "id": "me02-072",
+    "localId": "072",
+    "name": "Bronzong",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Masako Tomii",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662137_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/072/high.webp"
+   },
+   {
+    "id": "me02-073",
+    "localId": "073",
+    "name": "Togedemaru",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Bun Toujo",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662232_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/073/high.webp"
+   },
+   {
+    "id": "me02-074",
+    "localId": "074",
+    "name": "Duraludon",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Shinji Kanda",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662154_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/074/high.webp"
+   },
+   {
+    "id": "me02-075",
+    "localId": "075",
+    "name": "Archaludon",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "toriyufu",
+    "hp": 180,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662129_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/075/high.webp"
+   },
+   {
+    "id": "me02-076",
+    "localId": "076",
+    "name": "Jigglypuff",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662171_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/076/high.webp"
+   },
+   {
+    "id": "me02-077",
+    "localId": "077",
+    "name": "Wigglytuff",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Naoyo Kimura",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662239_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/077/high.webp"
+   },
+   {
+    "id": "me02-078",
+    "localId": "078",
+    "name": "Aipom",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Saboteri",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662126_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/078/high.webp"
+   },
+   {
+    "id": "me02-079",
+    "localId": "079",
+    "name": "Ambipom",
+    "rarity": "Rare",
+    "slotRarity": "Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "hncl",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662127_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/079/high.webp"
+   },
+   {
+    "id": "me02-080",
+    "localId": "080",
+    "name": "Smeargle",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "REND",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662227_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/080/high.webp"
+   },
+   {
+    "id": "me02-081",
+    "localId": "081",
+    "name": "Zigzagoon",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Dsuke",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662246_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/081/high.webp"
+   },
+   {
+    "id": "me02-082",
+    "localId": "082",
+    "name": "Linoone",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 100,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662175_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/082/high.webp"
+   },
+   {
+    "id": "me02-083",
+    "localId": "083",
+    "name": "Buneary",
+    "rarity": "Common",
+    "slotRarity": "Common",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "tono",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662139_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/083/high.webp"
+   },
+   {
+    "id": "me02-084",
+    "localId": "084",
+    "name": "Mega Lopunny ex",
+    "rarity": "Double Rare",
+    "slotRarity": "Double Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662188_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/084/high.webp"
+   },
+   {
+    "id": "me02-085",
+    "localId": "085",
+    "name": "Battle Cage",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662130_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/085/high.webp"
+   },
+   {
+    "id": "me02-086",
+    "localId": "086",
+    "name": "Blowtorch",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662132_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/086/high.webp"
+   },
+   {
+    "id": "me02-087",
+    "localId": "087",
+    "name": "Dawn",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yuu Nishida",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660414_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/087/high.webp"
+   },
+   {
+    "id": "me02-088",
+    "localId": "088",
+    "name": "Dizzying Valley",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662153_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/088/high.webp"
+   },
+   {
+    "id": "me02-089",
+    "localId": "089",
+    "name": "Firebreather",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662157_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/089/high.webp"
+   },
+   {
+    "id": "me02-090",
+    "localId": "090",
+    "name": "Grimsley's Move",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660418_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/090/high.webp"
+   },
+   {
+    "id": "me02-091",
+    "localId": "091",
+    "name": "Jumbo Ice Cream",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "AYUMI ODASHIMA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662172_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/091/high.webp"
+   },
+   {
+    "id": "me02-092",
+    "localId": "092",
+    "name": "Punk Helmet",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/660419_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/092/high.webp"
+   },
+   {
+    "id": "me02-093",
+    "localId": "093",
+    "name": "Sacred Charm",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662223_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/093/high.webp"
+   },
+   {
+    "id": "me02-094",
+    "localId": "094",
+    "name": "Wondrous Patch",
+    "rarity": "Uncommon",
+    "slotRarity": "Uncommon",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662241_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/094/high.webp"
+   },
+   {
+    "id": "me02-095",
+    "localId": "095",
+    "name": "Ludicolo",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Jerky",
+    "hp": 160,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662180_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/095/high.webp"
+   },
+   {
+    "id": "me02-096",
+    "localId": "096",
+    "name": "Nymble",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "Nakamura Ippan",
+    "hp": 50,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662204_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/096/high.webp"
+   },
+   {
+    "id": "me02-097",
+    "localId": "097",
+    "name": "Dewgong",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "satoma",
+    "hp": 130,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662152_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/097/high.webp"
+   },
+   {
+    "id": "me02-098",
+    "localId": "098",
+    "name": "Piplup",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Water"
+    ],
+    "illustrator": "Jiro Sasumo",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662215_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/098/high.webp"
+   },
+   {
+    "id": "me02-099",
+    "localId": "099",
+    "name": "Yamper",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "tono",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662243_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/099/high.webp"
+   },
+   {
+    "id": "me02-100",
+    "localId": "100",
+    "name": "Zacian",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "Yoriyuki Ikegami",
+    "hp": 130,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662245_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/100/high.webp"
+   },
+   {
+    "id": "me02-101",
+    "localId": "101",
+    "name": "Flygon",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": "Ryota Murayama",
+    "hp": 150,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662160_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/101/high.webp"
+   },
+   {
+    "id": "me02-102",
+    "localId": "102",
+    "name": "Paldean Wooper",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "OKACHEKE",
+    "hp": 60,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662209_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/102/high.webp"
+   },
+   {
+    "id": "me02-103",
+    "localId": "103",
+    "name": "Toxtricity",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "Terada Tera",
+    "hp": 140,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662235_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/103/high.webp"
+   },
+   {
+    "id": "me02-104",
+    "localId": "104",
+    "name": "Togedemaru",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "Orca",
+    "hp": 80,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662233_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/104/high.webp"
+   },
+   {
+    "id": "me02-105",
+    "localId": "105",
+    "name": "Wigglytuff",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "REND",
+    "hp": 120,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662240_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/105/high.webp"
+   },
+   {
+    "id": "me02-106",
+    "localId": "106",
+    "name": "Meowth",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Uninori",
+    "hp": 70,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662195_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/106/high.webp"
+   },
+   {
+    "id": "me02-107",
+    "localId": "107",
+    "name": "Ambipom",
+    "rarity": "Illustration Rare",
+    "slotRarity": "Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Shigenori Negishi",
+    "hp": 110,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662128_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/107/high.webp"
+   },
+   {
+    "id": "me02-108",
+    "localId": "108",
+    "name": "Mega Heracross ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 280,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662187_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/108/high.webp"
+   },
+   {
+    "id": "me02-109",
+    "localId": "109",
+    "name": "Mega Charizard X ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "takuyoa",
+    "hp": 360,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662183_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/109/high.webp"
+   },
+   {
+    "id": "me02-110",
+    "localId": "110",
+    "name": "Oricorio ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662207_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/110/high.webp"
+   },
+   {
+    "id": "me02-111",
+    "localId": "111",
+    "name": "Rotom ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662221_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/111/high.webp"
+   },
+   {
+    "id": "me02-112",
+    "localId": "112",
+    "name": "Mismagius ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 260,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662200_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/112/high.webp"
+   },
+   {
+    "id": "me02-113",
+    "localId": "113",
+    "name": "Mega Sharpedo ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662192_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/113/high.webp"
+   },
+   {
+    "id": "me02-114",
+    "localId": "114",
+    "name": "Empoleon ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 320,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662156_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/114/high.webp"
+   },
+   {
+    "id": "me02-115",
+    "localId": "115",
+    "name": "Mega Lopunny ex",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "5ban Graphics",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662189_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/115/high.webp"
+   },
+   {
+    "id": "me02-116",
+    "localId": "116",
+    "name": "Battle Cage",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "MARINA Chikazawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662131_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/116/high.webp"
+   },
+   {
+    "id": "me02-117",
+    "localId": "117",
+    "name": "Blowtorch",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662133_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/117/high.webp"
+   },
+   {
+    "id": "me02-118",
+    "localId": "118",
+    "name": "Dawn",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Yuu Nishida",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662149_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/118/high.webp"
+   },
+   {
+    "id": "me02-119",
+    "localId": "119",
+    "name": "Firebreather",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Naoki Saito",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662158_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/119/high.webp"
+   },
+   {
+    "id": "me02-120",
+    "localId": "120",
+    "name": "Grimsley's Move",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "GIDORA",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662167_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/120/high.webp"
+   },
+   {
+    "id": "me02-121",
+    "localId": "121",
+    "name": "Punk Helmet",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662218_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/121/high.webp"
+   },
+   {
+    "id": "me02-122",
+    "localId": "122",
+    "name": "Sacred Charm",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Toyste Beach",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662224_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/122/high.webp"
+   },
+   {
+    "id": "me02-123",
+    "localId": "123",
+    "name": "Switch",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Studio Bora Inc.",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662231_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/123/high.webp"
+   },
+   {
+    "id": "me02-124",
+    "localId": "124",
+    "name": "Ignition Energy",
+    "rarity": "Ultra Rare",
+    "slotRarity": "Ultra Rare",
+    "category": "Energy",
+    "types": [],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662170_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/124/high.webp"
+   },
+   {
+    "id": "me02-125",
+    "localId": "125",
+    "name": "Mega Charizard X ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "danciao",
+    "hp": 360,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662184_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/125/high.webp"
+   },
+   {
+    "id": "me02-126",
+    "localId": "126",
+    "name": "Rotom ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": "Yoshimi Miyoshi",
+    "hp": 190,
+    "stage": "Basic",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662222_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/126/high.webp"
+   },
+   {
+    "id": "me02-127",
+    "localId": "127",
+    "name": "Mega Sharpedo ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": "nagimiso",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662193_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/127/high.webp"
+   },
+   {
+    "id": "me02-128",
+    "localId": "128",
+    "name": "Mega Lopunny ex",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "types": [
+     "Colorless"
+    ],
+    "illustrator": "Kinu Nishimura",
+    "hp": 330,
+    "stage": "Stage1",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662190_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/128/high.webp"
+   },
+   {
+    "id": "me02-129",
+    "localId": "129",
+    "name": "Dawn",
+    "rarity": "Special Illustration Rare",
+    "slotRarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "types": [],
+    "illustrator": "Atsushi Furusawa",
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662150_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/129/high.webp"
+   },
+   {
+    "id": "me02-130",
+    "localId": "130",
+    "name": "Mega Charizard X ex",
+    "rarity": "Mega Hyper Rare",
+    "slotRarity": "Mega Hyper Rare",
+    "category": "Pokemon",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": "Takuyoa",
+    "hp": 360,
+    "stage": "Stage2",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/662185_in_1000x1000.jpg",
+    "imageLow": "https://assets.tcgdex.net/en/me/me02/130/high.webp"
+   },
+   {
+    "id": "phantasmal-flames-energy-grass",
+    "localId": "",
+    "name": "Grass Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Grass"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656263_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-fire",
+    "localId": "",
+    "name": "Fire Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fire"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656264_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-water",
+    "localId": "",
+    "name": "Water Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Water"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656265_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-lightning",
+    "localId": "",
+    "name": "Lightning Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Lightning"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656266_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-psychic",
+    "localId": "",
+    "name": "Psychic Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Psychic"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656267_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-fighting",
+    "localId": "",
+    "name": "Fighting Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Fighting"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656268_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-darkness",
+    "localId": "",
+    "name": "Darkness Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Darkness"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656269_in_1000x1000.jpg"
+   },
+   {
+    "id": "phantasmal-flames-energy-metal",
+    "localId": "",
+    "name": "Metal Energy",
+    "rarity": "Basic Energy",
+    "slotRarity": "Basic Energy",
+    "category": "Energy",
+    "types": [
+     "Metal"
+    ],
+    "illustrator": null,
+    "hp": null,
+    "stage": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg",
+    "imageLow": "https://tcgplayer-cdn.tcgplayer.com/product/656270_in_1000x1000.jpg"
+   }
+  ]
+ }
+}
