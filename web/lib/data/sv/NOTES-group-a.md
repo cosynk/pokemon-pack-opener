@@ -11,8 +11,8 @@ Method (Mega pattern): card metadata from TCGdex (exact set-name
 match), images + pack art from TCGCSV/TCGplayer catalog (group by
 exact name after the `SVxx:`/`SV:` prefix, cards matched by printed
 number with a name cross-check, zero guessed), 8 Basic Energy
-auto-added from the same MEE products as the Mega sets
-(656263–656270, ids `<setId>-energy-<type>`, slotRarity
+auto-added from the era-correct SVE products
+(475425–475432, ids `<setId>-energy-<type>`, slotRarity
 `Basic Energy`).
 
 **Headline: 100% TCGplayer image coverage on all four sets, no
@@ -36,9 +36,9 @@ no clash. `scarlet-violet-151` used for 151 (not bare `151`).
   printed SVE numbers 001–008, TCGplayer rarity Common). Later
   printings also exist there (009–016, 017–024, plus Cracked Ice
   Holo variants of 009–016). Per instructions these were **not**
-  used; the MEE energies (656263–656270) are used for consistency
-  with the Mega sets. Disclosed here in case the coordinator prefers
-  era-correct energy art.
+  used; the standard SVE 001–008 printings (475425–475432) are
+  used as the era-correct energy art (switched 2027-01-01 at
+  Chase's request; originally MEE scans).
 - **Hyper Rare Basic Energy cards sit inside each TCGdex set list**
   (they are real numbered secret rares, kept as Hyper Rare):
   SV base 257 Basic Lightning Energy + 258 Basic Fighting Energy;
