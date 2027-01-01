@@ -4,6 +4,7 @@ import { SEED_SETS } from './data';
 import { mergeCatalogSets } from './catalog-merge';
 import { DEFAULT_PACK_CONFIG } from './pack-config';
 import { rollPackDetailed, type RolledPack } from './engine';
+import { clampPackCount } from './multi-pack';
 import { supabaseBrowser, supabaseConfigured } from './supabase';
 import type { CardT, Opening, PackConfig, Prefs, SetT } from './types';
 
@@ -47,6 +48,7 @@ interface Store extends State {
   userEmail: string | null;
   backendConfigured: boolean;
   openPack: (setId: string) => Promise<RolledPack>;
+  openPacks: (setId: string, count: number) => Promise<{ packs: RolledPack[]; partialError?: string }>;
   resetCollection: () => void;
   setPrefs: (p: Prefs) => void;
   saveSet: (s: SetT) => void;
@@ -175,49 +177,68 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => { cancelled = true; sub.subscription.unsubscribe(); };
   }, []);
 
-  const openPack = useCallback(async (setId: string): Promise<RolledPack> => {
+  const openPacks = useCallback(async (
+    setId: string, count: number,
+  ): Promise<{ packs: RolledPack[]; partialError?: string }> => {
     const set = state.sets.find((s) => s.id === setId);
     if (!set) throw new Error('Set not found');
     const cfg = state.configs[setId] ?? DEFAULT_PACK_CONFIG;
-    let cards: CardT[] | null = null;
-    let godPack = false;
+    const n = clampPackCount(count);
+    let packs: RolledPack[] | null = null;
+    let partialError: string | undefined;
 
     // Server-side roll when signed in against a configured backend.
+    // One request with a count; server rolls + records each pack as its
+    // own opening and returns them in order.
     if (supabaseConfigured && userEmail) {
       const headers = await authHeaders();
       const r = await fetch('/api/open-pack', {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...headers },
-        body: JSON.stringify({ setId }),
+        body: JSON.stringify({ setId, count: n }),
       });
       if (r.ok) {
         const j = await r.json();
-        cards = (j.cardIds as string[])
-          .map((id) => set.cards.find((c) => c.id === id))
-          .filter(Boolean) as CardT[];
-        if (cards.length !== (j.cardIds as string[]).length) cards = null;
-        else godPack = Boolean(j.godPack);
+        const byId = new Map(set.cards.map((c) => [c.id, c]));
+        const mapped: RolledPack[] = [];
+        let complete = true;
+        for (const p of (j.packs ?? []) as { cardIds: string[]; godPack?: boolean }[]) {
+          const cards = p.cardIds.map((id) => byId.get(id)).filter(Boolean) as CardT[];
+          if (cards.length !== p.cardIds.length) { complete = false; break; }
+          mapped.push({ cards, godPack: Boolean(p.godPack) });
+        }
+        if (complete && mapped.length > 0) {
+          packs = mapped;
+          if (mapped.length < n) {
+            partialError = `Only ${mapped.length} of ${n} packs opened${j.error ? ` — ${j.error}` : ''}.`;
+          }
+        }
       }
     }
-    if (!cards) {
-      const rolled = rollPackDetailed(set, cfg);
-      cards = rolled.cards;
-      godPack = rolled.godPack;
+    if (!packs) {
+      // Guest/local fallback: roll each pack locally.
+      packs = Array.from({ length: n }, () => rollPackDetailed(set, cfg));
     }
 
-    const opening: Opening = {
-      id: `op-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    const now = Date.now();
+    const openings: Opening[] = packs.map((p, i) => ({
+      id: `op-${now}-${i}-${Math.random().toString(36).slice(2, 8)}`,
       setId,
-      openedAt: new Date().toISOString(),
-      cardIds: cards.map((c) => c.id),
-    };
+      openedAt: new Date(now).toISOString(),
+      cardIds: p.cards.map((c) => c.id),
+    }));
     setState((s) => {
       const collection = { ...s.collection };
-      for (const c of cards!) collection[c.id] = (collection[c.id] ?? 0) + 1;
-      return { ...s, collection, openings: [opening, ...s.openings] };
+      for (const p of packs!) for (const c of p.cards) collection[c.id] = (collection[c.id] ?? 0) + 1;
+      return { ...s, collection, openings: [...openings.reverse(), ...s.openings] };
     });
-    return { cards, godPack };
+    return { packs, partialError };
   }, [state.sets, state.configs, userEmail, authHeaders]);
+
+  const openPack = useCallback(async (setId: string): Promise<RolledPack> => {
+    const { packs } = await openPacks(setId, 1);
+    return packs[0];
+  }, [openPacks]);
 
   const value = useMemo<Store>(() => ({
     ...state,
@@ -225,6 +246,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     userEmail,
     backendConfigured: supabaseConfigured,
     openPack,
+    openPacks,
     authHeaders,
     resetCollection: () => setState((s) => ({ ...s, collection: {}, openings: [] })),
     setPrefs: (prefs) => setState((s) => ({ ...s, prefs })),
@@ -255,7 +277,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       tokenRef.current = null;
       setUserEmail(null);
     },
-  }), [state, ready, userEmail, openPack, authHeaders]);
+  }), [state, ready, userEmail, openPack, openPacks, authHeaders]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

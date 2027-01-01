@@ -4,6 +4,7 @@ import { useStore } from '@/lib/store';
 import { CardFace, InspectModal, PackArt, btn, btnGhost } from '@/components/ui';
 import { playCardSlide, playHit, playTear } from '@/lib/sound';
 import { RARITY_TIER, type CardT } from '@/lib/types';
+import { MAX_PACKS, PACK_PRESETS, clampPackCount, flattenPacks, packIndexForCard, summarizeRarities } from '@/lib/multi-pack';
 
 type Phase = 'idle' | 'opening' | 'stack' | 'results';
 type Step = 'rip' | 'slide' | 'done';
@@ -14,14 +15,16 @@ const BODY_CLIP = `polygon(0% ${TEAR_Y + 0.7}%, 8% ${TEAR_Y - 0.4}%, 17% ${TEAR_
 const STRIP_CLIP = `polygon(0% 0%, 100% 0%, 100% ${TEAR_Y - 0.3}%, 89% ${TEAR_Y + 0.4}%, 80% ${TEAR_Y - 0.7}%, 71% ${TEAR_Y + 0.6}%, 62% ${TEAR_Y - 0.5}%, 53% ${TEAR_Y + 0.8}%, 44% ${TEAR_Y - 0.8}%, 35% ${TEAR_Y + 0.5}%, 26% ${TEAR_Y - 0.6}%, 17% ${TEAR_Y + 0.9}%, 8% ${TEAR_Y - 0.4}%, 0% ${TEAR_Y + 0.7}%)`;
 
 export default function OpenPage() {
-  const { sets, openPack, prefs, setPrefs, configs } = useStore();
+  const { sets, openPacks, prefs, setPrefs, configs } = useStore();
   const published = sets.filter((s) => s.published);
   const [setId, setSetId] = useState(published[0]?.id ?? '');
   const set = published.find((s) => s.id === setId) ?? published[0];
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState<Step>('rip');
   const [cards, setCards] = useState<CardT[]>([]);
-  const [godPack, setGodPack] = useState(false);
+  const [packSizes, setPackSizes] = useState<number[]>([]);
+  const [godPacks, setGodPacks] = useState<boolean[]>([]);
+  const [amount, setAmount] = useState(1);
   const [index, setIndex] = useState(0); // top card of the flat stack
   const [inspect, setInspect] = useState<CardT | null>(null);
   const [error, setError] = useState('');
@@ -43,7 +46,7 @@ export default function OpenPage() {
   const hitPlayed = useRef<Set<number>>(new Set());
 
   const reduced = prefs.animationSpeed === 'reduced';
-  const speed = prefs.animationSpeed === 'fast' ? 0.45 : reduced ? 0.05 : 1;
+  const speed = prefs.animationSpeed === 'fast' ? 0.55 : reduced ? 0.05 : 1;
   const cfg = set ? configs[set.id] : undefined;
   const bestTier = useMemo(() => Math.max(0, ...cards.map((c) => RARITY_TIER[c.slotRarity] ?? 0)), [cards]);
   const top = cards[index];
@@ -56,7 +59,7 @@ export default function OpenPage() {
   useEffect(() => {
     if (phase !== 'stack' || !top || hitPlayed.current.has(index)) return;
     hitPlayed.current.add(index);
-    if (prefs.sound && topTier >= 2) later(() => playHit(topTier), 160 * speed);
+    if (prefs.sound && topTier >= 2) later(() => playHit(topTier), 90 * speed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, index, top?.id]);
 
@@ -69,19 +72,23 @@ export default function OpenPage() {
     setIndex(0); setDx(0); setFlying(0);
     hitPlayed.current = new Set();
     setTear(1);
-    if (prefs.sound) playTear(reduced ? 0.45 : 1.9 * speed);
+    if (prefs.sound) playTear(reduced ? 0.3 : 1.0 * speed);
     try {
-      const rolled = await openPack(set.id); // recorded once, here
-      rolled.cards.forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } }); // preload high-res
-      setCards(rolled.cards);
-      setGodPack(rolled.godPack);
+      const { packs, partialError } = await openPacks(set.id, amount); // recorded once, here
+      const flat = flattenPacks(packs);
+      // Preload the first two packs; the rest load as the stack thins.
+      flat.cards.slice(0, 24).forEach((c) => { const src = c.image ?? c.imageLow; if (src) { const i = new Image(); i.src = src; } });
+      setCards(flat.cards);
+      setPackSizes(flat.packSizes);
+      setGodPacks(flat.godPacks);
+      if (partialError) setError(partialError);
       if (reduced) { setStep('done'); setPhase('stack'); return; }
       // Seal tears, pack slides down and away, flat stack is revealed.
-      later(() => setStep('slide'), 520 * speed);
-      later(() => { setStep('done'); setPhase('stack'); }, 1500 * speed);
+      later(() => setStep('slide'), 300 * speed);
+      later(() => { setStep('done'); setPhase('stack'); }, 850 * speed);
     } catch (e) {
       openedRef.current = false;
-      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setGodPack(false); setIndex(0);
+      setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0);
       setError(e instanceof Error ? e.message : 'Could not open pack');
     }
   }
@@ -96,7 +103,7 @@ export default function OpenPage() {
     };
     if (reduced) { finish(); return; }
     setFlying(dir || 1);
-    later(finish, 340 * speed);
+    later(finish, 200 * speed);
   }
 
   function onCardDown(e: React.PointerEvent) {
@@ -149,21 +156,26 @@ export default function OpenPage() {
     timers.current = [];
     openedRef.current = false;
     hitPlayed.current = new Set();
-    setCards([]); setGodPack(false); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
+    setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0); setDx(0); setFlying(0); setTear(0); setStep('rip'); setPhase('idle');
   }
 
   if (!set) return <p className="py-16 text-mute">No published sets yet. Publish one in Admin.</p>;
 
-  const sealTransition = dragging ? 'none' : `transform ${0.5 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.5 * speed}s ease`;
-  const bodyTransition = `transform ${1.05 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.9 * speed}s ease ${0.25 * speed}s`;
+  const sealTransition = dragging ? 'none' : `transform ${0.3 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.3 * speed}s ease`;
+  const bodyTransition = `transform ${0.62 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.55 * speed}s ease ${0.12 * speed}s`;
   const stackShown = phase === 'stack' || phase === 'results' || step === 'slide';
+  const packCount = packSizes.length;
+  const currentPack = packCount > 0 ? packIndexForCard(packSizes, Math.min(index, cards.length - 1)) : 0;
+  const currentGod = godPacks[currentPack] ?? false;
+  const anyGod = godPacks.some(Boolean);
+  const expectedCards = cfg ? cfg.cardsPerPack * Math.max(1, packCount) : cards.length;
 
   return (
     <div className="py-10 overflow-x-clip">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Open a pack</h1>
-          <p className="text-mute text-sm mt-1">{set.name} · 5 foil cards + 1 foil Basic Energy · guaranteed Pikachu</p>
+          <p className="text-mute text-sm mt-1">{set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</p>
         </div>
         <div className="flex items-center gap-3">
           {published.length > 1 && (
@@ -173,6 +185,20 @@ export default function OpenPage() {
               {published.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           )}
+          <div className="flex items-center gap-1.5" role="group" aria-label="Packs to open">
+            {PACK_PRESETS.map((n) => (
+              <button key={n} disabled={phase === 'opening' || phase === 'stack'}
+                onClick={() => setAmount(n)}
+                className={`px-3 py-2 text-sm border rounded-sm disabled:opacity-40 ${amount === n ? 'bg-white text-black border-white' : 'border-line hover:bg-panel'}`}>
+                {n}
+              </button>
+            ))}
+            <input type="number" min={1} max={MAX_PACKS} value={amount} aria-label="Custom pack amount"
+              disabled={phase === 'opening' || phase === 'stack'}
+              onChange={(e) => setAmount(clampPackCount(e.target.value))}
+              className="w-16 bg-panel border border-line rounded-sm px-2 py-2 text-sm disabled:opacity-40" />
+            <span className="text-mute text-xs">packs</span>
+          </div>
           <button className={btnGhost} onClick={() => setPrefs({ ...prefs, sound: !prefs.sound })}>
             Sound {prefs.sound ? 'on' : 'off'}
           </button>
@@ -181,12 +207,12 @@ export default function OpenPage() {
 
       {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
 
-      {(phase === 'stack' || phase === 'results') && cfg && cards.length < cfg.cardsPerPack && (
+      {(phase === 'stack' || phase === 'results') && cfg && cards.length < expectedCards && (
         <div className="mt-6 border border-gold/50 rounded-sm px-5 py-4 text-center" role="alert">
           <p className="text-sm">
             {cards.length === 0
-              ? 'This pack dealt no cards.'
-              : `This pack dealt only ${cards.length} of ${cfg.cardsPerPack} cards.`}
+              ? 'No cards were dealt.'
+              : `Dealt only ${cards.length} of ${expectedCards} cards.`}
           </p>
           <p className="text-mute text-xs mt-1">
             Some rarity pools for {set.name} are empty — check the set&rsquo;s cards and pack configuration in Admin.
@@ -197,10 +223,11 @@ export default function OpenPage() {
         </div>
       )}
 
-      {godPack && (phase === 'stack' || phase === 'results') && (
+      {((phase === 'stack' && currentGod) || (phase === 'results' && anyGod)) && (
         <div className="mt-8 flex justify-center" role="status">
           <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2 rounded-sm">
-            God Pack
+            God Pack{packCount > 1 && phase === 'stack' ? ` — pack ${currentPack + 1} of ${packCount}` : ''}
+            {phase === 'results' && godPacks.filter(Boolean).length > 1 ? ` ×${godPacks.filter(Boolean).length}` : ''}
           </p>
         </div>
       )}
@@ -215,7 +242,7 @@ export default function OpenPage() {
               aspectRatio: '63 / 88',
               opacity: stackShown ? 1 : 0,
               transform: stackShown ? 'translateY(0)' : 'translateY(70px)',
-              transition: reduced ? 'none' : `transform ${0.8 * speed}s cubic-bezier(.18,.82,.26,1), opacity ${0.5 * speed}s ease`,
+              transition: reduced ? 'none' : `transform ${0.45 * speed}s cubic-bezier(.18,.82,.26,1), opacity ${0.3 * speed}s ease`,
             }}
             tabIndex={phase === 'stack' ? 0 : -1}
             role={phase === 'stack' ? 'button' : undefined}
@@ -227,7 +254,7 @@ export default function OpenPage() {
             }}
           >
             {cards.map((card, i) => {
-              if (i < index) return null;
+              if (i < index || i > index + 4) return null; // fat stacks: render top 5 only
               const depth = i - index;
               const isTop = depth === 0;
               const tier = RARITY_TIER[card.slotRarity] ?? 0;
@@ -247,7 +274,7 @@ export default function OpenPage() {
                     transition: isTop && cardDragging
                       ? 'none'
                       : reduced ? 'none'
-                      : `transform ${(flying !== 0 && isTop ? 0.34 : 0.38) * speed}s cubic-bezier(.2,.75,.3,1)`,
+                      : `transform ${(flying !== 0 && isTop ? 0.2 : 0.22) * speed}s cubic-bezier(.2,.75,.3,1)`,
                   }}
                   onPointerDown={isTop ? onCardDown : undefined}
                   onPointerMove={isTop ? onCardMove : undefined}
@@ -264,21 +291,44 @@ export default function OpenPage() {
           </div>
         )}
 
-        {/* Results grid */}
+        {/* Results grid — grouped by pack for multi-pack openings */}
         {phase === 'results' && (
-          <div className="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full max-w-3xl lg:max-w-none">
-            {cards.map((card, i) => {
-              const tier = RARITY_TIER[card.slotRarity] ?? 0;
+          <div className="w-full">
+            {packCount > 1 && (
+              <p className="text-sm text-mute mb-5">
+                {packCount} packs · {cards.length} cards ·{' '}
+                {summarizeRarities(cards, (r) => RARITY_TIER[r] ?? 0)
+                  .filter(({ rarity }) => (RARITY_TIER[rarity] ?? 0) >= 2)
+                  .map(({ rarity, count }) => `${count}× ${rarity}`).join(' · ') || 'no hits'}
+              </p>
+            )}
+            {(packCount > 1 ? packSizes : [cards.length]).map((size, pi) => {
+              const start = packSizes.slice(0, pi).reduce((a, b) => a + b, 0);
+              const packCards = cards.slice(start, start + size);
               return (
-                <div key={`${card.id}-${i}`}>
-                  <button onClick={() => setInspect(card)} aria-label={`Inspect ${card.name}`}
-                    className={`relative block w-full aspect-[63/88] rounded-[6px] overflow-hidden ring-1 bg-panel shadow-[0_20px_40px_rgba(0,0,0,.65)] ${tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
-                    <CardFace card={card} />
-                    {tier >= 2 && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
-                  </button>
-                  <div className="mt-2 text-[13px] leading-tight min-h-8">
-                    {card.name}
-                    <div className="text-[11px] text-mute">#{card.localId || '—'} · {card.slotRarity}</div>
+                <div key={pi} className={pi > 0 ? 'mt-10' : ''}>
+                  {packCount > 1 && (
+                    <h2 className="text-xs uppercase tracking-[0.25em] text-mute mb-3">
+                      Pack {pi + 1} of {packCount}{godPacks[pi] ? ' — God Pack' : ''}
+                    </h2>
+                  )}
+                  <div className="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full max-w-3xl lg:max-w-none">
+                    {packCards.map((card, i) => {
+                      const tier = RARITY_TIER[card.slotRarity] ?? 0;
+                      return (
+                        <div key={`${card.id}-${start + i}`}>
+                          <button onClick={() => setInspect(card)} aria-label={`Inspect ${card.name}`}
+                            className={`relative block w-full aspect-[63/88] rounded-[6px] overflow-hidden ring-1 bg-panel shadow-[0_20px_40px_rgba(0,0,0,.65)] ${tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
+                            <CardFace card={card} />
+                            {tier >= 2 && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
+                          </button>
+                          <div className="mt-2 text-[13px] leading-tight min-h-8">
+                            {card.name}
+                            <div className="text-[11px] text-mute">#{card.localId || '—'} · {card.slotRarity}</div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               );
@@ -343,7 +393,7 @@ export default function OpenPage() {
           <p className="text-mute text-sm" aria-live="polite">
             {tear > 0.05 ? 'Keep swiping…' : 'Swipe across the top to rip'}
           </p>
-          <button className={`${btnGhost} mt-4`} onClick={() => void commitRip()}>Tear open pack</button>
+          <button className={`${btnGhost} mt-4`} onClick={() => void commitRip()}>{amount > 1 ? `Tear open ${amount} packs` : 'Tear open pack'}</button>
         </div>
       )}
       {phase === 'opening' && (
@@ -355,12 +405,21 @@ export default function OpenPage() {
           <p className="text-sm" aria-live="polite">
             {top.name} <span className="text-mute">· #{top.localId || '—'} · {top.slotRarity}</span>
           </p>
-          <p className="text-mute text-xs mt-1">Card {index + 1} of {cards.length}</p>
-          <div className="flex gap-1.5 mt-3" aria-hidden="true">
-            {cards.map((_, i) => (
-              <span key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i <= index ? '#e8c766' : '#333' }} />
-            ))}
-          </div>
+          <p className="text-mute text-xs mt-1">
+            Card {index + 1} of {cards.length}
+            {packCount > 1 ? ` · Pack ${currentPack + 1} of ${packCount}` : ''}
+          </p>
+          {cards.length <= 12 ? (
+            <div className="flex gap-1.5 mt-3" aria-hidden="true">
+              {cards.map((_, i) => (
+                <span key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i <= index ? '#e8c766' : '#333' }} />
+              ))}
+            </div>
+          ) : (
+            <div className="w-56 h-1 rounded-full bg-neutral-800 mt-3" aria-hidden="true">
+              <div className="h-full rounded-full" style={{ width: `${((index + 1) / cards.length) * 100}%`, background: '#e8c766', transition: 'width .2s ease' }} />
+            </div>
+          )}
           <p className="text-mute text-sm mt-4">
             {index === 0 ? 'Swipe left or right for the next card' : index === cards.length - 1 ? 'Swipe to finish' : 'Swipe for the next card'}
           </p>
@@ -369,6 +428,9 @@ export default function OpenPage() {
               {index === cards.length - 1 ? 'Finish' : 'Next card'}
             </button>
             <button className={btnGhost} onClick={() => setInspect(top)}>Inspect</button>
+            {cards.length > 12 && (
+              <button className={btnGhost} onClick={() => setPhase('results')}>Skip to results</button>
+            )}
           </div>
         </div>
       )}
@@ -376,7 +438,7 @@ export default function OpenPage() {
       {phase === 'results' && (
         <div className="mt-4">
           <div className="flex flex-wrap gap-3">
-            <button className={btn} onClick={reset}>Open another pack</button>
+            <button className={btn} onClick={reset}>{packCount > 1 ? 'Open more packs' : 'Open another pack'}</button>
             <a href="/collection" className={btnGhost}>View collection</a>
           </div>
           {bestTier >= 3 && (

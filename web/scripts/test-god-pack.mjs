@@ -188,7 +188,7 @@ for (const [name, cfg] of [
   const energy = first.cards.filter((c) => c.slotRarity === 'Basic Energy');
   check('ensureBasicEnergy appends the 8 standard energies',
     first.added && energy.length === 8
-      && energy.every((c) => c.image === null && c.category === 'Energy')
+      && energy.every((c) => c.image?.includes('tcgplayer-cdn.tcgplayer.com') && c.category === 'Energy')
       && energy.map((c) => c.name).join(',') ===
         'Grass Energy,Fire Energy,Water Energy,Lightning Energy,Psychic Energy,Fighting Energy,Darkness Energy,Metal Energy',
     energy.map((c) => c.id).join(','));

@@ -81,20 +81,20 @@ export function playCardSlide() {
   const src = a.createBufferSource(); src.buffer = noise(a);
   const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
   f.frequency.setValueAtTime(650, t);
-  f.frequency.exponentialRampToValueAtTime(1900, t + 0.16);
+  f.frequency.exponentialRampToValueAtTime(1900, t + 0.1);
   const g = a.createGain();
   g.gain.setValueAtTime(0, t);
   g.gain.linearRampToValueAtTime(0.055, t + 0.05);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
   src.connect(f).connect(g).connect(a.destination);
-  src.start(t, Math.random()); src.stop(t + 0.22);
+  src.start(t, Math.random()); src.stop(t + 0.15);
   crackle(a, t + 0.02, 0.05, 2600 + Math.random() * 1400, 0.03);
 }
 
 export function playFlip() { tone(520, 0, 0.08, 0.03, 'triangle'); }
 
 export function playHit(tier: number) {
-  if (tier >= 5) { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.5, 0.07)); }
-  else if (tier >= 3) { [659, 880, 1175].forEach((f, i) => tone(f, i * 0.08, 0.4, 0.06)); }
-  else if (tier >= 2) { [587, 880].forEach((f, i) => tone(f, i * 0.07, 0.3, 0.05)); }
+  if (tier >= 5) { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.06, 0.38, 0.07)); }
+  else if (tier >= 3) { [659, 880, 1175].forEach((f, i) => tone(f, i * 0.055, 0.3, 0.06)); }
+  else if (tier >= 2) { [587, 880].forEach((f, i) => tone(f, i * 0.05, 0.22, 0.05)); }
 }
