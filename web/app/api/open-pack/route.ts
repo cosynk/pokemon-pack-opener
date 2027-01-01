@@ -4,6 +4,7 @@ import { cardRowToCard, setRowToSet } from '@/lib/db-map';
 import { mergeCatalogSets } from '@/lib/catalog-merge';
 import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
 import { rollPackDetailed } from '@/lib/engine';
+import { clampPackCount } from '@/lib/multi-pack';
 import { supabaseAdmin, userFromRequest } from '@/lib/supabase';
 import type { PackConfig, SetT } from '@/lib/types';
 
@@ -26,7 +27,8 @@ export async function POST(req: Request) {
   if (!user || !admin) {
     return NextResponse.json({ error: 'Sign in required for server-side openings' }, { status: 401 });
   }
-  const { setId } = await req.json().catch(() => ({}));
+  const { setId, count } = await req.json().catch(() => ({}));
+  const packCount = clampPackCount(count ?? 1);
   if (typeof setId !== 'string' || !setId) {
     return NextResponse.json({ error: 'setId is required' }, { status: 400 });
   }
@@ -67,23 +69,39 @@ export async function POST(req: Request) {
       { status: 409 });
   }
 
-  const { cards, godPack } = rollPackDetailed(set, cfg);
-  const { data: opening, error } = await admin
-    .from('openings').insert({ user_id: user.id, set_id: set.id }).select().single();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  await admin.from('opening_cards').insert(
-    cards.map((c, i) => ({ opening_id: opening.id, card_id: c.id, slot_index: i })));
-
-  for (const c of cards) {
+  // Roll + record each pack as its own opening (multi-pack batches keep
+  // per-pack history and god-pack flags). On a mid-batch failure, return
+  // the packs that did open with an error note instead of losing them.
+  const packs: { openingId: string; cardIds: string[]; godPack: boolean }[] = [];
+  const pulled = new Map<string, number>();
+  let batchError: string | undefined;
+  for (let i = 0; i < packCount; i++) {
+    const { cards, godPack } = rollPackDetailed(set, cfg);
+    const { data: opening, error } = await admin
+      .from('openings').insert({ user_id: user.id, set_id: set.id }).select().single();
+    if (error) { batchError = error.message; break; }
+    await admin.from('opening_cards').insert(
+      cards.map((c, j) => ({ opening_id: opening.id, card_id: c.id, slot_index: j })));
+    for (const c of cards) pulled.set(c.id, (pulled.get(c.id) ?? 0) + 1);
+    packs.push({ openingId: opening.id, cardIds: cards.map((c) => c.id), godPack });
+  }
+  if (packs.length === 0) {
+    return NextResponse.json({ error: batchError ?? 'Could not open pack' }, { status: 500 });
+  }
+  for (const [cardId, qty] of pulled) {
     const { data: row } = await admin.from('collections')
-      .select('quantity').eq('user_id', user.id).eq('card_id', c.id).maybeSingle();
+      .select('quantity').eq('user_id', user.id).eq('card_id', cardId).maybeSingle();
     if (row) {
-      await admin.from('collections').update({ quantity: row.quantity + 1 })
-        .eq('user_id', user.id).eq('card_id', c.id);
+      await admin.from('collections').update({ quantity: row.quantity + qty })
+        .eq('user_id', user.id).eq('card_id', cardId);
     } else {
-      await admin.from('collections').insert({ user_id: user.id, card_id: c.id, set_id: set.id, quantity: 1 });
+      await admin.from('collections').insert({ user_id: user.id, card_id: cardId, set_id: set.id, quantity: qty });
     }
   }
-  return NextResponse.json({ openingId: opening.id, cardIds: cards.map((c) => c.id), godPack });
+  return NextResponse.json({
+    packs,
+    // Back-compat single-pack fields.
+    openingId: packs[0].openingId, cardIds: packs[0].cardIds, godPack: packs[0].godPack,
+    ...(batchError ? { error: batchError } : {}),
+  });
 }
