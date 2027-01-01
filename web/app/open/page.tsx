@@ -94,7 +94,7 @@ export default function OpenPage() {
   useEffect(() => {
     if (phase !== 'stack' || !top || hitPlayed.current.has(index)) return;
     hitPlayed.current.add(index);
-    if (prefs.sound && topTier >= 2) later(() => playHit(topTier), 90 * speed);
+    if (prefs.sound && topTier >= 2) later(() => playHit(topTier), 60 * speed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, index, top?.id]);
 
@@ -107,7 +107,7 @@ export default function OpenPage() {
     setIndex(0); setDx(0); setFlying(0);
     hitPlayed.current = new Set();
     setTear(1);
-    if (prefs.sound) playTear(reduced ? 0.3 : 1.0 * speed);
+    if (prefs.sound) playTear(reduced ? 0.3 : 0.55 * speed);
     try {
       const { packs, partialError } = await openPacks(set.id, amount); // recorded once, here
       const flat = flattenPacks(packs);
@@ -119,8 +119,8 @@ export default function OpenPage() {
       if (partialError) setError(partialError);
       if (reduced) { setStep('done'); setPhase('stack'); return; }
       // Seal tears, pack slides down and away, flat stack is revealed.
-      later(() => setStep('slide'), 300 * speed);
-      later(() => { setStep('done'); setPhase('stack'); }, 850 * speed);
+      later(() => setStep('slide'), 140 * speed);
+      later(() => { setStep('done'); setPhase('stack'); }, 450 * speed);
     } catch (e) {
       openedRef.current = false;
       setPhase('idle'); setStep('rip'); setTear(0); setCards([]); setPackSizes([]); setGodPacks([]); setIndex(0);
@@ -138,7 +138,7 @@ export default function OpenPage() {
     };
     if (reduced) { finish(); return; }
     setFlying(dir || 1);
-    later(finish, 200 * speed);
+    later(finish, 170 * speed);
   }
 
   function onCardDown(e: React.PointerEvent) {
@@ -309,8 +309,8 @@ export default function OpenPage() {
 
   if (!set) return <p className="py-16 text-mute">No published sets yet. Publish one in Admin.</p>;
 
-  const sealTransition = dragging ? 'none' : `transform ${0.3 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.3 * speed}s ease`;
-  const bodyTransition = `transform ${0.62 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.55 * speed}s ease ${0.12 * speed}s`;
+  const sealTransition = dragging ? 'none' : `transform ${0.18 * speed}s cubic-bezier(.2,.7,.25,1), opacity ${0.18 * speed}s ease`;
+  const bodyTransition = `transform ${0.35 * speed}s cubic-bezier(.45,.02,.65,.4), opacity ${0.3 * speed}s ease ${0.05 * speed}s`;
   const stackShown = phase === 'stack' || phase === 'results' || step === 'slide';
   const packCount = packSizes.length;
   const currentPack = packCount > 0 ? packIndexForCard(packSizes, Math.min(index, cards.length - 1)) : 0;
@@ -383,7 +383,7 @@ export default function OpenPage() {
               aspectRatio: '63 / 88',
               opacity: stackShown ? 1 : 0,
               transform: stackShown ? 'translateY(0)' : 'translateY(70px)',
-              transition: reduced ? 'none' : `transform ${0.45 * speed}s cubic-bezier(.18,.82,.26,1), opacity ${0.3 * speed}s ease`,
+              transition: reduced ? 'none' : `transform ${0.25 * speed}s cubic-bezier(.18,.82,.26,1), opacity ${0.18 * speed}s ease`,
             }}
             tabIndex={phase === 'stack' ? 0 : -1}
             role={phase === 'stack' ? 'button' : undefined}
@@ -415,7 +415,7 @@ export default function OpenPage() {
                     transition: isTop && cardDragging
                       ? 'none'
                       : reduced ? 'none'
-                      : `transform ${(flying !== 0 && isTop ? 0.2 : 0.22) * speed}s cubic-bezier(.2,.75,.3,1)`,
+                      : `transform ${(flying !== 0 && isTop ? 0.17 : 0.19) * speed}s cubic-bezier(.2,.75,.3,1)`,
                   }}
                   onPointerDown={isTop ? onCardDown : undefined}
                   onPointerMove={isTop ? onCardMove : undefined}
@@ -527,7 +527,7 @@ export default function OpenPage() {
                     touchAction: isCenter ? 'none' : undefined,
                     pointerEvents: exiting ? 'none' : undefined,
                     transform: `translateX(calc(-50% + ${rel * spacing * (exiting ? 1.45 : 1)}px)) translateZ(${-capped * 110}px) rotateY(${Math.max(-38, Math.min(38, -rel * 30))}deg) rotate(${rel * 1.2}deg) scale(${1 - capped * 0.17})`,
-                    transition: carouselBusy ? 'none' : `transform ${0.45 * speed}s cubic-bezier(.22,.9,.26,1), opacity ${0.35 * speed}s ease`,
+                    transition: carouselBusy ? 'none' : exiting ? `transform ${0.25 * speed}s cubic-bezier(.22,.9,.26,1), opacity ${0.18 * speed}s ease` : `transform ${0.45 * speed}s cubic-bezier(.22,.9,.26,1), opacity ${0.35 * speed}s ease`,
                   }}
                   onPointerDown={isCenter ? onPackDown : undefined}
                   onPointerMove={isCenter ? onPackMove : undefined}

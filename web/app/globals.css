@@ -26,9 +26,9 @@ body { background: #0a0a0b; color: #f4f4f5; -webkit-font-smoothing: antialiased;
   35% { transform: translateY(-6px) rotate(-1.2deg); }
   100% { transform: translateY(46px) rotate(2deg) scale(.96); opacity: 0; }
 }
-.pack-tearing { animation: pack-tear .5s ease-in forwards; }
+.pack-tearing { animation: pack-tear .28s ease-in forwards; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
-.rise-in { animation: rise-in .35s cubic-bezier(.2,.7,.25,1) both; }
+.rise-in { animation: rise-in .22s cubic-bezier(.2,.7,.25,1) both; }
 @keyframes glow-pulse {
   0%,100% { box-shadow: 0 0 0 rgba(201,162,39,0); }
   50% { box-shadow: 0 0 42px rgba(201,162,39,.45); }
