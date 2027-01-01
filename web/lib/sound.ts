@@ -45,7 +45,7 @@ function crackle(a: AudioContext, at: number, dur: number, freq: number, gain: n
  * climbs as the seal gives way, layered with random crinkle crackles.
  * Plays across the rip and continues while the pack slides down.
  */
-export function playTear(duration = 1.4) {
+export function playTear(duration = 0.55) {
   const a = ac(); if (!a) return;
   const t = a.currentTime;
   const dur = Math.max(0.25, duration);
@@ -57,7 +57,7 @@ export function playTear(duration = 1.4) {
   f.frequency.exponentialRampToValueAtTime(1100, t + dur);
   const g = a.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.16, t + 0.06);
+  g.gain.linearRampToValueAtTime(0.16, t + Math.min(0.04, dur * 0.1));
   g.gain.setValueAtTime(0.16, t + dur * 0.55);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(f).connect(g).connect(a.destination);
@@ -69,7 +69,7 @@ export function playTear(duration = 1.4) {
     crackle(a, at, 0.03 + Math.random() * 0.07, 1400 + Math.random() * 3200, 0.05 + Math.random() * 0.09);
   }
   // Final foil snap as the seal separates
-  crackle(a, t + dur * 0.42, 0.16, 3400, 0.14, 0.6);
+  crackle(a, t + dur * 0.42, Math.min(0.16, dur * 0.3), 3400, 0.14, 0.6);
 }
 
 export function playRip() { playTear(0.55); }
