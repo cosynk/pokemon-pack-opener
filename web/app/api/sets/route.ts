@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { SEED_SETS, SEED_SOURCE } from '@/lib/data';
 import { cardRowToCard, setRowToSet } from '@/lib/db-map';
 import { mergeCatalogSets } from '@/lib/catalog-merge';
-import { DEFAULT_PACK_CONFIG } from '@/lib/pack-config';
+import { DEFAULT_PACK_CONFIG, SEED_PACK_CONFIGS } from '@/lib/pack-config';
 import { supabaseAdmin } from '@/lib/supabase';
 import type { PackConfig } from '@/lib/types';
 
@@ -35,15 +35,18 @@ export async function GET() {
         // Union seed cards into matching DB sets: the DB may hold only
         // admin-edited cards for a seed set (30th Celebration had 2 of
         // 199), which must not shrink the catalog. DB card versions win.
-        sets: mergeCatalogSets(dbSets, [], SEED_SETS, { includeSeedOnlySets: false }),
-        configs,
+        // Seed-only sets (Mega Evolution era + Classic Collection pack)
+        // are published seed sets and must appear alongside DB sets.
+        sets: mergeCatalogSets(dbSets, [], SEED_SETS),
+        // DB-saved configs win; seed defaults cover the rest.
+        configs: { ...SEED_PACK_CONFIGS, ...configs },
       });
     }
   }
   return NextResponse.json({
     source: SEED_SOURCE,
     sets: SEED_SETS.map((s) => ({ ...s, cardCount: s.cards.length })),
-    configs: { [DEFAULT_PACK_CONFIG.setId]: DEFAULT_PACK_CONFIG },
+    configs: { ...SEED_PACK_CONFIGS },
     packConfig: DEFAULT_PACK_CONFIG,
   });
 }
