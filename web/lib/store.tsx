@@ -6,6 +6,7 @@ import { DEFAULT_PACK_CONFIG, SEED_PACK_CONFIGS } from './pack-config';
 import { rollPackDetailed, type RolledPack } from './engine';
 import { clampPackCount } from './multi-pack';
 import { supabaseBrowser, supabaseConfigured } from './supabase';
+import { safePersist, slimStateForStorage } from './persist';
 import type { CardT, Opening, PackConfig, Prefs, SetT } from './types';
 
 export interface ImportRecord {
@@ -34,6 +35,7 @@ const DEFAULT_STATE: State = {
 };
 
 const KEY = 'ppo-state-v1';
+const SEED_SET_IDS: ReadonlySet<string> = new Set(SEED_SETS.map((s) => s.id));
 
 /** Race a promise against a timeout; rejects if it doesn't settle in time. */
 function withTimeout<T>(p: PromiseLike<T>, ms: number): Promise<T> {
@@ -75,16 +77,35 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const saved = JSON.parse(raw) as Partial<State>;
+        // Defensive shape checks: legacy/corrupt stored state must
+        // never crash hydration — anything malformed falls back.
+        const savedSets = (Array.isArray(saved.sets) ? saved.sets : [])
+          .filter((s) => s && typeof s.id === 'string' && Array.isArray(s.cards));
         // Union with seed so a previously persisted shrunken catalog
         // (partial DB set replacing the seed set) heals on load.
-        setState({ ...DEFAULT_STATE, ...saved, prefs: { ...DEFAULT_STATE.prefs, ...(saved.prefs ?? {}) }, sets: mergeCatalogSets([], saved.sets ?? [], SEED_SETS), configs: { ...SEED_PACK_CONFIGS, ...(saved.configs ?? {}) } });
+        setState({
+          ...DEFAULT_STATE,
+          ...saved,
+          prefs: { ...DEFAULT_STATE.prefs, ...(saved.prefs && typeof saved.prefs === 'object' ? saved.prefs : {}) },
+          collection: saved.collection && typeof saved.collection === 'object' && !Array.isArray(saved.collection) ? saved.collection : {},
+          openings: Array.isArray(saved.openings) ? saved.openings : [],
+          imports: Array.isArray(saved.imports) ? saved.imports : [],
+          sets: mergeCatalogSets([], savedSets, SEED_SETS),
+          configs: { ...SEED_PACK_CONFIGS, ...(saved.configs && typeof saved.configs === 'object' ? saved.configs : {}) },
+        });
       }
     } catch { /* fresh state */ }
     setReady(true);
   }, []);
 
+  // Persist user data only — never the seed catalog. The full state
+  // (42 sets / ~8,600 cards ≈ 2.9M chars ≈ 5.8MB as UTF-16) exceeds
+  // iOS Safari's ~5MB localStorage quota; the unguarded setItem threw
+  // QuotaExceededError inside this effect and crashed the whole app.
+  // safePersist also guarantees a storage failure can never throw here.
   useEffect(() => {
-    if (ready) localStorage.setItem(KEY, JSON.stringify(state));
+    if (!ready) return;
+    safePersist(localStorage, KEY, slimStateForStorage(state, SEED_SET_IDS));
   }, [state, ready]);
 
   // Hydrate catalog + pack configs from the server. Server configs are
