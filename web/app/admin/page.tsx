@@ -5,7 +5,7 @@ import { DEFAULT_PACK_CONFIG, MEASURED_RATES, SEED_PACK_CONFIGS, validatePackCon
 import { mulberry32, rollPackDetailed } from '@/lib/engine';
 import { basicEnergyCards, hasBasicEnergy } from '@/lib/basic-energy';
 import { btn, btnGhost, CardFace, input, label, SectionTitle } from '@/components/ui';
-import type { CardT, PackConfig, SetT } from '@/lib/types';
+import { cardAspectRatio, cardBorderRadius, isLandscapeCard, type CardT, type PackConfig, type SetT } from '@/lib/types';
 
 const TABS = ['Overview', 'Manage Sets', 'Add New Set', 'Manage Cards', 'Pack Configurations', 'Pull Rates', 'Import History', 'Website Settings'] as const;
 
@@ -312,8 +312,8 @@ function AddSet({ persist, setNotice }: { persist: Persist; setNotice: (s: strin
               <div key={c.id} className="text-[10px] text-mute">
                 {c.image
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={c.imageLow ?? c.image} alt={c.name} loading="lazy" decoding="async" className="w-full aspect-[63/88] object-cover rounded-[2px]" />
-                  : <div className="w-full aspect-[63/88] bg-panel border border-line flex items-center justify-center text-center p-1">{c.name}</div>}
+                  ? <img src={c.imageLow ?? c.image} alt={c.name} loading="lazy" decoding="async" style={{ borderRadius: cardBorderRadius(c), aspectRatio: cardAspectRatio(c) }} className="block w-full object-contain bg-panel" />
+                  : <div style={{ aspectRatio: cardAspectRatio(c) }} className="w-full bg-panel border border-line flex items-center justify-center text-center p-1">{c.name}</div>}
                 #{c.localId} {c.name}
               </div>
             ))}
@@ -476,7 +476,7 @@ function ManageCards({ persist, setNotice, missingOnly, setMissingOnly }: {
           {rows.map(({ card: c, setId: rowSetId, setName }) => (
             <li key={`${rowSetId}-${c.id}`} className="py-3 text-sm">
               <div className="flex items-center gap-4">
-                <div className="w-11 shrink-0 aspect-[63/88] rounded-[3px] overflow-hidden bg-panel ring-1 ring-line">
+                <div style={{ borderRadius: cardBorderRadius(c), aspectRatio: cardAspectRatio(c) }} className={`${isLandscapeCard(c) ? 'w-16' : 'w-11'} shrink-0 overflow-hidden bg-panel ring-1 ring-line`}>
                   <CardFace card={c} />
                 </div>
                 <div className="min-w-0">
