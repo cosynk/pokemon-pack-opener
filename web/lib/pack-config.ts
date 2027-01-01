@@ -77,7 +77,7 @@ export function validatePackConfig(cfg: PackConfig): string[] {
     if (slot.count < 1) errors.push(`Slot "${slot.name}" count must be at least 1.`);
     for (const o of slot.outcomes) if (o.weight < 0) errors.push(`Slot "${slot.name}" has a negative weight.`);
   }
-  const god = cfg.godPack;
+  for (const god of [cfg.godPack, ...(cfg.godPacks ?? [])]) {
   if (god) {
     if (!Number.isFinite(god.chancePercent) || god.chancePercent < 0 || god.chancePercent > 100) {
       errors.push('God pack chance must be between 0% and 100%.');
@@ -92,7 +92,13 @@ export function validatePackConfig(cfg: PackConfig): string[] {
           }
         }
       }
+      for (const group of god.groups ?? []) {
+        if (!Array.isArray(group) || group.length === 0 || group.some((id) => !id?.trim())) {
+          errors.push('God pack matched group must list card ids.');
+        }
+      }
     }
+  }
   }
   return errors;
 }
@@ -229,3 +235,227 @@ export const SEED_PACK_CONFIGS: Record<string, PackConfig> = {
     + 'The Pokémon Company publishes no official odds.' + MHR_NOTE,
     'unverified'),
 };
+
+/**
+ * Scarlet & Violet era pack configurations (16 sets, 2023-2025).
+ *
+ * Verified pack structure (English): 10 game cards + 1 Basic Energy —
+ * 4 Common, 3 Uncommon, reverse holo 1, reverse holo 2, rare slot,
+ * Basic Energy. Hit placement (TCGplayer studies / PokeBeach):
+ *   - Illustration Rare / Special Illustration Rare / Hyper Rare
+ *     replace reverse holo 2 (Prismatic has no Illustration Rares).
+ *   - Double Rare / Ultra Rare replace the rare slot.
+ *   - ACE SPEC Rare replaces reverse holo 1 (Temporal Forces onward
+ *     where present; confirmed in TCGplayer studies).
+ *   - Paldean Fates Shiny Rare / Shiny Ultra Rare replace reverse
+ *     holo 1 (TCGplayer study).
+ *   - Prismatic Evolutions + Black Bolt/White Flare: Poké Ball Pattern
+ *     replaces reverse holo 1, Master Ball Pattern replaces reverse
+ *     holo 2. (BB/WF Master Ball slot: TCGplayer's BB/WF pull-rate
+ *     article says first reverse, but TCGplayer's own Black Bolt
+ *     article and the Prismatic precedent say second — second used,
+ *     disclosed here.)
+ *   - 151 Energy slot can be Cosmos Holo Energy (measured 24.83%).
+ *   - Black White Rare (BB/WF): 0 pulled in TCGplayer's 700+ pack
+ *     study; modeled at an assumed 0.05% (~1 in 2,000) in reverse
+ *     holo 2 — unverified estimate, disclosed in oddsSource.
+ *
+ * The Pokémon Company publishes NO official odds. Hit weights are
+ * TCGplayer Authentication Center measured per-pack rates (each hit
+ * rarity rolls in exactly one slot, so per-pack rate = slot weight;
+ * reverse-holo base mix 55/35/10 Common/Uncommon/Rare is a modeling
+ * assumption, same convention as Mega/Ascended). Shrouded Fable has
+ * no TCGplayer study; rates are from a community 1,008-pack study
+ * (Danny Phantump via Poké Life), labeled in its oddsSource.
+ *
+ * God/demigod packs are confirmed real in 151 (starter-line demigod:
+ * 2 IR + 1 SIR replacing both reverse slots + rare slot, rest of
+ * pack normal), Prismatic Evolutions (god: Master Ball Eevee + 9
+ * Eeveelution SIRs; demigod: 3 SIR, other cards unverified and
+ * modeled as 4 Common + 3 Uncommon) and Black Bolt/White Flare
+ * (9 IR + 1 SIR). Their RATES are unmeasured everywhere; the
+ * chancePercent values below are disclosed assumptions Chase can
+ * change in Admin: 151 demigod 0.1% (1 in 1,000), Prismatic god
+ * 0.05% (1 in 2,000) + demigod 0.2% (1 in 500), BB/WF god 0.05%
+ * (1 in 2,000; community guesses range 1/600-1/3,000).
+ */
+export interface SvRates {
+  doubleRare: number;
+  illustrationRare: number;
+  ultraRare: number;
+  specialIllustrationRare: number;
+  hyperRare: number;
+  aceSpec?: number;
+  shinyRare?: number;
+  shinyUltraRare?: number;
+  pokeBall?: number;
+  masterBall?: number;
+  blackWhiteRare?: number;
+  cosmosEnergy?: number;
+}
+
+export function svPackConfig(
+  setId: string,
+  rates: SvRates,
+  oddsSource: string,
+  extra: Partial<PackConfig> = {},
+): PackConfig {
+  // Reverse holo 1 specials: ACE SPEC / Shiny / Poké Ball Pattern.
+  const rev1Specials: { rarity: string; weight: number }[] = [];
+  if (rates.aceSpec) rev1Specials.push({ rarity: 'ACE SPEC Rare', weight: rates.aceSpec });
+  if (rates.shinyRare) rev1Specials.push({ rarity: 'Shiny Rare', weight: rates.shinyRare });
+  if (rates.shinyUltraRare) rev1Specials.push({ rarity: 'Shiny Ultra Rare', weight: rates.shinyUltraRare });
+  if (rates.pokeBall) rev1Specials.push({ rarity: 'Poké Ball Pattern', weight: rates.pokeBall });
+  // Reverse holo 2 specials: IR / SIR / HR / Master Ball / Black White Rare.
+  const rev2Specials: { rarity: string; weight: number }[] = [];
+  if (rates.illustrationRare) rev2Specials.push({ rarity: 'Illustration Rare', weight: rates.illustrationRare });
+  if (rates.specialIllustrationRare) rev2Specials.push({ rarity: 'Special Illustration Rare', weight: rates.specialIllustrationRare });
+  if (rates.hyperRare) rev2Specials.push({ rarity: 'Hyper Rare', weight: rates.hyperRare });
+  if (rates.masterBall) rev2Specials.push({ rarity: 'Master Ball Pattern', weight: rates.masterBall });
+  if (rates.blackWhiteRare) rev2Specials.push({ rarity: 'Black White Rare', weight: rates.blackWhiteRare });
+
+  const revOutcomes = (specials: { rarity: string; weight: number }[]) => {
+    const base = 100 - specials.reduce((s, o) => s + o.weight, 0);
+    const common = round3(base * REV_MIX.Common);
+    const uncommon = round3(base * REV_MIX.Uncommon);
+    const rare = round3(base - common - uncommon);
+    return [
+      { rarity: 'Common', weight: common },
+      { rarity: 'Uncommon', weight: uncommon },
+      { rarity: 'Rare', weight: rare },
+      ...specials,
+    ];
+  };
+  const rareBase = round3(100 - rates.doubleRare - rates.ultraRare);
+  return {
+    setId,
+    cardsPerPack: 11,
+    allowDuplicatesInPack: false,
+    oddsStatus: 'measured-estimate',
+    oddsSource,
+    slots: [
+      { name: 'Commons', count: 4, outcomes: [{ rarity: 'Common', weight: 100 }] },
+      { name: 'Uncommons', count: 3, outcomes: [{ rarity: 'Uncommon', weight: 100 }] },
+      { name: 'Reverse holo 1', count: 1, outcomes: revOutcomes(rev1Specials) },
+      { name: 'Reverse holo 2', count: 1, outcomes: revOutcomes(rev2Specials) },
+      {
+        name: 'Rare slot', count: 1,
+        outcomes: [
+          { rarity: 'Rare', weight: rareBase },
+          { rarity: 'Double Rare', weight: rates.doubleRare },
+          { rarity: 'Ultra Rare', weight: rates.ultraRare },
+        ],
+      },
+      rates.cosmosEnergy
+        ? {
+            name: 'Energy', count: 1,
+            outcomes: [
+              { rarity: 'Basic Energy', weight: round3(100 - rates.cosmosEnergy) },
+              { rarity: 'Cosmos Energy', weight: rates.cosmosEnergy },
+            ],
+          }
+        : { name: 'Energy', count: 1, outcomes: [{ rarity: 'Basic Energy', weight: 100 }] },
+    ],
+    ...extra,
+  };
+}
+
+const TCGP = 'TCGplayer Authentication Center measured estimates — The Pokémon Company publishes no official odds.';
+const GOD_ASSUMED = ' God/demigod pack composition is confirmed real; its rate is unmeasured and the configured chance is a disclosed assumption (changeable in Admin).';
+
+Object.assign(SEED_PACK_CONFIGS, {
+  'scarlet-violet': svPackConfig('scarlet-violet',
+    { doubleRare: 13.76, illustrationRare: 7.67, ultraRare: 6.57, specialIllustrationRare: 3.15, hyperRare: 1.85 },
+    `${TCGP} 8,000+ packs opened, 2023-03-31.`),
+  'paldea-evolved': svPackConfig('paldea-evolved',
+    { doubleRare: 13.72, illustrationRare: 7.70, ultraRare: 6.64, specialIllustrationRare: 3.17, hyperRare: 1.76 },
+    `${TCGP} 8,000+ packs opened, 2023-06-09.`),
+  'obsidian-flames': svPackConfig('obsidian-flames',
+    { doubleRare: 13.61, illustrationRare: 7.60, ultraRare: 6.63, specialIllustrationRare: 3.13, hyperRare: 1.92 },
+    `${TCGP} 8,000+ packs opened, 2023-08-11.`),
+  'scarlet-violet-151': svPackConfig('scarlet-violet-151',
+    { doubleRare: 13.28, illustrationRare: 8.50, ultraRare: 6.44, specialIllustrationRare: 3.11, hyperRare: 1.94, cosmosEnergy: 24.83 },
+    `${TCGP} 1,500+ packs opened, 2023-09-22. Cosmos Holo Energy measured 24.83% of packs.${GOD_ASSUMED} Demigod assumed 1 in 1,000.`,
+    {
+      godPack: {
+        chancePercent: 0.1,
+        composition: [
+          { rarity: 'Common', count: 4 },
+          { rarity: 'Uncommon', count: 3 },
+          { rarity: 'Illustration Rare', count: 2 },
+          { rarity: 'Special Illustration Rare', count: 1 },
+        ],
+        groups: [
+          ['sv03.5-166', 'sv03.5-167', 'sv03.5-198'],
+          ['sv03.5-168', 'sv03.5-169', 'sv03.5-199'],
+          ['sv03.5-170', 'sv03.5-171', 'sv03.5-200'],
+        ],
+      },
+    }),
+  'paradox-rift': svPackConfig('paradox-rift',
+    { doubleRare: 15.57, illustrationRare: 7.70, ultraRare: 6.64, specialIllustrationRare: 2.11, hyperRare: 1.22 },
+    `${TCGP} 8,000+ packs opened, 2023-11-04.`),
+  'paldean-fates': svPackConfig('paldean-fates',
+    { doubleRare: 15.89, illustrationRare: 7.22, ultraRare: 6.61, specialIllustrationRare: 1.72, hyperRare: 1.61, shinyRare: 25.44, shinyUltraRare: 7.72 },
+    `${TCGP} 1,500+ packs opened, 2024-01-26. Shiny Rare/Ultra Rare replace reverse holo 1.`),
+  'temporal-forces': svPackConfig('temporal-forces',
+    { doubleRare: 16.83, illustrationRare: 7.72, ultraRare: 6.67, specialIllustrationRare: 1.17, hyperRare: 0.72, aceSpec: 5.00 },
+    `${TCGP} 8,000+ packs opened, 2024-03-22. ACE SPEC replaces reverse holo 1.`),
+  'twilight-masquerade': svPackConfig('twilight-masquerade',
+    { doubleRare: 16.93, illustrationRare: 7.73, ultraRare: 6.61, specialIllustrationRare: 1.17, hyperRare: 0.68, aceSpec: 5.06 },
+    `${TCGP} 8,000+ packs opened, 2024-05-24. ACE SPEC replaces reverse holo 1.`),
+  'shrouded-fable': svPackConfig('shrouded-fable',
+    { doubleRare: 16.87, illustrationRare: 8.13, ultraRare: 7.14, specialIllustrationRare: 1.49, hyperRare: 0.69, aceSpec: 5.75 },
+    'No TCGplayer study exists for Shrouded Fable. Rates from a community study of 1,008 packs (Danny Phantump via Poké Life) — smaller sample, treat as rough estimates. The Pokémon Company publishes no official odds. ACE SPEC replaces reverse holo 1.'),
+  'stellar-crown': svPackConfig('stellar-crown',
+    { doubleRare: 16.90, illustrationRare: 7.79, ultraRare: 6.75, specialIllustrationRare: 1.11, hyperRare: 0.73, aceSpec: 4.94 },
+    `${TCGP} 8,000+ packs opened, 2024-09-13. ACE SPEC replaces reverse holo 1.`),
+  'surging-sparks': svPackConfig('surging-sparks',
+    { doubleRare: 16.94, illustrationRare: 7.67, ultraRare: 6.74, specialIllustrationRare: 1.15, hyperRare: 0.53, aceSpec: 5.03 },
+    `${TCGP} 8,000+ packs opened, 2024-11-08. ACE SPEC replaces reverse holo 1.`),
+  'prismatic-evolutions': svPackConfig('prismatic-evolutions',
+    { doubleRare: 16.51, illustrationRare: 0, ultraRare: 7.46, specialIllustrationRare: 2.22, hyperRare: 0.56, aceSpec: 4.68, pokeBall: 33.10, masterBall: 4.92 },
+    `${TCGP} 1,200+ packs opened, 2025-01-17. Poké Ball Pattern/ACE SPEC replace reverse holo 1; Master Ball Pattern replaces reverse holo 2. SIR rate includes demigod/god packs in the sample.${GOD_ASSUMED} God assumed 1 in 2,000, demigod (3 SIR; other cards modeled as commons/uncommons) assumed 1 in 500.`,
+    {
+      godPack: {
+        chancePercent: 0.05,
+        composition: [
+          { rarity: 'Master Ball Pattern', count: 1 },
+          { rarity: 'Special Illustration Rare', count: 9 },
+        ],
+        groups: [[
+          'sv08.5-074-master-ball', 'sv08.5-144', 'sv08.5-146', 'sv08.5-149',
+          'sv08.5-150', 'sv08.5-153', 'sv08.5-155', 'sv08.5-156', 'sv08.5-161',
+          'sv08.5-167',
+        ]],
+      },
+      godPacks: [{
+        chancePercent: 0.2,
+        composition: [
+          { rarity: 'Common', count: 4 },
+          { rarity: 'Uncommon', count: 3 },
+          { rarity: 'Special Illustration Rare', count: 3 },
+        ],
+      }],
+    }),
+  'journey-together': svPackConfig('journey-together',
+    { doubleRare: 20.29, illustrationRare: 8.50, ultraRare: 6.54, specialIllustrationRare: 1.16, hyperRare: 0.73 },
+    `${TCGP} 8,000+ packs opened, 2025-03-28.`),
+  'destined-rivals': svPackConfig('destined-rivals',
+    { doubleRare: 19.83, illustrationRare: 8.29, ultraRare: 6.39, specialIllustrationRare: 1.06, hyperRare: 0.67 },
+    `${TCGP} 8,000+ packs opened, 2025-05-30.`),
+  'black-bolt': svPackConfig('black-bolt',
+    { doubleRare: 21.11, illustrationRare: 16.39, ultraRare: 5.83, specialIllustrationRare: 1.25, hyperRare: 0, pokeBall: 30.56, masterBall: 5.14, blackWhiteRare: 0.05 },
+    `${TCGP} Pooled Black Bolt/White Flare study, 700+ packs opened, 2025-07-21. Poké Ball Pattern replaces reverse holo 1; Master Ball Pattern modeled in reverse holo 2 (sources conflict — see pack-config notes). Black White Rare: none pulled in the study; modeled at an assumed 0.05% (~1 in 2,000), unverified.${GOD_ASSUMED} God (9 IR + 1 SIR) assumed 1 in 2,000.`,
+    { godPack: { chancePercent: 0.05, composition: [
+      { rarity: 'Illustration Rare', count: 9 },
+      { rarity: 'Special Illustration Rare', count: 1 },
+    ] } }),
+  'white-flare': svPackConfig('white-flare',
+    { doubleRare: 21.11, illustrationRare: 16.39, ultraRare: 5.83, specialIllustrationRare: 1.25, hyperRare: 0, pokeBall: 30.56, masterBall: 5.14, blackWhiteRare: 0.05 },
+    `${TCGP} Pooled Black Bolt/White Flare study, 700+ packs opened, 2025-07-21. Poké Ball Pattern replaces reverse holo 1; Master Ball Pattern modeled in reverse holo 2 (sources conflict — see pack-config notes). Black White Rare: none pulled in the study; modeled at an assumed 0.05% (~1 in 2,000), unverified.${GOD_ASSUMED} God (9 IR + 1 SIR) assumed 1 in 2,000.`,
+    { godPack: { chancePercent: 0.05, composition: [
+      { rarity: 'Illustration Rare', count: 9 },
+      { rarity: 'Special Illustration Rare', count: 1 },
+    ] } }),
+});
