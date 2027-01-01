@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { CardFace, InspectModal, PackArt, btn, btnGhost } from '@/components/ui';
 import { playCardSlide, playHit, playTear } from '@/lib/sound';
-import { RARITY_TIER, type CardT } from '@/lib/types';
+import { RARITY_TIER, cardAspectRatio, cardBorderRadius, isLandscapeCard, type CardT } from '@/lib/types';
 import { MAX_PACKS, PACK_PRESETS, clampPackCount, flattenPacks, packIndexForCard, summarizeRarities } from '@/lib/multi-pack';
 
 type Phase = 'idle' | 'opening' | 'stack' | 'results';
@@ -319,28 +319,30 @@ export default function OpenPage() {
   const expectedCards = cfg ? cfg.cardsPerPack * Math.max(1, packCount) : cards.length;
 
   return (
-    <div className="py-10 overflow-x-clip">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="pt-8 sm:pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] overflow-x-clip">
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Open a pack</h1>
           <p className="text-mute text-sm mt-1">{set.name}{cfg ? ` · ${cfg.cardsPerPack} cards per pack` : ''}{amount > 1 ? ` · opening ${amount} packs` : ''}</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5" role="group" aria-label="Packs to open">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1 flex-1 sm:flex-none bg-panel border border-line rounded-full p-1" role="group" aria-label="Packs to open">
             {PACK_PRESETS.map((n) => (
               <button key={n} disabled={phase === 'opening' || phase === 'stack'}
                 onClick={() => setAmount(n)}
-                className={`px-3 py-2 text-sm border rounded-sm disabled:opacity-40 ${amount === n ? 'bg-white text-black border-white' : 'border-line hover:bg-panel'}`}>
+                className={`flex-1 sm:flex-none min-w-9 h-10 px-2.5 text-sm font-medium rounded-full transition disabled:opacity-40 ${amount === n ? 'bg-white text-black' : 'text-mute hover:text-white hover:bg-white/5'}`}>
                 {n}
               </button>
             ))}
             <input type="number" min={1} max={MAX_PACKS} value={amount} aria-label="Custom pack amount"
               disabled={phase === 'opening' || phase === 'stack'}
               onChange={(e) => setAmount(clampPackCount(e.target.value))}
-              className="w-16 bg-panel border border-line rounded-sm px-2 py-2 text-sm disabled:opacity-40" />
-            <span className="text-mute text-xs">packs</span>
+              className="w-12 shrink-0 h-12 bg-panel border border-line rounded-full px-2 text-center text-sm outline-none focus:border-neutral-500 disabled:opacity-40" />
+            <span className="text-mute text-xs shrink-0 hidden min-[400px]:inline">packs</span>
           </div>
-          <button className={btnGhost} onClick={() => setPrefs({ ...prefs, sound: !prefs.sound })}>
+          <button aria-pressed={prefs.sound} onClick={() => setPrefs({ ...prefs, sound: !prefs.sound })}
+            className="shrink-0 inline-flex items-center gap-2 h-12 px-3.5 border border-line rounded-full text-sm whitespace-nowrap hover:bg-panel hover:border-neutral-600 active:scale-[.98] transition">
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${prefs.sound ? 'bg-gold' : 'bg-neutral-600'}`} />
             Sound {prefs.sound ? 'on' : 'off'}
           </button>
         </div>
@@ -349,7 +351,7 @@ export default function OpenPage() {
       {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
 
       {(phase === 'stack' || phase === 'results') && cfg && cards.length < expectedCards && (
-        <div className="mt-6 border border-gold/50 rounded-sm px-5 py-4 text-center" role="alert">
+        <div className="mt-6 border border-gold/50 rounded-2xl px-5 py-4 text-center" role="alert">
           <p className="text-sm">
             {cards.length === 0
               ? 'No cards were dealt.'
@@ -366,7 +368,7 @@ export default function OpenPage() {
 
       {((phase === 'stack' && currentGod) || (phase === 'results' && anyGod)) && (
         <div className="mt-8 flex justify-center" role="status">
-          <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2 rounded-sm">
+          <p className="border border-gold/60 text-gold text-xs font-semibold uppercase tracking-[0.35em] px-5 py-2.5 rounded-full">
             God Pack{packCount > 1 && phase === 'stack' ? ` — pack ${currentPack + 1} of ${packCount}` : ''}
             {phase === 'results' && godPacks.filter(Boolean).length > 1 ? ` ×${godPacks.filter(Boolean).length}` : ''}
           </p>
@@ -374,11 +376,11 @@ export default function OpenPage() {
       )}
 
       {/* Stage */}
-      <div className={`relative mt-10 flex justify-center ${phase === 'results' ? '' : 'min-h-[485px] sm:min-h-[582px]'}`}>
+      <div className={`relative mt-8 sm:mt-10 flex items-start justify-center ${phase === 'idle' || phase === 'opening' ? 'min-h-[485px] sm:min-h-[582px]' : ''}`}>
         {/* Flat stack, face forward */}
         {phase !== 'results' && cards.length > 0 && (
           <div
-            className="relative w-[min(78vw,320px)] sm:w-[340px]"
+            className="relative shrink-0 self-start w-[min(80vw,320px)] sm:w-[340px]"
             style={{
               aspectRatio: '63 / 88',
               opacity: stackShown ? 1 : 0,
@@ -422,9 +424,14 @@ export default function OpenPage() {
                   onPointerUp={isTop ? onCardUp : undefined}
                   onPointerCancel={isTop ? onCardCancel : undefined}
                 >
-                  <div className={`relative w-full h-full rounded-[10px] overflow-hidden ring-1 bg-panel shadow-[0_24px_50px_rgba(0,0,0,.7)] ${isTop && tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
-                    <CardFace card={card} eager />
-                    {isTop && tier >= 2 && phase === 'stack' && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
+                  {/* Landscape cards (BREAK/LEGEND) render wide, centered in
+                      the portrait stage box so the stack layout never jumps. */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div style={{ borderRadius: cardBorderRadius(card), aspectRatio: cardAspectRatio(card) }}
+                      className={`relative overflow-hidden ring-1 bg-panel shadow-[0_24px_50px_rgba(0,0,0,.7)] ${isLandscapeCard(card) ? 'w-[min(92vw,460px)] shrink-0' : 'h-full'} ${isTop && tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
+                      <CardFace card={card} eager />
+                      {isTop && tier >= 2 && phase === 'stack' && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
+                    </div>
                   </div>
                 </div>
               );
@@ -453,13 +460,13 @@ export default function OpenPage() {
                       Pack {pi + 1} of {packCount}{godPacks[pi] ? ' — God Pack' : ''}
                     </h2>
                   )}
-                  <div className="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full max-w-3xl lg:max-w-none">
+                  <div className="grid grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-5 w-full max-w-3xl lg:max-w-none">
                     {packCards.map((card, i) => {
                       const tier = RARITY_TIER[card.slotRarity] ?? 0;
                       return (
-                        <div key={`${card.id}-${start + i}`}>
+                        <div key={`${card.id}-${start + i}`} className={isLandscapeCard(card) ? 'col-span-2 self-start' : ''}>
                           <button onClick={() => setInspect(card)} aria-label={`Inspect ${card.name}`}
-                            className={`relative block w-full aspect-[63/88] rounded-[6px] overflow-hidden ring-1 bg-panel shadow-[0_20px_40px_rgba(0,0,0,.65)] ${tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
+                            style={{ borderRadius: cardBorderRadius(card), aspectRatio: cardAspectRatio(card) }} className={`relative block w-full overflow-hidden ring-1 bg-panel shadow-[0_20px_40px_rgba(0,0,0,.65)] ${tier >= 3 ? 'ring-gold hit-glow' : 'ring-line'}`}>
                             <CardFace card={card} />
                             {tier >= 2 && <span className="absolute inset-0 foil-sheen pointer-events-none" />}
                           </button>
@@ -687,7 +694,7 @@ export default function OpenPage() {
       )}
 
       {cfg && (
-        <details className="mt-16 border border-line rounded-sm p-5">
+        <details className="mt-14 border border-line rounded-2xl p-5 sm:p-6">
           <summary className="cursor-pointer text-sm font-medium">Pack odds — measured estimates, not official</summary>
           <p className="text-xs text-mute mt-3 leading-relaxed">{cfg.oddsSource}</p>
           <table className="w-full text-sm mt-4">
